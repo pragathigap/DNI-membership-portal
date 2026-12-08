@@ -70,7 +70,6 @@ const cardPhotoPlaceholder = document.getElementById('cardPhotoPlaceholder');
 const cardBackIdBadge = document.getElementById('cardBackIdBadge');
 const cardBackGuardian = document.getElementById('cardBackGuardian');
 const cardBackDob = document.getElementById('cardBackDob');
-const cardBackPadhavi = document.getElementById('cardBackPadhavi');
 const cardBackDonor = document.getElementById('cardBackDonor');
 const cardBackAddress = document.getElementById('cardBackAddress');
 
@@ -243,15 +242,14 @@ function openMemberDetail(memberId, initialView = 'sir') {
   setTxt('cardBackSub', isTa ? 'உறுப்பினர் அட்டை' : 'MEMBERSHIP CARD');
   setTxt('cardLblGuardian', isTa ? 'தந்தை / துணைவர் பெயர்' : "Father's / Spouse's Name");
   setTxt('cardLblDob', isTa ? 'பிறந்த தேதி' : 'Date of Birth');
-  setTxt('cardLblPadhavi', isTa ? 'பதவி & பிரிவு' : 'Padhavi & Unit');
   setTxt('cardLblDonor', isTa ? 'இரத்த தானம்' : 'Blood Donor');
   setTxt('cardLblAddress', isTa ? 'வீட்டு முகவரி' : 'Residential Address');
-  setTxt(
-    'cardBackNote',
-    isTa
-      ? 'எண்ணம் போல் வாழ்க்கை! எண்ணம் போல் தான் வாழ்க்கை!'
-      : 'Ennam Pol Valkai! Ennam Pol Dhan Valkai!'
-  );
+  const noteEl = document.getElementById('cardBackNote');
+  if (noteEl) {
+    noteEl.innerHTML = isTa
+      ? 'எண்ணம் போல் வாழ்க்கை !<br>எண்ணம் போல் தான் வாழ்க்கை ...'
+      : 'Ennam pol valkai !<br>Ennam pol dhan valkai ...';
+  }
   setTxt('cardSignLabel', isTa ? 'அங்கீகரிக்கப்பட்ட கையொப்பம்' : 'Authorized Signatory');
 
   cardDistrictBadge.textContent = `TN • ${code}`;
@@ -273,11 +271,6 @@ function openMemberDetail(memberId, initialView = 'sir') {
   if (cardBackIdBadge) cardBackIdBadge.textContent = member.id;
   if (cardBackGuardian) cardBackGuardian.textContent = member.guardianName || '—';
   if (cardBackDob) cardBackDob.textContent = member.dob || '—';
-  if (cardBackPadhavi) {
-    cardBackPadhavi.textContent = member.padhaviArea
-      ? `${member.padhavi || '—'} (${member.padhaviArea})`
-      : (member.padhavi || '—');
-  }
   if (cardBackDonor) {
     cardBackDonor.textContent = member.bloodDonor ? (isTa ? 'ஆம்' : 'Yes') : (isTa ? 'இல்லை' : 'No');
   }

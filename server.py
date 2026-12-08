@@ -31,10 +31,13 @@ def init_db():
         schema_sql = f.read()
     with get_conn() as conn:
         conn.execute(schema_sql)
-        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS language TEXT DEFAULT 'ta'")
-        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS padhavi TEXT DEFAULT ''")
-        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS padhavi_area TEXT DEFAULT ''")
-        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS house_no TEXT DEFAULT ''")
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS language TEXT NOT NULL DEFAULT 'ta'")
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS house_no TEXT NOT NULL DEFAULT ''")
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS padhavi TEXT NOT NULL DEFAULT ''")
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS padhavi_area TEXT NOT NULL DEFAULT ''")
+        conn.execute("ALTER TABLE members DROP COLUMN IF EXISTS taluk")
+        conn.execute("ALTER TABLE members DROP COLUMN IF EXISTS locality")
+        conn.execute("ALTER TABLE members DROP COLUMN IF EXISTS constituency")
         conn.commit()
 
 
@@ -46,12 +49,9 @@ def row_to_member(row):
         "language": row.get("language") or "ta",
         "district": row["district"],
         "districtCode": row["district_code"],
-        "taluk": row["taluk"],
-        "locality": row["locality"],
         "houseNo": row.get("house_no") or "",
         "address": row["address"],
         "pincode": row["pincode"],
-        "constituency": row["constituency"] or "",
         "padhavi": row.get("padhavi") or "",
         "padhaviArea": row.get("padhavi_area") or "",
         "fullName": row["full_name"],
@@ -124,12 +124,12 @@ class PortalHandler(SimpleHTTPRequestHandler):
             conn.execute(
                 """
                 INSERT INTO members (
-                    id, language, district, district_code, taluk, locality, house_no, address, pincode,
-                    constituency, padhavi, padhavi_area, full_name, guardian_name, dob, gender, blood_group,
+                    id, language, district, district_code, house_no, address, pincode,
+                    padhavi, padhavi_area, full_name, guardian_name, dob, gender, blood_group,
                     aadhaar, mobile, whatsapp, email, wing, blood_donor, photo, created_at
                 ) VALUES (
-                    %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                    %s, %s, %s, %s, %s, %s, %s, %s,
+                    %s, %s, %s, %s, %s, %s, %s,
+                    %s, %s, %s, %s, %s, %s, %s,
                     %s, %s, %s, %s, %s, %s, %s, NOW()
                 )
                 """,
@@ -138,12 +138,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
                     data.get("language", "ta"),
                     data.get("district", ""),
                     district_code,
-                    data.get("taluk", ""),
-                    data.get("locality", ""),
                     data.get("houseNo", ""),
                     data.get("address", ""),
                     data.get("pincode", ""),
-                    data.get("constituency", ""),
                     data.get("padhavi", ""),
                     data.get("padhaviArea", ""),
                     data.get("fullName", ""),

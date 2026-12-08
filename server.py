@@ -1,0 +1,184 @@
+import json
+import os
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import unquote
+
+import psycopg
+from psycopg.rows import dict_row
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PORT = int(os.environ.get("PORT", "8080"))
+
+
+def get_conn():
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        return psycopg.connect(database_url, row_factory=dict_row)
+
+    return psycopg.connect(
+        host=os.environ.get("PGHOST", "localhost"),
+        port=int(os.environ.get("PGPORT", "5432")),
+        dbname=os.environ.get("PGDATABASE", "dni_portal"),
+        user=os.environ.get("PGUSER", "postgres"),
+        password=os.environ.get("PGPASSWORD", ""),
+        row_factory=dict_row,
+    )
+
+
+def init_db():
+    schema_path = os.path.join(BASE_DIR, "schema.sql")
+    with open(schema_path, "r", encoding="utf-8") as f:
+        schema_sql = f.read()
+    with get_conn() as conn:
+        conn.execute(schema_sql)
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS language TEXT DEFAULT 'ta'")
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS padhavi TEXT DEFAULT ''")
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS padhavi_area TEXT DEFAULT ''")
+        conn.execute("ALTER TABLE members ADD COLUMN IF NOT EXISTS house_no TEXT DEFAULT ''")
+        conn.commit()
+
+
+def row_to_member(row):
+    created_at = row["created_at"]
+    created_str = created_at.isoformat() if hasattr(created_at, "isoformat") else str(created_at or "")
+    return {
+        "id": row["id"],
+        "language": row.get("language") or "ta",
+        "district": row["district"],
+        "districtCode": row["district_code"],
+        "taluk": row["taluk"],
+        "locality": row["locality"],
+        "houseNo": row.get("house_no") or "",
+        "address": row["address"],
+        "pincode": row["pincode"],
+        "constituency": row["constituency"] or "",
+        "padhavi": row.get("padhavi") or "",
+        "padhaviArea": row.get("padhavi_area") or "",
+        "fullName": row["full_name"],
+        "guardianName": row["guardian_name"],
+        "dob": row["dob"],
+        "gender": row["gender"],
+        "bloodGroup": row["blood_group"],
+        "aadhaar": row["aadhaar"] or "",
+        "mobile": row["mobile"],
+        "whatsapp": row["whatsapp"] or row["mobile"],
+        "email": row["email"] or "",
+        "wing": row["wing"],
+        "bloodDonor": bool(row["blood_donor"]),
+        "photo": row["photo"] or "",
+        "createdAt": created_str,
+    }
+
+
+class PortalHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=BASE_DIR, **kwargs)
+
+    def send_json(self, status, payload):
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_GET(self):
+        if self.path == "/api/members":
+            with get_conn() as conn:
+                rows = conn.execute(
+                    "SELECT * FROM members ORDER BY created_at DESC"
+                ).fetchall()
+            self.send_json(200, [row_to_member(r) for r in rows])
+            return
+        super().do_GET()
+
+    def do_POST(self):
+        if self.path != "/api/members":
+            self.send_json(404, {"error": "Not found"})
+            return
+
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length).decode("utf-8")
+        data = json.loads(raw)
+
+        district_code = (data.get("districtCode") or "XXX").upper()
+        with get_conn() as conn:
+            count = conn.execute("SELECT COUNT(*) AS cnt FROM members").fetchone()["cnt"]
+            seq = count + 1
+            member_id = f"DNI-{district_code}-2026-{seq:04d}"
+            while conn.execute(
+                "SELECT 1 FROM members WHERE id = %s", (member_id,)
+            ).fetchone():
+                seq += 1
+                member_id = f"DNI-{district_code}-2026-{seq:04d}"
+
+            data["id"] = member_id
+            conn.execute(
+                """
+                INSERT INTO members (
+                    id, language, district, district_code, taluk, locality, house_no, address, pincode,
+                    constituency, padhavi, padhavi_area, full_name, guardian_name, dob, gender, blood_group,
+                    aadhaar, mobile, whatsapp, email, wing, blood_donor, photo, created_at
+                ) VALUES (
+                    %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                    %s, %s, %s, %s, %s, %s, %s, %s,
+                    %s, %s, %s, %s, %s, %s, %s, NOW()
+                )
+                """,
+                (
+                    member_id,
+                    data.get("language", "ta"),
+                    data.get("district", ""),
+                    district_code,
+                    data.get("taluk", ""),
+                    data.get("locality", ""),
+                    data.get("houseNo", ""),
+                    data.get("address", ""),
+                    data.get("pincode", ""),
+                    data.get("constituency", ""),
+                    data.get("padhavi", ""),
+                    data.get("padhaviArea", ""),
+                    data.get("fullName", ""),
+                    data.get("guardianName", ""),
+                    data.get("dob", ""),
+                    data.get("gender", ""),
+                    data.get("bloodGroup", ""),
+                    data.get("aadhaar", ""),
+                    data.get("mobile", ""),
+                    data.get("whatsapp", ""),
+                    data.get("email", ""),
+                    data.get("wing", ""),
+                    bool(data.get("bloodDonor")),
+                    data.get("photo", ""),
+                ),
+            )
+            conn.commit()
+
+        self.send_json(201, {"ok": True, "member": data})
+
+    def do_DELETE(self):
+        prefix = "/api/members/"
+        if not self.path.startswith(prefix):
+            self.send_json(404, {"error": "Not found"})
+            return
+
+        member_id = unquote(self.path[len(prefix):]).strip()
+        with get_conn() as conn:
+            conn.execute("DELETE FROM members WHERE id = %s", (member_id,))
+            conn.commit()
+        self.send_json(200, {"ok": True, "deleted": member_id})
+
+
+if __name__ == "__main__":
+    init_db()
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), PortalHandler)
+    print(f"DNI Portal + PostgreSQL server running at http://localhost:{PORT}")
+    server.serve_forever()

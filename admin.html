@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhanush Narpani Iyakkam — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Top Utility Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>Admin Portal • Urupinar Cards &amp; Member Records (49 Districts)</span>
+      <span class="top-strip-tamil">தனுஷ் நற்பணி இயக்கம் — நிர்வாகத் தளம்</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="admin.html" class="brand" aria-label="Dhanush Narpani Iyakkam Admin Portal">
+        <img src="dni-logo.jpg" alt="Dhanush Narpani Iyakkam Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <h1>Dhanush Narpani Iyakkam</h1>
+          <p>Admin Portal • Member Cards &amp; Data</p>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Admin Navigation">
+        <a href="index.html" class="btn btn-outline-red btn-sm">← Urupinar Portal</a>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm" hidden>Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Admin Login View -->
+      <section id="adminLoginSection" class="admin-login-wrap">
+        <div class="admin-login-card">
+          <div class="hero-pill">
+            <span class="dot"></span>
+            Authorized Coordinators Only
+          </div>
+          <h2>Admin Portal Sign In</h2>
+          <p class="modal-subtitle">
+            Sign in to view all submitted Urupinar details, generate ID cards, and manage district records.
+          </p>
+
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group">
+              <label for="adminUser">Admin Username</label>
+              <input type="text" id="adminUser" placeholder="admin" required />
+            </div>
+            <div class="form-group mt-xs">
+              <label for="adminPass">Password</label>
+              <input type="password" id="adminPass" placeholder="••••••••" required />
+            </div>
+            <span class="error-msg" id="loginError"></span>
+
+            <button type="submit" class="btn btn-red full-btn mt-sm">Sign In to Admin Portal</button>
+          </form>
+
+          <div class="demo-creds">
+            <span>Demo Credentials:</span>
+            <code>admin</code> / <code>dni2026</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard View -->
+      <section id="adminDashboardSection" hidden>
+        <div class="admin-head-row">
+          <div>
+            <span class="section-eyebrow">District Operations</span>
+            <h2>Urupinar Management Dashboard</h2>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" id="exportCsvBtn" class="btn btn-outline-red btn-sm">Export CSV</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Total Urupinars</span>
+            <strong id="kpiTotalMembers">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Districts Represented</span>
+            <strong id="kpiDistrictsCount">0 / 49</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Emergency Blood Donors</span>
+            <strong id="kpiBloodDonors">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Latest Member ID</span>
+            <strong id="kpiLatestId" class="kpi-id">—</strong>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="admin-panel">
+          <div class="admin-filters">
+            <input type="text" id="adminSearch" placeholder="Search by Member ID, Name, Mobile, or Padhavi..." />
+            <select id="adminDistrictFilter">
+              <option value="">All 49 Districts</option>
+            </select>
+            <select id="adminWingFilter">
+              <option value="">All Roles / பொறுப்புகள்</option>
+              <option value="மாவட்டத் தலைவர்">மாவட்டத் தலைவர்</option>
+              <option value="மாவட்டச் செயலாளர்">மாவட்டச் செயலாளர்</option>
+              <option value="மாவட்ட பொருளாளர்">மாவட்ட பொருளாளர்</option>
+              <option value="மாவட்டத் துணைத் தலைவர்">மாவட்டத் துணைத் தலைவர்</option>
+              <option value="மாவட்டத் துணைச் செயலாளர்">மாவட்டத் துணைச் செயலாளர்</option>
+              <option value="மாவட்ட இணைச்செயலாளர்">மாவட்ட இணைச்செயலாளர்</option>
+              <option value="மாவட்ட கௌரவ தலைவர்">மாவட்ட கௌரவ தலைவர்</option>
+              <option value="மாவட்ட சட்ட ஆலோசகர்">மாவட்ட சட்ட ஆலோசகர்</option>
+              <option value="மாவட்ட ஒருங்கிணைப்பாளர்">மாவட்ட ஒருங்கிணைப்பாளர்</option>
+              <option value="மாவட்ட அமைப்பாளர்">மாவட்ட அமைப்பாளர்</option>
+              <option value="மாவட்ட ஆலோசகர்">மாவட்ட ஆலோசகர்</option>
+              <option value="மாவட்ட காப்பாளர்">மாவட்ட காப்பாளர்</option>
+              <option value="மாவட்ட செய்தி தொடர்பாளர்">மாவட்ட செய்தி தொடர்பாளர்</option>
+              <option value="மாவட்ட பிரதிநிதி">மாவட்ட பிரதிநிதி</option>
+              <option value="வர்த்தக அணி">வர்த்தக அணி</option>
+              <option value="சிறுபான்மையர் அணி">சிறுபான்மையர் அணி</option>
+              <option value="சுற்றுசூழல் அணி">சுற்றுசூழல் அணி</option>
+              <option value="விளையாட்டு மேம்பாட்டு அணி">விளையாட்டு மேம்பாட்டு அணி</option>
+              <option value="தொண்டரணி">தொண்டரணி</option>
+              <option value="மாணவர் அணி">மாணவர் அணி</option>
+              <option value="தொகுதி பொறுப்பாளர்">தொகுதி பொறுப்பாளர்</option>
+              <option value="Thalaivar">Thalaivar / தலைவர்</option>
+              <option value="Thunai Thalaivar">Thunai Thalaivar / துணைத் தலைவர்</option>
+              <option value="Seyalalar">Seyalalar / செயலாளர்</option>
+              <option value="Thunai Seyalalar">Thunai Seyalalar / துணைச் செயலாளர்</option>
+              <option value="Urupinar">Urupinar / உறுப்பினர்</option>
+            </select>
+          </div>
+
+          <div class="directory-table-wrap admin-table-wrap">
+            <table class="directory-table">
+              <thead>
+                <tr>
+                  <th>Member ID</th>
+                  <th>Full Name</th>
+                  <th>District</th>
+                  <th>Padhavi</th>
+                  <th>Poruppu / Role</th>
+                  <th>Blood</th>
+                  <th>Mobile</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+            <div class="empty-directory" id="adminEmptyState" hidden>
+              No Urupinar records match your filter. Members who submit the Urupinar Portal form will appear here.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Member SIR Form & Card Modal -->
+  <div class="modal-backdrop" id="memberDetailModal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header-row">
+        <div>
+          <span class="section-eyebrow" id="detailModalEyebrow">Official Member Record</span>
+          <h3 id="detailModalTitle">Urupinar SIR Form</h3>
+        </div>
+        <button type="button" id="closeDetailModalBtn" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+      </div>
+
+      <!-- View 1: Official SIR Form -->
+      <div id="sirFormView">
+        <div class="sir-sheet" id="printableSirForm">
+          <div class="sir-header">
+            <div class="sir-brand">
+              <img src="dni-logo.jpg" alt="DNI Logo" class="id-logo-img" />
+              <div>
+                <strong>DHANUSH NARPANI IYAKKAM</strong>
+                <span>URUPINAR SIR FORM (SUMMARY INFORMATION RECORD)</span>
+              </div>
+            </div>
+            <div class="sir-meta-right">
+              <span class="sir-id-pill" id="sirMemberIdBadge">DNI-XXX-2026-0001</span>
+              <small id="sirSubmittedDate">Submitted: —</small>
+            </div>
+          </div>
+
+          <div class="sir-top-row">
+            <div class="sir-photo-box">
+              <img id="sirPhotoImg" alt="Member Photo" hidden />
+              <span id="sirPhotoPlaceholder">NO PHOTO</span>
+            </div>
+            <div class="sir-summary-grid" id="sirSummaryGrid"></div>
+          </div>
+
+          <div id="sirSectionsWrap" class="sir-sections-wrap"></div>
+        </div>
+
+        <div class="modal-actions mt-sm">
+          <button type="button" id="printSirFormBtn" class="btn btn-outline-red">
+            Print SIR Form
+          </button>
+          <button type="button" id="switchToCardBtn" class="btn btn-red">
+            View ID Card
+          </button>
+        </div>
+      </div>
+
+      <!-- View 2: Digital ID Card (Front & Back) -->
+      <div id="idCardView" hidden>
+        <div class="id-card-pair" id="printableIdCard">
+          <!-- Front Side -->
+          <div class="id-card-side">
+            <span class="card-side-tag">FRONT SIDE</span>
+            <div class="id-card">
+              <div class="id-card-top">
+                <div class="id-brand">
+                  <img src="dni-logo.jpg" alt="DNI Logo" class="id-logo-img" />
+                  <div>
+                    <strong id="cardFrontOrg">DHANUSH NARPANI IYAKKAM</strong>
+                    <span id="cardFrontSub">MEMBERSHIP CARD</span>
+                  </div>
+                </div>
+                <span class="id-district-badge" id="cardDistrictBadge">TN • ---</span>
+              </div>
+
+              <div class="id-card-body">
+                <div class="id-photo-box">
+                  <img id="cardPhotoImg" alt="Member Photo" hidden />
+                  <span id="cardPhotoPlaceholder">PHOTO</span>
+                </div>
+
+                <div class="id-details">
+                  <div class="id-name" id="cardName">Member Name</div>
+                  <div class="id-role" id="cardWing">Urupinar</div>
+
+                  <div class="id-meta-grid">
+                    <div>
+                      <label id="cardLblDistrict">District</label>
+                      <span id="cardDistrict">—</span>
+                    </div>
+                    <div>
+                      <label id="cardLblBlood">Blood Group</label>
+                      <span id="cardBlood" class="blood-tag">—</span>
+                    </div>
+                    <div>
+                      <label id="cardLblMobile">Mobile</label>
+                      <span id="cardMobile">—</span>
+                    </div>
+                    <div>
+                      <label id="cardLblId">Member ID</label>
+                      <span id="cardId">—</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="id-card-footer" aria-hidden="true">
+                <span>&nbsp;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Side -->
+          <div class="id-card-side">
+            <span class="card-side-tag">BACK SIDE</span>
+            <div class="id-card id-card-back">
+              <div class="id-card-top">
+                <div class="id-brand">
+                  <img src="dni-logo.jpg" alt="DNI Logo" class="id-logo-img" />
+                  <div>
+                    <strong id="cardBackOrg">DHANUSH NARPANI IYAKKAM</strong>
+                    <span id="cardBackSub">MEMBERSHIP CARD</span>
+                  </div>
+                </div>
+                <span class="id-district-badge" id="cardBackIdBadge">DNI-XXX</span>
+              </div>
+
+              <div class="id-back-body">
+                <div class="id-back-grid">
+                  <div>
+                    <label id="cardLblGuardian">Father's / Spouse's Name</label>
+                    <span id="cardBackGuardian">—</span>
+                  </div>
+                  <div>
+                    <label id="cardLblDob">Date of Birth</label>
+                    <span id="cardBackDob">—</span>
+                  </div>
+                  <div>
+                    <label id="cardLblPadhavi">Padhavi &amp; Unit</label>
+                    <span id="cardBackPadhavi">—</span>
+                  </div>
+                  <div>
+                    <label id="cardLblDonor">Blood Donor</label>
+                    <span id="cardBackDonor">—</span>
+                  </div>
+                  <div class="full">
+                    <label id="cardLblAddress">Residential Address</label>
+                    <span id="cardBackAddress">—</span>
+                  </div>
+                </div>
+
+                <div class="id-back-bottom">
+                  <p class="id-back-note" id="cardBackNote">
+                    This card is issued by Dhanush Narpani Iyakkam for community welfare activities. If found, please return to the nearest district office.
+                  </p>
+                  <div class="id-sign-box">
+                    <div class="id-sign-pair">
+                      <img src="dni-signature.png" alt="Authorized Signature 1" class="id-sign-img" />
+                      <img src="dni-signature-2.png" alt="Authorized Signature 2" class="id-sign-img" />
+                    </div>
+                    <span id="cardSignLabel">Authorized Signatory</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="id-card-footer" aria-hidden="true">
+                <span>&nbsp;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions mt-sm">
+          <button type="button" id="backToSirBtn" class="btn btn-outline-red">
+            ← Back to SIR Form
+          </button>
+          <button type="button" id="printMemberCardBtn" class="btn btn-red">
+            Print / Save Front &amp; Back Card
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>DHANUSH Narpani Iyakkam</strong>
+        <p>Admin Portal • District Member Records &amp; ID Card Issuance</p>
+      </div>
+      <div class="footer-right">
+        <a href="index.html" class="footer-link">Urupinar Portal</a>
+        <span>• 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="admin.js"></script>
+</body>
+
+</html>

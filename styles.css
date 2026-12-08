@@ -874,6 +874,8 @@ textarea.is-invalid {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .id-photo-box span {
@@ -2282,8 +2284,10 @@ textarea.is-invalid {
 }
 
 .id-card-pair .id-role {
-  font-size: 0.68rem;
-  margin-bottom: 0.3rem;
+  font-size: 0.65rem;
+  line-height: 1.25;
+  margin-bottom: 0.25rem;
+  white-space: normal;
 }
 
 .id-card-pair .id-meta-grid {

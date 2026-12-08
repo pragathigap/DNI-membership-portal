@@ -186,6 +186,39 @@ async function renderDashboard() {
   });
 }
 
+function formatFrontTitle(member) {
+  const padhavi = (member.padhavi || '').trim();
+  const area = (member.padhaviArea || '').trim();
+  const wing = (member.wing || '').trim();
+
+  if (!padhavi || padhavi === 'மாவட்ட நிர்வாகி' || padhavi.startsWith('Mavatta Nirvagi')) {
+    return wing || padhavi;
+  }
+
+  // Strip "நிர்வாகி" from Padhavi (e.g. "நகர நிர்வாகி" -> "நகர", "இளைஞர் அணி நிர்வாகி" -> "இளைஞர் அணி")
+  const padhaviBase = padhavi
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s*நிர்வாகி$/u, '')
+    .replace(/\s*Nirvagi$/i, '')
+    .trim();
+
+  // Strip leading "மாவட்டத் / மாவட்டச் / மாவட்ட" from Poruppu when a non-district Padhavi is chosen
+  const shortWing = wing
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/^மாவட்ட[த்|ச்]?\s+/u, '')
+    .replace(/^Mavatta\s+/i, '')
+    .trim();
+
+  // If area is like "தொகுதி - மயிலாப்பூர்", format as "மயிலாப்பூர் தொகுதி"
+  let formattedArea = area;
+  if (area.includes(' - ')) {
+    const [unitPart, namePart] = area.split(' - ').map((s) => s.trim());
+    formattedArea = `${namePart} ${unitPart}`.trim();
+  }
+
+  return [formattedArea, padhaviBase, shortWing].filter(Boolean).join(' ');
+}
+
 function switchModalView(view) {
   const showCard = view === 'card';
   sirFormView.hidden = showCard;
@@ -255,14 +288,11 @@ function openMemberDetail(memberId, initialView = 'sir') {
   cardDistrictBadge.textContent = `TN • ${code}`;
   cardName.textContent = member.fullName;
   const frontPadhaviEl = document.getElementById('cardFrontPadhavi');
-  const padhaviFullText = member.padhaviArea
-    ? `${member.padhavi || '—'} (${member.padhaviArea})`
-    : (member.padhavi || '');
   if (frontPadhaviEl) {
-    frontPadhaviEl.textContent = padhaviFullText;
-    frontPadhaviEl.hidden = !padhaviFullText;
+    frontPadhaviEl.textContent = '';
+    frontPadhaviEl.hidden = true;
   }
-  cardWing.textContent = member.wing;
+  cardWing.textContent = formatFrontTitle(member);
   cardDistrict.textContent = member.district;
   cardBlood.textContent = member.bloodGroup;
   cardMobile.textContent = `+91 ${member.mobile}`;

@@ -191,8 +191,10 @@ function switchModalView(view) {
   const showCard = view === 'card';
   sirFormView.hidden = showCard;
   idCardView.hidden = !showCard;
-  detailModalEyebrow.textContent = showCard ? 'Membership ID Card' : 'Official Member Record';
-  detailModalTitle.textContent = showCard ? 'Urupinar Digital ID Card' : 'Urupinar SIR Form';
+  detailModalEyebrow.hidden = showCard;
+  detailModalEyebrow.textContent = showCard ? '' : 'Official Member Record';
+  detailModalTitle.textContent = showCard ? 'MEMBERSHIP ID CARD' : 'Urupinar SIR Form';
+  detailModalTitle.classList.toggle('modal-title-highlight', showCard);
 }
 
 function buildSirPart(title, fields) {
@@ -254,6 +256,14 @@ function openMemberDetail(memberId, initialView = 'sir') {
 
   cardDistrictBadge.textContent = `TN • ${code}`;
   cardName.textContent = member.fullName;
+  const frontPadhaviEl = document.getElementById('cardFrontPadhavi');
+  const padhaviFullText = member.padhaviArea
+    ? `${member.padhavi || '—'} (${member.padhaviArea})`
+    : (member.padhavi || '');
+  if (frontPadhaviEl) {
+    frontPadhaviEl.textContent = padhaviFullText;
+    frontPadhaviEl.hidden = !padhaviFullText;
+  }
   cardWing.textContent = member.wing;
   cardDistrict.textContent = member.district;
   cardBlood.textContent = member.bloodGroup;

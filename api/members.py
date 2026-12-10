@@ -1,4 +1,5 @@
 import json
+import mimetypes
 import os
 import sys
 from urllib.parse import parse_qs, unquote
@@ -10,6 +11,8 @@ if ROOT_DIR not in sys.path:
 from server import STATE_TABLES, get_conn, init_db, row_to_member
 
 _db_ready = False
+
+BLOCKED_EXTENSIONS = {".py", ".sql", ".xlsx", ".pdf", ".db", ".env", ".toml", ".json", ".txt"}
 
 
 def ensure_db():
@@ -40,16 +43,51 @@ def json_response(start_response, status_code, payload):
     return [body]
 
 
+def serve_static(start_response, path):
+    rel = path.lstrip("/") or "index.html"
+    if ".." in rel or rel.startswith(".") or rel.startswith("api/"):
+        return json_response(start_response, 404, {"error": "Not found"})
+
+    _, ext = os.path.splitext(rel.lower())
+    if ext in BLOCKED_EXTENSIONS:
+        return json_response(start_response, 404, {"error": "Not found"})
+
+    full_path = os.path.abspath(os.path.join(ROOT_DIR, rel))
+    if not full_path.startswith(ROOT_DIR) or not os.path.isfile(full_path):
+        return json_response(start_response, 404, {"error": "Not found"})
+
+    ctype, _ = mimetypes.guess_type(full_path)
+    if not ctype:
+        ctype = "application/octet-stream"
+    if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
+        ctype = f"{ctype}; charset=utf-8"
+
+    with open(full_path, "rb") as f:
+        data = f.read()
+
+    start_response(
+        "200 OK",
+        [
+            ("Content-Type", ctype),
+            ("Content-Length", str(len(data))),
+        ],
+    )
+    return [data]
+
+
 def app(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET").upper()
+    path = environ.get("PATH_INFO", "/") or "/"
+
+    if not path.startswith("/api/members"):
+        return serve_static(start_response, path)
+
     if method == "OPTIONS":
         return json_response(start_response, 200, {"ok": True})
 
     qs = parse_qs(environ.get("QUERY_STRING", ""))
     state = (qs.get("state", ["tamilnadu"])[0] or "tamilnadu").lower()
     table = STATE_TABLES.get(state, "members")
-
-    path = environ.get("PATH_INFO", "/api/members")
 
     try:
         ensure_db()

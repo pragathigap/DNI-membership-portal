@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhanush Narpani Iyakkam (Andhra Pradesh) — Member Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Top Utility Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span data-i18n="topStripLeft">Member Portal • Andhra Pradesh</span>
+      
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Dhanush Narpani Iyakkam (Andhra Pradesh) Member Portal">
+        <img src="dni-logo.jpg" alt="Dhanush Narpani Iyakkam (Andhra Pradesh) Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">Dhanush Narpani Iyakkam (Andhra Pradesh)</h1>
+          <p data-i18n="brandSub">Member Registration Portal</p>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <div class="state-select-wrap">
+          <select id="stateSelector" class="state-select" aria-label="Select State">
+            <option value="tamilnadu">Tamil Nadu</option>
+            <option value="mumbai">Maharashtra</option>
+            <option value="kerala">Kerala</option>
+            <option value="andhra" selected>Andhra Pradesh</option>
+          </select>
+        </div>
+        
+        <button type="button" id="openChatHeaderBtn" class="btn btn-red btn-sm" data-i18n="aiHeaderBtn">
+          ✦ AI Assistant
+        </button>
+        <button type="button" id="tnLogoutBtn" class="btn btn-ghost btn-sm" hidden>Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero hero-3d">
+    <div class="hero-3d-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill" data-i18n="heroPill">
+          <span class="dot"></span>
+          26 Districts • Unified Welfare Network
+        </div>
+        <h2 data-i18n="heroTitle">Join as an <span class="text-red">Member</span> of Your District</h2>
+        <p data-i18n="heroDesc">
+          Fill out the official membership form below to enroll in <strong>Dhanush Narpani Iyakkam (Andhra Pradesh)</strong>.
+          Select your district from our Andhra Pradesh network, complete the 3 simple steps, and submit your
+          application. Your official Member ID Card is managed by coordinators in the Admin Portal.
+        </p>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>26</strong>
+            <span data-i18n="metricDist">Districts Covered</span>
+          </div>
+          <div class="metric">
+            <strong data-i18n="metricInstantVal">3 Steps</strong>
+            <span data-i18n="metricInstant">Quick Application</span>
+          </div>
+          <div class="metric">
+            <strong>100%</strong>
+            <span data-i18n="metricVerified">Verified Enrollment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card tilt-3d" data-tilt>
+        <div class="card-sheen" aria-hidden="true"></div>
+        <div class="hero-card-header">
+          <span class="hero-card-tag" data-i18n="enrollProcess">Enrollment Process</span>
+          <span class="hero-card-step" data-i18n="urupinarPortalBadge">Member Portal</span>
+        </div>
+        <ul class="checklist" data-i18n="heroChecklist">
+          <li>Select your district from the 49-district directory</li>
+          <li>Choose your Designation and enter your personal &amp; Aadhaar details</li>
+          <li>Preview your full application and submit securely</li>
+          <li>District coordinators review &amp; issue your official ID Card</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Andhra Pradesh 26-District Static Login Gate -->
+    <section id="tnDistrictLoginSection" class="admin-login-wrap" style="padding: 2rem 1rem;">
+      <div class="admin-login-card">
+        <div class="hero-pill">
+          <span class="dot"></span>
+          Andhra Pradesh • 26 District Portals
+        </div>
+        <h2>District Portal Sign In</h2>
+        <p class="modal-subtitle">
+          Sign in with your Andhra Pradesh district credentials to access the Member Registration Form.
+        </p>
+
+        <form id="tnDistrictLoginForm" novalidate>
+          <div class="form-group">
+            <label for="tnLoginUser">District Username</label>
+            <input type="text" id="tnLoginUser" placeholder="Enter district user ID" required />
+          </div>
+          <div class="form-group mt-xs">
+            <label for="tnLoginPass">Password</label>
+            <input type="password" id="tnLoginPass" placeholder="••••••••" required />
+          </div>
+          <span class="error-msg" id="tnLoginError"></span>
+
+          <button type="submit" class="btn btn-red full-btn mt-sm">Sign In to Member Form</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="container portal-layout" id="tamilnaduPortalContent" hidden>
+      <!-- 1st Box (Top): Member Guide & Guidelines -->
+      <section class="sidebar-card guide-box" id="guidelines" aria-label="Member Guide">
+        <div class="sidebar-card-head">
+          <span class="live-pill" data-i18n="guideBadge">URUPINAR GUIDE</span>
+          <h4 data-i18n="guideHeading">After Submission &amp; Guidelines</h4>
+        </div>
+
+        <div class="guide-box-grid">
+          <div class="info-callout">
+            <strong data-i18n="memberIdOnlyTitle">Application Confirmation</strong>
+            <p data-i18n="memberIdOnlyDesc">
+              After completing all 3 sections, use <strong>Preview Full Form</strong> to verify your details
+              and submit. Your application is securely recorded for district verification.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="guide-subhead" data-i18n="guidelinesTitle">Membership Guidelines</h4>
+            <ul class="guidelines-list" data-i18n="guidelinesList">
+              <li>Open to all residents aged 18+ across all 49 organizational districts.</li>
+              <li>One membership per mobile number is recommended for district coordination.</li>
+              <li>Your official Member ID Card and full member record are managed in the <strong>Admin Portal</strong>.</li>
+              <li>District coordinators may reach out using your registered mobile number.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2nd Box (Below): Registration Form -->
+      <section class="form-panel" id="registration-form" aria-labelledby="formTitle">
+        <div class="panel-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="formEyebrow">Official Enrollment Form</span>
+            <h3 id="formTitle" data-i18n="formTitle">Member Membership Application</h3>
+          </div>
+          <button type="button" id="resetFormBtn" class="btn btn-ghost btn-sm" data-i18n="clearForm">Clear Form</button>
+        </div>
+
+        <!-- Live Form Completion Progress -->
+        <div class="form-progress-wrap" aria-label="Form completion progress">
+          <div class="form-progress-top">
+            <span data-i18n="progressLabel">Application Progress</span>
+            <strong id="progressPercentText">0% Completed</strong>
+          </div>
+          <div class="form-progress-track">
+            <div class="form-progress-fill" id="progressBarFill"></div>
+          </div>
+          <div class="form-step-pills">
+            <span class="step-pill" id="stepPill1" data-i18n="pill1">1. District &amp; Area</span>
+            <span class="step-pill" id="stepPill2" data-i18n="pill2">2. Personal Info</span>
+            <span class="step-pill" id="stepPill3" data-i18n="pill3">3. Contact &amp; Wing</span>
+          </div>
+        </div>
+
+        <form id="urupinarForm" novalidate>
+          <!-- Section 1: District & Location -->
+          <div class="form-section form-step" data-step="1">
+            <div class="section-title-row">
+              <span class="step-num">01</span>
+              <div>
+                <h4 data-i18n="s1Title">District &amp; Area Details</h4>
+                <p data-i18n="s1Sub">Select the district you wish to represent as an Member</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="district">
+                  <span>Andhra Pradesh District (26 Districts)</span> <span class="required">*</span>
+                </label>
+                <div class="select-wrapper">
+                  <select id="district" name="district" required>
+                    <option value="">-- Select Your District (26 Districts) --</option>
+                    <option value="Alluri Sitharama Raju">1. Alluri Sitharama Raju</option>
+                    <option value="Anakapalli">2. Anakapalli</option>
+                    <option value="Ananthapuramu">3. Ananthapuramu</option>
+                    <option value="Annamayya">4. Annamayya</option>
+                    <option value="Bapatla">5. Bapatla</option>
+                    <option value="Chittoor">6. Chittoor</option>
+                    <option value="Dr. B.R. Ambedkar Konaseema">7. Dr. B.R. Ambedkar Konaseema</option>
+                    <option value="East Godavari">8. East Godavari</option>
+                    <option value="Eluru">9. Eluru</option>
+                    <option value="Guntur">10. Guntur</option>
+                    <option value="Kakinada">11. Kakinada</option>
+                    <option value="Krishna">12. Krishna</option>
+                    <option value="Kurnool">13. Kurnool</option>
+                    <option value="Nandyal">14. Nandyal</option>
+                    <option value="NTR">15. NTR</option>
+                    <option value="Palnadu">16. Palnadu</option>
+                    <option value="Parvathipuram Manyam">17. Parvathipuram Manyam</option>
+                    <option value="Prakasam">18. Prakasam</option>
+                    <option value="Sri Potti Sriramulu Nellore">19. Sri Potti Sriramulu Nellore</option>
+                    <option value="Sri Sathya Sai">20. Sri Sathya Sai</option>
+                    <option value="Srikakulam">21. Srikakulam</option>
+                    <option value="Tirupati">22. Tirupati</option>
+                    <option value="Visakhapatnam">23. Visakhapatnam</option>
+                    <option value="Vizianagaram">24. Vizianagaram</option>
+                    <option value="West Godavari">25. West Godavari</option>
+                    <option value="YSR Kadapa">26. YSR Kadapa</option>
+                  </select>
+                </div>
+                <span class="field-hint" id="districtCodeHint">Select a district to assign your district code</span>
+                <span class="error-msg" id="districtError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="houseNo"><span data-i18n="lblHouseNo">House No. / Door No.</span> <span
+                    class="required">*</span></label>
+                <input type="text" id="houseNo" name="houseNo" data-i18n-placeholder="phHouseNo" placeholder="e.g., No. 44/86" required />
+                <span class="error-msg" id="houseNoError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="address"><span data-i18n="lblAddress">Residential Address</span> <span
+                    class="required">*</span></label>
+                <textarea id="address" name="address" rows="2" data-i18n-placeholder="phAddress" placeholder="Door No., Street Name, Landmark"
+                  required></textarea>
+                <span class="error-msg" id="addressError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="pincode"><span data-i18n="lblPincode">Pincode</span> <span class="required">*</span></label>
+                <input type="text" id="pincode" name="pincode" inputmode="numeric" maxlength="6" placeholder="600001"
+                  required />
+                <span class="error-msg" id="pincodeError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="padhavi"><span data-i18n="lblDesignation">Designation</span> <span class="required">*</span></label>
+                <div class="select-wrapper">
+                  <select id="padhavi" name="padhavi" required>
+                    <option value="">-- Select Designation --</option>
+                    <option value="District Coordinator">District Coordinator</option>
+                    <option value="Youth Wing Coordinator">Youth Wing Coordinator</option>
+                    <option value="Constituency Coordinator">Constituency Coordinator</option>
+                    <option value="City / Town Coordinator">City / Town Coordinator</option>
+                    <option value="Block / Union Coordinator">Block / Union Coordinator</option>
+                    <option value="Area / Zone Coordinator">Area / Zone Coordinator</option>
+                    <option value="Branch Coordinator">Branch Coordinator</option>
+                    <option value="Women's Wing Coordinator">Women's Wing Coordinator</option>
+                    <option value="Student Wing Coordinator">Student Wing Coordinator</option>
+                    <option value="IT / Social Media Wing Coordinator">IT / Social Media Wing Coordinator</option>
+                    <option value="NRI / Overseas Wing">NRI / Overseas Wing</option>
+                    <option value="Farmers Wing">Farmers Wing</option>
+                    <option value="Fishermen Wing">Fishermen Wing</option>
+                    <option value="Medical Wing">Medical Wing</option>
+                  </select>
+                </div>
+                <span class="error-msg" id="padhaviError"></span>
+              </div>
+              <div class="form-group full-width" id="specialUnitGroup" hidden>
+                <label><span data-i18n="lblSelectUnit">Select Unit Type</span> <span class="required">*</span></label>
+                <div class="unit-tick-grid" id="unitTickGrid">
+                  <label class="unit-tick-card">
+                    <input type="checkbox" name="specialUnit" value="மாவட்டம்" />
+                    <span data-i18n="unitMavattam">மாவட்டம்</span>
+                  </label>
+                  <label class="unit-tick-card">
+                    <input type="checkbox" name="specialUnit" value="தொகுதி" />
+                    <span data-i18n="unitThoguthi">தொகுதி</span>
+                  </label>
+                  <label class="unit-tick-card">
+                    <input type="checkbox" name="specialUnit" value="பகுதி" />
+                    <span data-i18n="unitPagudhi">பகுதி</span>
+                  </label>
+                  <label class="unit-tick-card">
+                    <input type="checkbox" name="specialUnit" value="கிளை" />
+                    <span data-i18n="unitKilai">கிளை</span>
+                  </label>
+                  <label class="unit-tick-card">
+                    <input type="checkbox" name="specialUnit" value="நகரம்" />
+                    <span data-i18n="unitNagaram">நகரம்</span>
+                  </label>
+                  <label class="unit-tick-card">
+                    <input type="checkbox" name="specialUnit" value="ஒன்றியம்" />
+                    <span data-i18n="unitOndriyam">ஒன்றியம்</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="specialUnitError"></span>
+              </div>
+
+              <div class="form-group full-width" id="padhaviAreaGroup" hidden>
+                <label for="padhaviArea"><span id="padhaviAreaLabel">Area Name</span> <span class="required">*</span></label>
+                <div class="combobox-wrap" id="padhaviAreaCombobox">
+                  <input type="text" id="padhaviArea" name="padhaviArea" placeholder="Enter name" autocomplete="off" />
+                  <span class="combobox-arrow" aria-hidden="true">▾</span>
+                  <ul class="combobox-menu" id="padhaviAreaMenu" hidden role="listbox"></ul>
+                </div>
+                <span class="error-msg" id="padhaviAreaError"></span>
+              </div>
+            </div>
+
+            <div class="step-nav">
+              <span></span>
+              <button type="button" class="btn btn-red next-step-btn" data-next="2" data-i18n="btnNext2">
+                Next: Personal Info →
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 2: Personal Details -->
+          <div class="form-section form-step" data-step="2" hidden>
+            <div class="section-title-row">
+              <span class="step-num">02</span>
+              <div>
+                <h4 data-i18n="s2Title">Personal Information</h4>
+                <p data-i18n="s2Sub">Used by the Admin Portal to generate your official Member Card</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="fullName"><span data-i18n="lblFullName">Full Name</span> <span
+                    class="required">*</span></label>
+                <input type="text" id="fullName" name="fullName" data-i18n-placeholder="phFullName" placeholder="Enter your full name" required />
+                <span class="error-msg" id="fullNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="guardianName"><span data-i18n="lblGuardian">Father's / Spouse's Name</span> <span class="required">*</span></label>
+                <input type="text" id="guardianName" name="guardianName" data-i18n-placeholder="phGuardian" placeholder="Enter guardian name" required />
+                <span class="error-msg" id="guardianNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dob"><span data-i18n="lblDob">Date of Birth</span> <span class="required">*</span></label>
+                <input type="date" id="dob" name="dob" required />
+                <span class="error-msg" id="dobError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="gender"><span data-i18n="lblGender">Gender</span> <span class="required">*</span></label>
+                <div class="select-wrapper">
+                  <select id="gender" name="gender" required>
+                    <option value="" data-i18n="optGender">-- Select Gender --</option>
+                    <option value="Male" data-i18n="optMale">Male</option>
+                    <option value="Female" data-i18n="optFemale">Female</option>
+                    <option value="Other" data-i18n="optOther">Other</option>
+                  </select>
+                </div>
+                <span class="error-msg" id="genderError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bloodGroup"><span data-i18n="lblBlood">Blood Group</span> <span class="required">*</span></label>
+                <div class="select-wrapper">
+                  <select id="bloodGroup" name="bloodGroup" required>
+                    <option value="" data-i18n="optBlood">-- Select Blood Group --</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                  </select>
+                </div>
+                <span class="error-msg" id="bloodGroupError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="aadhaar"><span data-i18n="lblAadhaar">Aadhaar Number</span> <span
+                    class="required">*</span></label>
+                <input
+                  type="text"
+                  id="aadhaar"
+                  name="aadhaar"
+                  inputmode="numeric"
+                  maxlength="12"
+                  data-i18n-placeholder="phAadhaar"
+                  placeholder="Enter 12-digit Aadhaar number"
+                  required
+                />
+                <span class="error-msg" id="aadhaarError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="photoInput" data-i18n="lblPhoto">Passport Photo (Optional — Stored for Admin ID Card)</label>
+                <div class="file-upload-box">
+                  <input type="file" id="photoInput" accept="image/png, image/jpeg, image/webp" />
+                  <div class="file-upload-text" id="photoUploadLabel" data-i18n="photoUploadLabel">
+                    <strong>Click to upload photo</strong> or drag &amp; drop (JPG, PNG up to 2MB)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-outline-red prev-step-btn" data-prev="1" data-i18n="btnPrev">
+                ← Previous
+              </button>
+              <button type="button" class="btn btn-red next-step-btn" data-next="3" data-i18n="btnNext3">
+                Next: Contact &amp; Wing →
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 3: Contact & Membership Wing -->
+          <div class="form-section form-step" data-step="3" hidden>
+            <div class="section-title-row">
+              <span class="step-num">03</span>
+              <div>
+                <h4 data-i18n="s3Title">Contact &amp; Narpani Wing</h4>
+                <p data-i18n="s3Sub">How district coordinators can reach you for welfare activities</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="mobile"><span data-i18n="lblMobile">Mobile Number</span> <span
+                    class="required">*</span></label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">+91</span>
+                  <input type="tel" id="mobile" name="mobile" inputmode="numeric" maxlength="10"
+                    placeholder="9876543210" required />
+                </div>
+                <span class="error-msg" id="mobileError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="whatsapp" data-i18n="lblWhatsapp">WhatsApp Number</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">+91</span>
+                  <input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" maxlength="10"
+                    data-i18n-placeholder="phWhatsapp" placeholder="Same or alternate" />
+                </div>
+                <label class="inline-check">
+                  <input type="checkbox" id="sameAsMobile" />
+                  <span data-i18n="lblSameMobile">Same as mobile number</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="email" data-i18n="lblEmail">Email Address (Optional)</label>
+                <input type="email" id="email" name="email" placeholder="member@example.com" />
+                <span class="error-msg" id="emailError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="wing"><span data-i18n="lblWing">Preferred Wing / Role</span> <span class="required">*</span></label>
+                <div class="select-wrapper" id="wingSelectWrap">
+                  <select id="wing" name="wing" required>
+                    <option value="" data-i18n="optRole">-- Select Role --</option>
+                    <option value="President">President</option>
+                    <option value="Vice President">Vice President</option>
+                    <option value="Secretary">Secretary</option>
+                    <option value="Joint Secretary">Joint Secretary</option>
+                    <option value="Member">Member</option>
+                  </select>
+                </div>
+                <input
+                  type="text"
+                  id="customWingInput"
+                  name="customWingInput"
+                  data-i18n-placeholder="phCustomWing"
+                  placeholder="Enter your Poruppu / Role"
+                  autocomplete="off"
+                  hidden
+                />
+                <span class="error-msg" id="wingError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="inline-check blood-donor-check">
+                  <input type="checkbox" id="bloodDonor" name="bloodDonor" />
+                  <span data-i18n="lblBloodDonor">I am willing to be listed as a voluntary emergency blood donor in my district</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Declaration -->
+            <div class="declaration-box mt-sm">
+              <label class="inline-check">
+                <input type="checkbox" id="declaration" required />
+                <span data-i18n="lblDeclaration">
+                  I hereby declare that the information provided above is true and accurate. I agree to
+                  uphold the values and community service mission of <strong>Dhanush Narpani Iyakkam (Andhra Pradesh)</strong>.
+                  <span class="required">*</span>
+                </span>
+              </label>
+              <span class="error-msg" id="declarationError"></span>
+            </div>
+
+            <div class="step3-unlock-hint" id="step3UnlockHint" data-i18n="unlockHint">
+              Fill in your <strong>Mobile Number</strong>, <strong>Preferred Wing</strong>, and accept the
+              <strong>Declaration</strong> above to unlock Preview &amp; Submit.
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-outline-red prev-step-btn" data-prev="2" data-i18n="btnPrev">
+                ← Previous
+              </button>
+              <div class="step3-actions" id="step3FinalActions" hidden>
+                <button type="button" id="previewFormBtn" class="btn btn-outline-red" data-i18n="btnPreview">
+                  Preview Full Form
+                </button>
+                <button type="submit" id="submitFormBtn" class="btn btn-red btn-lg" data-i18n="btnSubmit">
+                  Submit Application
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Full Form Preview Modal -->
+  <div class="modal-backdrop" id="formPreviewModal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="previewModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header-row">
+        <div>
+          <span class="section-eyebrow" data-i18n="previewEyebrow">Review Your Application</span>
+          <h3 id="previewModalTitle" data-i18n="previewTitle">Full Form Preview</h3>
+        </div>
+        <button type="button" id="closePreviewBtn" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+      </div>
+
+      <div id="previewContent" class="preview-sections-grid"></div>
+
+      <div class="modal-actions mt-sm">
+        <button type="button" id="editFromPreviewBtn" class="btn btn-outline-red" data-i18n="btnEditPreview">← Edit
+          Form</button>
+        <button type="button" id="confirmSubmitFromPreviewBtn" class="btn btn-red" data-i18n="btnConfirmPreview">
+          Confirm &amp; Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop" id="successModal" hidden role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-card">
+      <div class="modal-success-icon" aria-hidden="true">✓</div>
+      <h3 id="successTitle" data-i18n="successTitle">Application Successfully Submitted!</h3>
+      <p class="modal-subtitle" data-i18n="successSub">
+        Thank you for joining <strong>Dhanush Narpani Iyakkam (Andhra Pradesh)</strong>. Your Member application has been received.
+      </p>
+
+      <p class="modal-note" data-i18n="successNote">
+        Your submitted details and Member ID Card are managed by authorized coordinators in the Admin Portal.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" id="closeSuccessBtn" class="btn btn-red" data-i18n="btnDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="brandTitle">Dhanush Narpani Iyakkam (Andhra Pradesh)</strong>
+        <p data-i18n="footerSub">Member Portal • Serving all 38 districts of Tamil Nadu.</p>
+      </div>
+      <div class="footer-right">
+        <span data-i18n="footerRight">Member Enrollment Portal • 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Assistant Chatbot -->
+  <div class="chatbot-wrapper" id="chatbotWrapper">
+    <div class="chatbot-window" id="chatbotWindow" hidden role="dialog" aria-label="DNI AI உதவியாளர்">
+      <div class="chatbot-header">
+        <div class="chatbot-title">
+          <div class="chatbot-avatar" aria-hidden="true">AI</div>
+          <div>
+            <strong data-i18n="aiTitle">DNI AI Assistant</strong>
+            <span data-i18n="aiSubtitle"><span class="online-dot"></span> Member Enrollment Guide</span>
+          </div>
+        </div>
+        <button type="button" id="closeChatBtn" class="chatbot-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="chatbot-messages" id="chatbotMessages" aria-live="polite"></div>
+
+      <div class="chatbot-quick-chips" id="chatbotQuickChips">
+        <button type="button" class="chip-btn" id="chipHow" data-i18n="chipHow" data-prompt="How to join?">How to
+          join?</button>
+        <button type="button" class="chip-btn" id="chipCheck" data-i18n="chipCheck" data-prompt="Check my form">Check my
+          form</button>
+        <button type="button" class="chip-btn" id="chipAfter" data-i18n="chipAfter" data-prompt="After submit?">After
+          submit?</button>
+        <button type="button" class="chip-btn" id="chipWing" data-i18n="chipWing" data-prompt="Choose a wing">Choose a
+          wing</button>
+      </div>
+
+      <form class="chatbot-input-row" id="chatbotForm">
+        <input type="text" id="chatbotInput" placeholder="Ask anything or type your district..." autocomplete="off" />
+        <button type="submit" id="chatbotSendBtn" class="btn btn-red btn-sm" data-i18n="aiSend">Send</button>
+      </form>
+    </div>
+
+    <button type="button" class="chatbot-fab" id="chatbotFab" aria-label="Open DNI AI Assistant">
+      <span class="fab-icon">✦</span>
+      <span class="fab-text" data-i18n="aiFab">AI Guide</span>
+    </button>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -34,6 +34,14 @@
       </a>
 
       <nav class="header-nav" aria-label="Admin Navigation">
+        <div class="state-select-wrap">
+          <select id="stateSelector" class="state-select" aria-label="Select State">
+            <option value="tamilnadu">Tamil Nadu</option>
+            <option value="mumbai">Maharashtra</option>
+            <option value="kerala">Kerala</option>
+            <option value="andhra">Andhra Pradesh</option>
+          </select>
+        </div>
         <a href="index.html" class="btn btn-outline-red btn-sm">← Urupinar Portal</a>
         <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm" hidden>Sign Out</button>
       </nav>
@@ -304,6 +312,10 @@
                   <div>
                     <label id="cardLblDonor">Blood Donor</label>
                     <span id="cardBackDonor">—</span>
+                  </div>
+                  <div>
+                    <label id="cardLblState">State</label>
+                    <span id="cardBackState">—</span>
                   </div>
                   <div class="full">
                     <label id="cardLblAddress">Residential Address</label>

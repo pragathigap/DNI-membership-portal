@@ -34,6 +34,14 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary Navigation">
+        <div class="state-select-wrap">
+          <select id="stateSelector" class="state-select" aria-label="Select State">
+            <option value="tamilnadu">Tamil Nadu</option>
+            <option value="mumbai">Maharashtra</option>
+            <option value="kerala">Kerala</option>
+            <option value="andhra">Andhra Pradesh</option>
+          </select>
+        </div>
         <div class="lang-switch" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn is-active" data-lang="ta">தமிழ்</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -41,6 +49,7 @@
         <button type="button" id="openChatHeaderBtn" class="btn btn-red btn-sm" data-i18n="aiHeaderBtn">
           ✦ AI Assistant
         </button>
+        <button type="button" id="tnLogoutBtn" class="btn btn-ghost btn-sm" hidden>Sign Out</button>
       </nav>
     </div>
   </header>
@@ -98,7 +107,35 @@
 
   <!-- Main Content -->
   <main class="main-content">
-    <div class="container portal-layout">
+    <!-- Tamil Nadu 49-District Static Login Gate -->
+    <section id="tnDistrictLoginSection" class="admin-login-wrap" style="padding: 2rem 1rem;">
+      <div class="admin-login-card">
+        <div class="hero-pill">
+          <span class="dot"></span>
+          Tamil Nadu • 49 District Portals
+        </div>
+        <h2>District Portal Sign In</h2>
+        <p class="modal-subtitle">
+          Sign in with your district credentials to access the Urupinar Registration Form.
+        </p>
+
+        <form id="tnDistrictLoginForm" novalidate>
+          <div class="form-group">
+            <label for="tnLoginUser">District Username</label>
+            <input type="text" id="tnLoginUser" placeholder="e.g. dni_sch" required />
+          </div>
+          <div class="form-group mt-xs">
+            <label for="tnLoginPass">Password</label>
+            <input type="password" id="tnLoginPass" placeholder="••••••••" required />
+          </div>
+          <span class="error-msg" id="tnLoginError"></span>
+
+          <button type="submit" class="btn btn-red full-btn mt-sm">Sign In to Urupinar Form</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="container portal-layout" id="tamilnaduPortalContent" hidden>
       <!-- 1st Box (Top): Urupinar Guide & Guidelines -->
       <section class="sidebar-card guide-box" id="guidelines" aria-label="Urupinar Guide">
         <div class="sidebar-card-head">

@@ -22,3 +22,79 @@ CREATE TABLE IF NOT EXISTS members (
   photo TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+
+CREATE TABLE IF NOT EXISTS mumbai_members (
+  id TEXT PRIMARY KEY,
+  language TEXT NOT NULL DEFAULT 'ta',
+  district TEXT NOT NULL,
+  district_code TEXT NOT NULL,
+  house_no TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL,
+  pincode TEXT NOT NULL,
+  padhavi TEXT NOT NULL DEFAULT '',
+  padhavi_area TEXT NOT NULL DEFAULT '',
+  full_name TEXT NOT NULL,
+  guardian_name TEXT NOT NULL,
+  dob TEXT NOT NULL,
+  gender TEXT NOT NULL,
+  blood_group TEXT NOT NULL,
+  aadhaar TEXT NOT NULL,
+  mobile TEXT NOT NULL,
+  whatsapp TEXT,
+  email TEXT,
+  wing TEXT NOT NULL,
+  blood_donor BOOLEAN DEFAULT FALSE,
+  photo TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS kerala_members (
+  id TEXT PRIMARY KEY,
+  language TEXT NOT NULL DEFAULT 'ta',
+  district TEXT NOT NULL,
+  district_code TEXT NOT NULL,
+  house_no TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL,
+  pincode TEXT NOT NULL,
+  padhavi TEXT NOT NULL DEFAULT '',
+  padhavi_area TEXT NOT NULL DEFAULT '',
+  full_name TEXT NOT NULL,
+  guardian_name TEXT NOT NULL,
+  dob TEXT NOT NULL,
+  gender TEXT NOT NULL,
+  blood_group TEXT NOT NULL,
+  aadhaar TEXT NOT NULL,
+  mobile TEXT NOT NULL,
+  whatsapp TEXT,
+  email TEXT,
+  wing TEXT NOT NULL,
+  blood_donor BOOLEAN DEFAULT FALSE,
+  photo TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS andhra_pradesh_members (
+  id TEXT PRIMARY KEY,
+  language TEXT NOT NULL DEFAULT 'ta',
+  district TEXT NOT NULL,
+  district_code TEXT NOT NULL,
+  house_no TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL,
+  pincode TEXT NOT NULL,
+  padhavi TEXT NOT NULL DEFAULT '',
+  padhavi_area TEXT NOT NULL DEFAULT '',
+  full_name TEXT NOT NULL,
+  guardian_name TEXT NOT NULL,
+  dob TEXT NOT NULL,
+  gender TEXT NOT NULL,
+  blood_group TEXT NOT NULL,
+  aadhaar TEXT NOT NULL,
+  mobile TEXT NOT NULL,
+  whatsapp TEXT,
+  email TEXT,
+  wing TEXT NOT NULL,
+  blood_donor BOOLEAN DEFAULT FALSE,
+  photo TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

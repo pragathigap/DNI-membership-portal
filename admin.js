@@ -9,7 +9,15 @@ const {
 
 let cachedMembers = [];
 
-const AUTH_KEY = 'dni_admin_logged_in';
+const _admPathInit = window.location.pathname.toLowerCase();
+const _admState = _admPathInit.includes('admin-mumbai')
+  ? 'mumbai'
+  : _admPathInit.includes('admin-kerala')
+  ? 'kerala'
+  : _admPathInit.includes('admin-andhra')
+  ? 'andhra'
+  : 'tamilnadu';
+const AUTH_KEY = `dni_admin_logged_in_${_admState}`;
 const DEMO_USER = 'admin';
 const DEMO_PASS = 'dni2026';
 
@@ -71,13 +79,398 @@ const cardBackIdBadge = document.getElementById('cardBackIdBadge');
 const cardBackGuardian = document.getElementById('cardBackGuardian');
 const cardBackDob = document.getElementById('cardBackDob');
 const cardBackDonor = document.getElementById('cardBackDonor');
+const cardBackState = document.getElementById('cardBackState');
+const cardLblState = document.getElementById('cardLblState');
 const cardBackAddress = document.getElementById('cardBackAddress');
+
+const DISTRICT_AUTH_KEY = `dni_admin_district_scope_${_admState}`;
+const OTHER_ADMIN_DISTRICT_LOGINS = {
+  "mumbai": {
+    "dni_mh_01": {
+      "pass": "Tu39RrQ45qc%",
+      "district": "Ahmednagar (Ahilyanagar)"
+    },
+    "dni_mh_02": {
+      "pass": "P#j$2Nk5eDFh",
+      "district": "Akola"
+    },
+    "dni_mh_03": {
+      "pass": "BV9&7XoQ6ob$",
+      "district": "Amravati"
+    },
+    "dni_mh_04": {
+      "pass": "Cu42X%Mo#eTL",
+      "district": "Aurangabad (Chhatrapati Sambhajinagar)"
+    },
+    "dni_mh_05": {
+      "pass": "PMpBr%7Q%7WY",
+      "district": "Beed"
+    },
+    "dni_mh_06": {
+      "pass": "&P@o9z2roSHv",
+      "district": "Bhandara"
+    },
+    "dni_mh_07": {
+      "pass": "6e$Ao9$7gBu4",
+      "district": "Buldhana"
+    },
+    "dni_mh_08": {
+      "pass": "DJKv@f5M32Jd",
+      "district": "Chandrapur"
+    },
+    "dni_mh_09": {
+      "pass": "v%R9@ef%KQm6",
+      "district": "Dhule"
+    },
+    "dni_mh_10": {
+      "pass": "fzsLL9ff5UJ*",
+      "district": "Gadchiroli"
+    },
+    "dni_mh_11": {
+      "pass": "F56@waVKPk$g",
+      "district": "Gondia"
+    },
+    "dni_mh_12": {
+      "pass": "8kMv9aoN#5EF",
+      "district": "Hingoli"
+    },
+    "dni_mh_13": {
+      "pass": "3SFU5ea6#zxX",
+      "district": "Jalgaon"
+    },
+    "dni_mh_14": {
+      "pass": "o9kBEw9BssM$",
+      "district": "Jalna"
+    },
+    "dni_mh_15": {
+      "pass": "38u@ZsVYd7bU",
+      "district": "Kolhapur"
+    },
+    "dni_mh_16": {
+      "pass": "dU9BU9%gE@5#",
+      "district": "Latur"
+    },
+    "dni_mh_17": {
+      "pass": "FJ9Brw&RZ5Sa",
+      "district": "Mumbai City"
+    },
+    "dni_mh_18": {
+      "pass": "X5L@%G$Zq2Qh",
+      "district": "Mumbai Suburban"
+    },
+    "dni_mh_19": {
+      "pass": "Bw8G9C@82mrV",
+      "district": "Nagpur"
+    },
+    "dni_mh_20": {
+      "pass": "e6F8&Apu#J6N",
+      "district": "Nanded"
+    },
+    "dni_mh_21": {
+      "pass": "5V655pohdGT@",
+      "district": "Nandurbar"
+    },
+    "dni_mh_22": {
+      "pass": "6EAANan&zv49",
+      "district": "Nashik"
+    },
+    "dni_mh_23": {
+      "pass": "7L3KxT3$xDZW",
+      "district": "Osmanabad (Dharashiv)"
+    },
+    "dni_mh_24": {
+      "pass": "T7rmbbfpRY$9",
+      "district": "Palghar"
+    },
+    "dni_mh_25": {
+      "pass": "sxRf4*E2whMy",
+      "district": "Parbhani"
+    },
+    "dni_mh_26": {
+      "pass": "@ey4bJ9BVBce",
+      "district": "Pune"
+    },
+    "dni_mh_27": {
+      "pass": "XTwE*dwU7RV3",
+      "district": "Raigad"
+    },
+    "dni_mh_28": {
+      "pass": "xh4gGxCoa3#A",
+      "district": "Ratnagiri"
+    },
+    "dni_mh_29": {
+      "pass": "n65M&K2oGxH4",
+      "district": "Sangli"
+    },
+    "dni_mh_30": {
+      "pass": "7E*#6t4yfsQS",
+      "district": "Satara"
+    },
+    "dni_mh_31": {
+      "pass": "#pkRyT4HTw4c",
+      "district": "Sindhudurg"
+    },
+    "dni_mh_32": {
+      "pass": "t8jp&KR2mQCN",
+      "district": "Solapur"
+    },
+    "dni_mh_33": {
+      "pass": "gyrpK%9cMo5Q",
+      "district": "Thane"
+    },
+    "dni_mh_34": {
+      "pass": "v8aZC8fM%Dky",
+      "district": "Wardha"
+    },
+    "dni_mh_35": {
+      "pass": "3&ii3yG9g$yV",
+      "district": "Washim"
+    },
+    "dni_mh_36": {
+      "pass": "vZ45Rycwze&y",
+      "district": "Yavatmal"
+    }
+  },
+  "kerala": {
+    "dni_kl_01": {
+      "pass": "7jXTpE%w7M5e",
+      "district": "Alappuzha"
+    },
+    "dni_kl_02": {
+      "pass": "WZ9Swv2jkV#p",
+      "district": "Ernakulam"
+    },
+    "dni_kl_03": {
+      "pass": "V#dQn2zQ7aw9",
+      "district": "Idukki"
+    },
+    "dni_kl_04": {
+      "pass": "@L7g77EbVMjj",
+      "district": "Kannur"
+    },
+    "dni_kl_05": {
+      "pass": "fv6&Qu5@&Xi$",
+      "district": "Kasaragod"
+    },
+    "dni_kl_06": {
+      "pass": "jEHmZq@x%j77",
+      "district": "Kollam"
+    },
+    "dni_kl_07": {
+      "pass": "y$7%cqJPqD9&",
+      "district": "Kottayam"
+    },
+    "dni_kl_08": {
+      "pass": "ZU69aTbxq#HG",
+      "district": "Kozhikode"
+    },
+    "dni_kl_09": {
+      "pass": "9k2Bir44&wCn",
+      "district": "Malappuram"
+    },
+    "dni_kl_10": {
+      "pass": "X%2uHSvoZAp7",
+      "district": "Palakkad"
+    },
+    "dni_kl_11": {
+      "pass": "ux42Up7GF7*X",
+      "district": "Pathanamthitta"
+    },
+    "dni_kl_12": {
+      "pass": "@PNH36@5ewyy",
+      "district": "Thiruvananthapuram"
+    },
+    "dni_kl_13": {
+      "pass": "M$cE&5&Gd6$i",
+      "district": "Thrissur"
+    },
+    "dni_kl_14": {
+      "pass": "56rpaKnEEp%J",
+      "district": "Wayanad"
+    }
+  },
+  "andhra": {
+    "dni_ap_01": {
+      "pass": "*7BHWiSHmfq9",
+      "district": "Alluri Sitharama Raju"
+    },
+    "dni_ap_02": {
+      "pass": "A27%9rRrkL#p",
+      "district": "Anakapalli"
+    },
+    "dni_ap_03": {
+      "pass": "TFbD7&8o6gAj",
+      "district": "Ananthapuramu"
+    },
+    "dni_ap_04": {
+      "pass": "TjPP69v*ssH2",
+      "district": "Annamayya"
+    },
+    "dni_ap_05": {
+      "pass": "@*Q6BhoEkN4#",
+      "district": "Bapatla"
+    },
+    "dni_ap_06": {
+      "pass": "E*%oy323T8cg",
+      "district": "Chittoor"
+    },
+    "dni_ap_07": {
+      "pass": "&7L8Cx8SHpae",
+      "district": "Dr. B.R. Ambedkar Konaseema"
+    },
+    "dni_ap_08": {
+      "pass": "7*mKonm48zNA",
+      "district": "East Godavari"
+    },
+    "dni_ap_09": {
+      "pass": "Y7TQ3TCwrt@w",
+      "district": "Eluru"
+    },
+    "dni_ap_10": {
+      "pass": "Muka4en9rRC$",
+      "district": "Guntur"
+    },
+    "dni_ap_11": {
+      "pass": "m44G%doAHSuD",
+      "district": "Kakinada"
+    },
+    "dni_ap_12": {
+      "pass": "p9vc72vX$Q6S",
+      "district": "Krishna"
+    },
+    "dni_ap_13": {
+      "pass": "&q94kZ4Ujwg*",
+      "district": "Kurnool"
+    },
+    "dni_ap_14": {
+      "pass": "e7oHD*2KaEK5",
+      "district": "Nandyal"
+    },
+    "dni_ap_15": {
+      "pass": "9QhwHrTSTf%2",
+      "district": "NTR"
+    },
+    "dni_ap_16": {
+      "pass": "s5KH6Qyqu#X#",
+      "district": "Palnadu"
+    },
+    "dni_ap_17": {
+      "pass": "AhT6#Ek7f2JA",
+      "district": "Parvathipuram Manyam"
+    },
+    "dni_ap_18": {
+      "pass": "iGLmw9G8%V3o",
+      "district": "Prakasam"
+    },
+    "dni_ap_19": {
+      "pass": "Z%8nq9&W3&Lh",
+      "district": "Sri Potti Sriramulu Nellore"
+    },
+    "dni_ap_20": {
+      "pass": "9Gx&vo79@6Uz",
+      "district": "Sri Sathya Sai"
+    },
+    "dni_ap_21": {
+      "pass": "%Lonc7Qj%43Z",
+      "district": "Srikakulam"
+    },
+    "dni_ap_22": {
+      "pass": "iTAYGymcg9$5",
+      "district": "Tirupati"
+    },
+    "dni_ap_23": {
+      "pass": "dMbwK2WiaU#2",
+      "district": "Visakhapatnam"
+    },
+    "dni_ap_24": {
+      "pass": "o&5C%qAbK3@2",
+      "district": "Vizianagaram"
+    },
+    "dni_ap_25": {
+      "pass": "VhRJsm@&j23n",
+      "district": "West Godavari"
+    },
+    "dni_ap_26": {
+      "pass": "dYbP2uNM7F$b",
+      "district": "YSR Kadapa"
+    }
+  }
+};
+
+const DISTRICT_LOGINS = {
+    "dni_sch": { pass: "5VPyu$iQjX8N", district: "South Chennai", code: "SCH" },
+    "dni_sce": { pass: "w8@rGFxL3TdA", district: "South Chennai East", code: "SCE" },
+    "dni_cch": { pass: "mbQ63f$J6zni", district: "Central Chennai", code: "CCH" },
+    "dni_vch": { pass: "8o7hVhRmYJ4$", district: "Vadachennai", code: "VCH" },
+    "dni_vcw": { pass: "@x23Y3gpqxKb", district: "Vadachennai west", code: "VCW" },
+    "dni_tls": { pass: "q6aEykDE*8aD", district: "Thiruvallur South", code: "TLS" },
+    "dni_tlw": { pass: "y@gQ3K6QsBY*", district: "Thiruvallur West", code: "TLW" },
+    "dni_cgl": { pass: "5gW6q*yDpZHS", district: "Chengalpat", code: "CGL" },
+    "dni_cpn": { pass: "Kn99aH$E78Mu", district: "Chennai Puranagar", code: "CPN" },
+    "dni_kpm": { pass: "Xb8@B9nBLY&3", district: "Kanjipuram", code: "KPM" },
+    "dni_cud": { pass: "@NswttkJ8299", district: "Cuddalore", code: "CUD" },
+    "dni_cbe": { pass: "o*JT27yscSVP", district: "Coimbatore", code: "CBE" },
+    "dni_cbs": { pass: "Vx*n9DH8aBGk", district: "Coimbatore South", code: "CBS" },
+    "dni_vlr": { pass: "VLw*@s3D6AvV", district: "Vellore", code: "VLR" },
+    "dni_tpt": { pass: "U*38Reqc8bAi", district: "Tirupaththur", code: "TPT" },
+    "dni_rpt": { pass: "w28&6j3tVL6@", district: "Ranipettai", code: "RPT" },
+    "dni_thn": { pass: "T$MNxbn*5h9r", district: "Theni", code: "THN" },
+    "dni_vpm": { pass: "4fMJyZf8%XNB", district: "Viluppuram", code: "VPM" },
+    "dni_pdy": { pass: "UK25%jyGCyw5", district: "Pudhucherry", code: "PDY" },
+    "dni_pbl": { pass: "a6a2N%@dM#L3", district: "Perambalur", code: "PBL" },
+    "dni_try": { pass: "g26$B3Ws7bGi", district: "Trichy", code: "TRY" },
+    "dni_tnj": { pass: "7n*F2G#@iSxa", district: "Thanjavur", code: "TNJ" },
+    "dni_krr": { pass: "%75KEkhC@zB8", district: "Karur", code: "KRR" },
+    "dni_nme": { pass: "by5d@Viq2i4W", district: "Namakkal east", code: "NME" },
+    "dni_nmw": { pass: "wL74JeURv3&9", district: "Namakkal west/kumarapalayam", code: "NMW" },
+    "dni_dmp": { pass: "FxQj7iT6pf*R", district: "Dharmapuri", code: "DMP" },
+    "dni_kri": { pass: "r9hhMv2x#5H%", district: "Krishnagiri", code: "KRI" },
+    "dni_hsr": { pass: "iy7HEvz9r8&Y", district: "Hosur", code: "HSR" },
+    "dni_sle": { pass: "Nw4&4rFdU6m$", district: "Salem East", code: "SLE" },
+    "dni_slw": { pass: "P&K73iRqTMvg", district: "Salem West", code: "SLW" },
+    "dni_erd": { pass: "a*dQ4Sa6&4ny", district: "Erode", code: "ERD" },
+    "dni_dgl": { pass: "sk6hG7cYF4&#", district: "Dindigul", code: "DGL" },
+    "dni_mdu": { pass: "Evxyu7eY8f4&", district: "Madurai", code: "MDU" },
+    "dni_kkm": { pass: "6g643Hwk#H4R", district: "Kanyakumari/Nagarkovil", code: "KKM" },
+    "dni_ngp": { pass: "ZF*9Hw4Fdi3%", district: "Nagapatinam", code: "NGP" },
+    "dni_myd": { pass: "*4MDK5riuAp5", district: "Mayiladudurai", code: "MYD" },
+    "dni_pdk": { pass: "iSV@63fJTwa8", district: "Pudhukottai", code: "PDK" },
+    "dni_vns": { pass: "nDT*27No4ug5", district: "Viruthunagar South/Sivakasi", code: "VNS" },
+    "dni_vnn": { pass: "P8@NXmwok646", district: "Viruthunagar North", code: "VNN" },
+    "dni_svg": { pass: "n#N534jCwysv", district: "Sivagangai/Karaikudi", code: "SVG" },
+    "dni_tvl": { pass: "*99Qt&JFGfLv", district: "Thirunalveli", code: "TVL" },
+    "dni_ttk": { pass: "47hB8eTqjUU*", district: "Thoothukudi", code: "TTK" },
+    "dni_rmd": { pass: "V$TMM4xNf&n2", district: "Ramanadhapuram", code: "RMD" },
+    "dni_tpr": { pass: "f59TNsiU%3qJ", district: "Thiruppur", code: "TPR" },
+    "dni_tps": { pass: "FAo%AEiog54c", district: "Thiruppur South", code: "TPS" },
+    "dni_tvm": { pass: "PpTy5A*6V*3W", district: "Thiruvannamalai", code: "TVM" },
+    "dni_tvr": { pass: "9C*@2fknoVRb", district: "Thiruvarur", code: "TVR" },
+    "dni_klk": { pass: "DC2q4@qeAgND", district: "Kallakurichi", code: "KLK" },
+    "dni_ary": { pass: "#dKrf7Ru5kRF", district: "Ariyalur", code: "ARY" }
+};
+
+function getScopedDistrict() {
+  // per-state scoped district
+  return sessionStorage.getItem(DISTRICT_AUTH_KEY) || '';
+}
+
+function applyDistrictScopeUi() {
+  const scoped = getScopedDistrict();
+  if (!adminDistrictFilter) return;
+  if (scoped) {
+    adminDistrictFilter.value = scoped;
+    adminDistrictFilter.disabled = true;
+  } else {
+    adminDistrictFilter.disabled = false;
+  }
+}
 
 function setAuthState(isLoggedIn) {
   adminLoginSection.hidden = isLoggedIn;
   adminDashboardSection.hidden = !isLoggedIn;
   logoutBtn.hidden = !isLoggedIn;
   if (isLoggedIn) {
+    applyDistrictScopeUi();
     renderDashboard();
   }
 }
@@ -85,29 +478,43 @@ function setAuthState(isLoggedIn) {
 adminLoginForm.addEventListener('submit', (e) => {
   e.preventDefault();
   loginError.textContent = '';
-  const user = adminUserInput.value.trim();
+  const user = adminUserInput.value.trim().toLowerCase();
   const pass = adminPassInput.value;
 
   if (user === DEMO_USER && pass === DEMO_PASS) {
     sessionStorage.setItem(AUTH_KEY, '1');
+    sessionStorage.removeItem(DISTRICT_AUTH_KEY);
+    setAuthState(true);
+    return;
+  }
+
+  const distCred = _admState === 'tamilnadu' ? DISTRICT_LOGINS[user] : (OTHER_ADMIN_DISTRICT_LOGINS[_admState]?.[user] || null);
+  if (distCred && pass === distCred.pass) {
+    sessionStorage.setItem(AUTH_KEY, '1');
+    sessionStorage.setItem(DISTRICT_AUTH_KEY, distCred.district);
     setAuthState(true);
   } else {
-    loginError.textContent = 'Invalid credentials. Use admin / dni2026.';
+    loginError.textContent = 'Invalid username or password.';
   }
 });
 
 logoutBtn.addEventListener('click', () => {
   sessionStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem(DISTRICT_AUTH_KEY);
+  if (adminDistrictFilter) adminDistrictFilter.disabled = false;
   adminLoginForm.reset();
   setAuthState(false);
 });
 
 function updateKpis(members) {
   kpiTotalMembers.textContent = String(members.length);
-  const uniqueDistricts = new Set(
-    members.map((m) => m.districtCode || getDistrictCode(m.district)).filter((c) => c && c !== 'XXX')
-  );
-  kpiDistrictsCount.textContent = `${uniqueDistricts.size} / 49`;
+  const stateTotals = { tamilnadu: 49, mumbai: 36, kerala: 14, andhra: 26 };
+  const totalDist = stateTotals[_admState] || 49;
+  const uniqueDistricts =
+    _admState === 'tamilnadu'
+      ? new Set(members.map((m) => m.districtCode || getDistrictCode(m.district)).filter((c) => c && c !== 'XXX'))
+      : new Set(members.map((m) => (m.district || '').trim()).filter(Boolean));
+  kpiDistrictsCount.textContent = `${uniqueDistricts.size} / ${totalDist}`;
   const donors = members.filter((m) => m.bloodDonor).length;
   kpiBloodDonors.textContent = String(donors);
   kpiLatestId.textContent = members.length ? members[0].id : '—';
@@ -131,7 +538,7 @@ function getFilteredMembers(membersList = cachedMembers) {
     const matchesDistrict =
       !distFilter ||
       m.district === distFilter ||
-      (distFilterCode !== 'XXX' && m.districtCode === distFilterCode);
+      (_admState === 'tamilnadu' && distFilterCode !== 'XXX' && m.districtCode === distFilterCode);
 
     const roleAliases = ROLE_ALIASES[wingFilter];
     const matchesWing =
@@ -152,9 +559,21 @@ function getFilteredMembers(membersList = cachedMembers) {
 
 async function renderDashboard() {
   cachedMembers = await fetchMembers();
-  updateKpis(cachedMembers);
+  const scoped = getScopedDistrict();
+  let scopedMembers = cachedMembers;
+  if (scoped) {
+    if (adminDistrictFilter) {
+      adminDistrictFilter.value = scoped;
+      adminDistrictFilter.disabled = true;
+    }
+    const scopedCode = getDistrictCode(scoped);
+    scopedMembers = cachedMembers.filter(
+      (m) => m.district === scoped || (scopedCode !== 'XXX' && m.districtCode === scopedCode)
+    );
+  }
+  updateKpis(scopedMembers);
 
-  const filtered = getFilteredMembers(cachedMembers);
+  const filtered = getFilteredMembers(scopedMembers);
   adminTableBody.innerHTML = '';
 
   if (filtered.length === 0) {
@@ -169,7 +588,7 @@ async function renderDashboard() {
       <td><strong>${escapeHtml(m.id)}</strong></td>
       <td>${escapeHtml(m.fullName)}</td>
       <td>${escapeHtml(m.district)}</td>
-      <td>${escapeHtml(m.padhavi || '—')}${m.padhaviArea ? ` (${escapeHtml(m.padhaviArea)})` : ''}</td>
+      <td>${escapeHtml(m.padhavi || '—')}${m.padhaviArea ? ` (${escapeHtml(m.padhaviArea.replace(/\s*மண்டலம்/g, '').trim())})` : ''}</td>
       <td>${escapeHtml(m.wing)}</td>
       <td><span class="blood-tag">${escapeHtml(m.bloodGroup)}</span></td>
       <td>+91 ${escapeHtml(m.mobile)}</td>
@@ -188,7 +607,7 @@ async function renderDashboard() {
 
 function formatFrontTitle(member) {
   const padhavi = (member.padhavi || '').trim();
-  const area = (member.padhaviArea || '').trim();
+  const area = (member.padhaviArea || '').replace(/\s*மண்டலம்/g, '').trim();
   const wing = (member.wing || '').trim();
 
   if (!padhavi || padhavi === 'மாவட்ட நிர்வாகி' || padhavi.startsWith('Mavatta Nirvagi')) {
@@ -286,7 +705,7 @@ function openMemberDetail(memberId, initialView = 'sir') {
   setTxt('cardSignLabel', isTa ? 'அங்கீகரிக்கப்பட்ட கையொப்பம்' : 'Authorized Signatory');
 
   cardDistrictBadge.textContent = `TN • ${code}`;
-  cardName.textContent = member.fullName;
+  cardName.textContent = (member.fullName || '').toUpperCase();
   const frontPadhaviEl = document.getElementById('cardFrontPadhavi');
   if (frontPadhaviEl) {
     frontPadhaviEl.textContent = '';
@@ -303,6 +722,18 @@ function openMemberDetail(memberId, initialView = 'sir') {
   if (cardBackDob) cardBackDob.textContent = member.dob || '—';
   if (cardBackDonor) {
     cardBackDonor.textContent = member.bloodDonor ? (isTa ? 'ஆம்' : 'Yes') : (isTa ? 'இல்லை' : 'No');
+  }
+  if (cardLblState) {
+    cardLblState.textContent = isTa ? 'மாநிலம்' : 'State';
+  }
+  if (cardBackState) {
+    const stateNames = {
+      tamilnadu: isTa ? 'தமிழ்நாடு' : 'Tamil Nadu',
+      mumbai: 'Maharashtra',
+      kerala: 'Kerala',
+      andhra: 'Andhra Pradesh',
+    };
+    cardBackState.textContent = stateNames[_admState] || 'Tamil Nadu';
   }
   if (cardBackAddress) {
     const housePart = member.houseNo ? `${member.houseNo}, ` : '';
@@ -353,7 +784,7 @@ function openMemberDetail(memberId, initialView = 'sir') {
       [
         [isTa ? 'மாவட்டம்' : 'District', `${member.district} (${code})`],
         [isTa ? 'பதவி' : 'Padhavi', member.padhavi || '—'],
-        [isTa ? 'பகுதி / நகரம் / ஒன்றியம் / கிளை' : 'Area / Unit Name', member.padhaviArea || '—'],
+        [isTa ? 'பகுதி / நகரம் / ஒன்றியம் / கிளை' : 'Area / Unit Name', (member.padhaviArea || '').replace(/\s*மண்டலம்/g, '').trim() || '—'],
         [isTa ? 'வீட்டு எண்' : 'House No. / Door No.', member.houseNo || '—'],
         [
           isTa ? 'வீட்டு முகவரி & அஞ்சல் குறியீடு' : 'Residential Address',
@@ -537,6 +968,44 @@ function initCard3DTilt() {
 }
 
 // Initialize
-populateDistrictSelect(adminDistrictFilter, false);
+const _admPath = window.location.pathname.toLowerCase();
+if (!_admPath.includes('admin-mumbai') && !_admPath.includes('admin-kerala') && !_admPath.includes('admin-andhra')) {
+  populateDistrictSelect(adminDistrictFilter, false);
+}
 setAuthState(sessionStorage.getItem(AUTH_KEY) === '1');
 initCard3DTilt();
+
+// --- State Selector (Tamil Nadu / Mumbai / Kerala) ---
+(function initAdminStateSelector() {
+  const stateSelector = document.getElementById("stateSelector");
+  if (!stateSelector) return;
+
+  const STATE_PAGES = {
+    tamilnadu: "admin.html",
+    mumbai: "admin-mumbai.html",
+    kerala: "admin-kerala.html",
+    andhra: "admin-andhra.html",
+  };
+
+  const path = window.location.pathname.toLowerCase();
+  const currentState = path.includes("admin-mumbai")
+    ? "mumbai"
+    : path.includes("admin-kerala")
+    ? "kerala"
+    : path.includes("admin-andhra")
+    ? "andhra"
+    : "tamilnadu";
+
+  stateSelector.value = currentState;
+  localStorage.setItem("dni_selected_state", currentState);
+
+  window.addEventListener("pageshow", () => {
+    stateSelector.value = currentState;
+  });
+
+  stateSelector.addEventListener("change", (e) => {
+    const nextState = STATE_PAGES[e.target.value] ? e.target.value : "tamilnadu";
+    localStorage.setItem("dni_selected_state", nextState);
+    window.location.href = STATE_PAGES[nextState];
+  });
+})();

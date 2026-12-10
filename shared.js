@@ -498,10 +498,10 @@ window.DNI_PORTAL = (() => {
   const EXTRA_AREA_TA = {
     'North Chennai': 'வட சென்னை', 'Central Chennai': 'மத்திய சென்னை', 'South Chennai': 'தென் சென்னை',
     'Anna Nagar': 'அண்ணா நகர்', 'T. Nagar': 'தி. நகர்', Adyar: 'அடையாறு', Kodambakkam: 'கோடம்பாக்கம்',
-    Royapuram: 'ராயபுரம்', 'Chennai Corporation': 'சென்னை மாநகராட்சி', 'Ambattur Zone': 'அம்பத்தூர் மண்டலம்',
-    'Madhavaram Zone': 'மாதவரம் மண்டலம்', 'Tiruvottiyur Zone': 'திருவொற்றியூர் மண்டலம்',
-    'Sholinganallur Zone': 'சோழிங்கநல்லூர் மண்டலம்', 'Alandur Zone': 'ஆலந்தூர் மண்டலம்',
-    'Valasaravakkam Zone': 'வளசரவாக்கம் மண்டலம்', 'Manali Zone': 'மணலி மண்டலம்',
+    Royapuram: 'ராயபுரம்', 'Chennai Corporation': 'சென்னை மாநகராட்சி', 'Ambattur Zone': 'அம்பத்தூர்',
+    'Madhavaram Zone': 'மாதவரம்', 'Tiruvottiyur Zone': 'திருவொற்றியூர்',
+    'Sholinganallur Zone': 'சோழிங்கநல்லூர்', 'Alandur Zone': 'ஆலந்தூர்',
+    'Valasaravakkam Zone': 'வளசரவாக்கம்', 'Manali Zone': 'மணலி',
     'RS Puram': 'ஆர்.எஸ். புரம்', Gandhipuram: 'காந்திபுரம்', Peelamedu: 'பீளமேடு',
     Singanallur: 'சிங்காநல்லூர்', 'Saibaba Colony': 'சாய்பாபா காலனி', Ukkadam: 'உக்கடம்',
     Kuniyamuthur: 'குனியமுத்தூர்', Thudiyalur: 'துடியலூர்', Saravanampatti: 'சரவணம்பட்டி',
@@ -674,7 +674,7 @@ window.DNI_PORTAL = (() => {
 
     const suffixes = [
       [' Block', ' ஒன்றியம்'],
-      [' Zone', ' மண்டலம்'],
+      [' Zone', ''],
       [' Municipality', ' நகராட்சி'],
       [' Corporation', ' மாநகராட்சி'],
       [' Union', ' ஒன்றியம்']
@@ -752,11 +752,24 @@ window.DNI_PORTAL = (() => {
     return Array.from(new Set(rawList));
   }
 
+  function getCurrentPortalState() {
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes('admin-mumbai') || path.includes('mumbai.html')) return 'mumbai';
+    if (path.includes('admin-kerala') || path.includes('kerala.html')) return 'kerala';
+    if (path.includes('admin-andhra') || path.includes('andhra.html')) return 'andhra';
+    return 'tamilnadu';
+  }
+
   const STORAGE_KEY = 'dni_urupinar_members_v1';
+
+  function getStateStorageKey() {
+    const st = getCurrentPortalState();
+    return st === 'tamilnadu' ? STORAGE_KEY : `${STORAGE_KEY}_${st}`;
+  }
 
   function getMembers() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(getStateStorageKey());
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -764,14 +777,20 @@ window.DNI_PORTAL = (() => {
   }
 
   function saveMembers(members) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+    localStorage.setItem(getStateStorageKey(), JSON.stringify(members));
   }
 
-  const API_BASE = window.location.port === '8080' ? '' : 'http://localhost:8080';
+  const API_BASE =
+    window.location.port === '8080'
+      ? ''
+      : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? 'http://localhost:8080'
+      : '';
 
   async function fetchMembers() {
     try {
-      const res = await fetch(`${API_BASE}/api/members`);
+      const st = getCurrentPortalState();
+      const res = await fetch(`${API_BASE}/api/members?state=${encodeURIComponent(st)}`);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
@@ -784,7 +803,8 @@ window.DNI_PORTAL = (() => {
 
   async function createMember(member) {
     try {
-      const res = await fetch(`${API_BASE}/api/members`, {
+      const st = getCurrentPortalState();
+      const res = await fetch(`${API_BASE}/api/members?state=${encodeURIComponent(st)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(member)
@@ -809,7 +829,8 @@ window.DNI_PORTAL = (() => {
 
   async function deleteMember(id) {
     try {
-      const res = await fetch(`${API_BASE}/api/members/${encodeURIComponent(id)}`, {
+      const st = getCurrentPortalState();
+      const res = await fetch(`${API_BASE}/api/members/${encodeURIComponent(id)}?state=${encodeURIComponent(st)}`, {
         method: 'DELETE'
       });
       if (res.ok) return true;
@@ -822,6 +843,10 @@ window.DNI_PORTAL = (() => {
   }
 
   function getDistrictCode(districtName) {
+    const st = getCurrentPortalState();
+    if (st === 'mumbai') return 'MH';
+    if (st === 'kerala') return 'KER';
+    if (st === 'andhra') return 'AP';
     const match = TAMIL_NADU_DISTRICTS.find(
       (d) => d.name === districtName || d.taName === districtName
     );

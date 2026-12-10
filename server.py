@@ -1,7 +1,21 @@
 import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse, parse_qs
+
+STATE_TABLES = {
+    "tamilnadu": "members",
+    "mumbai": "mumbai_members",
+    "kerala": "kerala_members",
+    "andhra": "andhra_pradesh_members",
+}
+
+
+def get_table_for_path(path):
+    parsed = urlparse(path)
+    qs = parse_qs(parsed.query)
+    state = (qs.get("state", ["tamilnadu"])[0] or "tamilnadu").lower()
+    return parsed.path, STATE_TABLES.get(state, "members")
 
 import psycopg
 from psycopg.rows import dict_row
@@ -91,17 +105,19 @@ class PortalHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        if self.path == "/api/members":
+        path, table = get_table_for_path(self.path)
+        if path == "/api/members":
             with get_conn() as conn:
                 rows = conn.execute(
-                    "SELECT * FROM members ORDER BY created_at DESC"
+                    f"SELECT * FROM {table} ORDER BY created_at DESC"
                 ).fetchall()
             self.send_json(200, [row_to_member(r) for r in rows])
             return
         super().do_GET()
 
     def do_POST(self):
-        if self.path != "/api/members":
+        path, table = get_table_for_path(self.path)
+        if path != "/api/members":
             self.send_json(404, {"error": "Not found"})
             return
 
@@ -111,19 +127,19 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         district_code = (data.get("districtCode") or "XXX").upper()
         with get_conn() as conn:
-            count = conn.execute("SELECT COUNT(*) AS cnt FROM members").fetchone()["cnt"]
+            count = conn.execute(f"SELECT COUNT(*) AS cnt FROM {table}").fetchone()["cnt"]
             seq = count + 1
             member_id = f"DNI-{district_code}-2026-{seq:04d}"
             while conn.execute(
-                "SELECT 1 FROM members WHERE id = %s", (member_id,)
+                f"SELECT 1 FROM {table} WHERE id = %s", (member_id,)
             ).fetchone():
                 seq += 1
                 member_id = f"DNI-{district_code}-2026-{seq:04d}"
 
             data["id"] = member_id
             conn.execute(
-                """
-                INSERT INTO members (
+                f"""
+                INSERT INTO {table} (
                     id, language, district, district_code, house_no, address, pincode,
                     padhavi, padhavi_area, full_name, guardian_name, dob, gender, blood_group,
                     aadhaar, mobile, whatsapp, email, wing, blood_donor, photo, created_at
@@ -162,14 +178,15 @@ class PortalHandler(SimpleHTTPRequestHandler):
         self.send_json(201, {"ok": True, "member": data})
 
     def do_DELETE(self):
+        path, table = get_table_for_path(self.path)
         prefix = "/api/members/"
-        if not self.path.startswith(prefix):
+        if not path.startswith(prefix):
             self.send_json(404, {"error": "Not found"})
             return
 
-        member_id = unquote(self.path[len(prefix):]).strip()
+        member_id = unquote(path[len(prefix):]).strip()
         with get_conn() as conn:
-            conn.execute("DELETE FROM members WHERE id = %s", (member_id,))
+            conn.execute(f"DELETE FROM {table} WHERE id = %s", (member_id,))
             conn.commit()
         self.send_json(200, {"ok": True, "deleted": member_id})
 

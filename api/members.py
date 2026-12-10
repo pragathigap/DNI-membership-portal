@@ -1,18 +1,47 @@
 import json
 import mimetypes
 import os
-import sys
 from urllib.parse import parse_qs, unquote
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
 
-from server import STATE_TABLES, get_conn, init_db, row_to_member
+STATE_TABLES = {
+    "tamilnadu": "members",
+    "mumbai": "mumbai_members",
+    "kerala": "kerala_members",
+    "andhra": "andhra_pradesh_members",
+}
 
 _db_ready = False
 
 BLOCKED_EXTENSIONS = {".py", ".sql", ".xlsx", ".pdf", ".db", ".env", ".toml", ".json", ".txt"}
+
+
+def get_conn():
+    import psycopg
+    from psycopg.rows import dict_row
+
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        return psycopg.connect(database_url, row_factory=dict_row)
+
+    return psycopg.connect(
+        host=os.environ.get("PGHOST", "localhost"),
+        port=int(os.environ.get("PGPORT", "5432")),
+        dbname=os.environ.get("PGDATABASE", "dni_portal"),
+        user=os.environ.get("PGUSER", "postgres"),
+        password=os.environ.get("PGPASSWORD", ""),
+        row_factory=dict_row,
+    )
+
+
+def init_db():
+    schema_path = os.path.join(ROOT_DIR, "schema.sql")
+    with open(schema_path, "r", encoding="utf-8") as f:
+        schema_sql = f.read()
+    with get_conn() as conn:
+        conn.execute(schema_sql)
+        conn.commit()
 
 
 def ensure_db():
@@ -20,6 +49,35 @@ def ensure_db():
     if not _db_ready:
         init_db()
         _db_ready = True
+
+
+def row_to_member(row):
+    created_at = row["created_at"]
+    created_str = created_at.isoformat() if hasattr(created_at, "isoformat") else str(created_at or "")
+    return {
+        "id": row["id"],
+        "language": row.get("language") or "ta",
+        "district": row["district"],
+        "districtCode": row["district_code"],
+        "houseNo": row.get("house_no") or "",
+        "address": row["address"],
+        "pincode": row["pincode"],
+        "padhavi": row.get("padhavi") or "",
+        "padhaviArea": row.get("padhavi_area") or "",
+        "fullName": row["full_name"],
+        "guardianName": row["guardian_name"],
+        "dob": row["dob"],
+        "gender": row["gender"],
+        "bloodGroup": row["blood_group"],
+        "aadhaar": row["aadhaar"] or "",
+        "mobile": row["mobile"],
+        "whatsapp": row["whatsapp"] or row["mobile"],
+        "email": row["email"] or "",
+        "wing": row["wing"],
+        "bloodDonor": bool(row["blood_donor"]),
+        "photo": row["photo"] or "",
+        "createdAt": created_str,
+    }
 
 
 def json_response(start_response, status_code, payload):

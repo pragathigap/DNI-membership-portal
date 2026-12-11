@@ -18,7 +18,7 @@
   <div class="top-strip">
     <div class="container top-strip-inner">
       <span data-i18n="topStripLeft">Membership Portal • All 49 Districts</span>
-      <span class="top-strip-tamil">தனுஷ் நற்பணி இயக்கம் — உறுப்பினர் சேர்க்கை தளம்</span>
+      <span class="top-strip-tamil">தனுஷ் நற்பணி இயக்கம் — நிர்வாகிகள் சேர்க்கை தளம்</span>
     </div>
   </div>
 
@@ -67,40 +67,7 @@
           <span class="dot"></span>
           49 Districts • Unified Welfare Network
         </div>
-        <h2 data-i18n="heroTitle">Join as a <span class="text-red">Member</span> of Your District</h2>
-        <p data-i18n="heroDesc">
-          Fill out the official membership form below to enroll in <strong>Dhanush Narpani Iyakkam</strong>.
-          Select your district from our 49-district network, complete the 3 simple steps, and submit your
-          application. Your official Membership ID Card is managed by coordinators in the Admin Portal.
-        </p>
-        <div class="hero-metrics">
-          <div class="metric">
-            <strong>49</strong>
-            <span data-i18n="metricDist">Districts Covered</span>
-          </div>
-          <div class="metric">
-            <strong data-i18n="metricInstantVal">3 Steps</strong>
-            <span data-i18n="metricInstant">Quick Application</span>
-          </div>
-          <div class="metric">
-            <strong>100%</strong>
-            <span data-i18n="metricVerified">Verified Enrollment</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-card tilt-3d" data-tilt>
-        <div class="card-sheen" aria-hidden="true"></div>
-        <div class="hero-card-header">
-          <span class="hero-card-tag" data-i18n="enrollProcess">Enrollment Process</span>
-          <span class="hero-card-step" data-i18n="urupinarPortalBadge">Membership Portal</span>
-        </div>
-        <ul class="checklist" data-i18n="heroChecklist">
-          <li>Select your district from the 49-district directory</li>
-          <li>Choose your Padhavi and enter your personal &amp; Aadhaar details</li>
-          <li>Preview your full application and submit securely</li>
-          <li>District coordinators review &amp; issue your official ID Card</li>
-        </ul>
+        <h2 data-i18n="heroTitle">மாவட்ட நிர்வாகிகளின் <span class="text-red">சேர்க்கை படிவம்</span></h2>
       </div>
     </div>
   </section>
@@ -157,7 +124,8 @@
             <ul class="guidelines-list" data-i18n="guidelinesList">
               <li>Open to all residents aged 18+ across all 49 organizational districts.</li>
               <li>One membership per mobile number is recommended for district coordination.</li>
-              <li>Your official Membership ID Card and full member record are managed in the <strong>Admin Portal</strong>.</li>
+              <li>Your official Membership ID Card and full member record are managed in the <strong>Admin
+                  Portal</strong>.</li>
               <li>District coordinators may reach out using your registered mobile number.</li>
             </ul>
           </div>
@@ -218,15 +186,16 @@
               <div class="form-group full-width">
                 <label for="houseNo"><span data-i18n="lblHouseNo">House No. / Door No.</span> <span
                     class="required">*</span></label>
-                <input type="text" id="houseNo" name="houseNo" data-i18n-placeholder="phHouseNo" placeholder="e.g., No. 44/86" required />
+                <input type="text" id="houseNo" name="houseNo" data-i18n-placeholder="phHouseNo"
+                  placeholder="e.g., No. 44/86" required />
                 <span class="error-msg" id="houseNoError"></span>
               </div>
 
               <div class="form-group full-width">
                 <label for="address"><span data-i18n="lblAddress">Residential Address</span> <span
                     class="required">*</span></label>
-                <textarea id="address" name="address" rows="2" data-i18n-placeholder="phAddress" placeholder="Door No., Street Name, Landmark"
-                  required></textarea>
+                <textarea id="address" name="address" rows="2" data-i18n-placeholder="phAddress"
+                  placeholder="Door No., Street Name, Landmark" required></textarea>
                 <span class="error-msg" id="addressError"></span>
               </div>
 
@@ -256,6 +225,12 @@
                     <option value="விவசாய அணி" data-i18n="padhavi12">விவசாய அணி</option>
                     <option value="மீனவர் அணி" data-i18n="padhavi13">மீனவர் அணி</option>
                     <option value="மருத்துவ அணி" data-i18n="padhavi14">மருத்துவ அணி</option>
+                    <option value="வர்த்தக அணி" data-i18n="padhavi15">வர்த்தக அணி</option>
+                    <option value="சிறுபான்மையர் அணி" data-i18n="padhavi16">சிறுபான்மையர் அணி</option>
+                    <option value="சுற்றுசூழல் அணி" data-i18n="padhavi17">சுற்றுசூழல் அணி</option>
+                    <option value="விளையாட்டு மேம்பாட்டு அணி" data-i18n="padhavi18">விளையாட்டு மேம்பாட்டு அணி</option>
+                    <option value="தொண்டரணி" data-i18n="padhavi19">தொண்டரணி</option>
+                    <option value="மாணவர் அணி" data-i18n="padhavi20">மாணவர் அணி</option>
                   </select>
                 </div>
                 <span class="error-msg" id="padhaviError"></span>
@@ -292,7 +267,8 @@
               </div>
 
               <div class="form-group full-width" id="padhaviAreaGroup" hidden>
-                <label for="padhaviArea"><span id="padhaviAreaLabel">Area Name</span> <span class="required">*</span></label>
+                <label for="padhaviArea"><span id="padhaviAreaLabel">Area Name</span> <span
+                    class="required">*</span></label>
                 <div class="combobox-wrap" id="padhaviAreaCombobox">
                   <input type="text" id="padhaviArea" name="padhaviArea" placeholder="Enter name" autocomplete="off" />
                   <span class="combobox-arrow" aria-hidden="true">▾</span>
@@ -324,13 +300,16 @@
               <div class="form-group full-width">
                 <label for="fullName"><span data-i18n="lblFullName">Full Name</span> <span
                     class="required">*</span></label>
-                <input type="text" id="fullName" name="fullName" data-i18n-placeholder="phFullName" placeholder="Enter your full name" required />
+                <input type="text" id="fullName" name="fullName" data-i18n-placeholder="phFullName"
+                  placeholder="Enter your full name" required />
                 <span class="error-msg" id="fullNameError"></span>
               </div>
 
               <div class="form-group">
-                <label for="guardianName"><span data-i18n="lblGuardian">Father's / Spouse's Name</span> <span class="required">*</span></label>
-                <input type="text" id="guardianName" name="guardianName" data-i18n-placeholder="phGuardian" placeholder="Enter guardian name" required />
+                <label for="guardianName"><span data-i18n="lblGuardian">Father's / Spouse's Name</span> <span
+                    class="required">*</span></label>
+                <input type="text" id="guardianName" name="guardianName" data-i18n-placeholder="phGuardian"
+                  placeholder="Enter guardian name" required />
                 <span class="error-msg" id="guardianNameError"></span>
               </div>
 
@@ -354,7 +333,8 @@
               </div>
 
               <div class="form-group">
-                <label for="bloodGroup"><span data-i18n="lblBlood">Blood Group</span> <span class="required">*</span></label>
+                <label for="bloodGroup"><span data-i18n="lblBlood">Blood Group</span> <span
+                    class="required">*</span></label>
                 <div class="select-wrapper">
                   <select id="bloodGroup" name="bloodGroup" required>
                     <option value="" data-i18n="optBlood">-- Select Blood Group --</option>
@@ -374,21 +354,13 @@
               <div class="form-group full-width">
                 <label for="aadhaar"><span data-i18n="lblAadhaar">Aadhaar Number</span> <span
                     class="required">*</span></label>
-                <input
-                  type="text"
-                  id="aadhaar"
-                  name="aadhaar"
-                  inputmode="numeric"
-                  maxlength="12"
-                  data-i18n-placeholder="phAadhaar"
-                  placeholder="Enter 12-digit Aadhaar number"
-                  required
-                />
+                <input type="text" id="aadhaar" name="aadhaar" inputmode="numeric" maxlength="12"
+                  data-i18n-placeholder="phAadhaar" placeholder="Enter 12-digit Aadhaar number" required />
                 <span class="error-msg" id="aadhaarError"></span>
               </div>
 
               <div class="form-group full-width">
-                <label for="photoInput" data-i18n="lblPhoto">Passport Photo (Optional — Stored for Admin ID Card)</label>
+                <label for="photoInput" data-i18n="lblPhoto">Passport Size Photo <span class="required">*</span></label>
                 <div class="file-upload-box">
                   <input type="file" id="photoInput" accept="image/png, image/jpeg, image/webp" />
                   <div class="file-upload-text" id="photoUploadLabel" data-i18n="photoUploadLabel">
@@ -425,7 +397,7 @@
                 <div class="input-prefix-wrap">
                   <span class="input-prefix">+91</span>
                   <input type="tel" id="mobile" name="mobile" inputmode="numeric" maxlength="10"
-                    placeholder="9876543210" required />
+                    placeholder="9xxxxxxxxx" required />
                 </div>
                 <span class="error-msg" id="mobileError"></span>
               </div>
@@ -444,13 +416,14 @@
               </div>
 
               <div class="form-group">
-                <label for="email" data-i18n="lblEmail">Email Address (Optional)</label>
-                <input type="email" id="email" name="email" placeholder="member@example.com" />
+                <label for="email" data-i18n="lblEmail">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="member@example.com" />
                 <span class="error-msg" id="emailError"></span>
               </div>
 
               <div class="form-group">
-                <label for="wing"><span data-i18n="lblWing">Preferred Wing / Role</span> <span class="required">*</span></label>
+                <label for="wing"><span data-i18n="lblWing">Preferred Wing / Role</span> <span
+                    class="required">*</span></label>
                 <div class="select-wrapper" id="wingSelectWrap">
                   <select id="wing" name="wing" required>
                     <option value="" data-i18n="optRole">-- Select Role --</option>
@@ -461,22 +434,16 @@
                     <option value="Member" data-i18n="roleUrupinar">Member</option>
                   </select>
                 </div>
-                <input
-                  type="text"
-                  id="customWingInput"
-                  name="customWingInput"
-                  data-i18n-placeholder="phCustomWing"
-                  placeholder="Enter your Poruppu / Role"
-                  autocomplete="off"
-                  hidden
-                />
+                <input type="text" id="customWingInput" name="customWingInput" data-i18n-placeholder="phCustomWing"
+                  placeholder="Enter your Poruppu / Role" autocomplete="off" hidden />
                 <span class="error-msg" id="wingError"></span>
               </div>
 
               <div class="form-group full-width">
                 <label class="inline-check blood-donor-check">
                   <input type="checkbox" id="bloodDonor" name="bloodDonor" />
-                  <span data-i18n="lblBloodDonor">I am willing to be listed as a voluntary emergency blood donor in my district</span>
+                  <span data-i18n="lblBloodDonor">I am willing to be listed as a voluntary emergency blood donor in my
+                    district</span>
                 </label>
               </div>
             </div>
@@ -485,10 +452,10 @@
             <div class="declaration-box mt-sm">
               <label class="inline-check">
                 <input type="checkbox" id="declaration" required />
+                <span class="required">*</span>
                 <span data-i18n="lblDeclaration">
                   I hereby declare that the information provided above is true and accurate. I agree to
-                  uphold the values and community service mission of <strong>DHANUSH Narpani Iyakkam</strong>.
-                  <span class="required">*</span>
+                  uphold the values and community service mission of <strong>Dhanush Narpani Iyakkam</strong>.
                 </span>
               </label>
               <span class="error-msg" id="declarationError"></span>
@@ -565,7 +532,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong data-i18n="brandTitle">DHANUSH Narpani Iyakkam</strong>
+        <strong data-i18n="brandTitle">Dhanush Narpani Iyakkam</strong>
         <p data-i18n="footerSub">Membership Portal • Serving all 38 districts of Tamil Nadu.</p>
       </div>
       <div class="footer-right">

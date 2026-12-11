@@ -270,37 +270,31 @@ if (padhaviAreaInput && padhaviAreaMenu) {
 }
 
 const DEFAULT_PORUPPU_OPTIONS = [
-  { value: 'Thalaivar', en: 'Thalaivar', ta: 'தலைவர்' },
-  { value: 'Thunai Thalaivar', en: 'Thunai Thalaivar', ta: 'துணைத் தலைவர்' },
-  { value: 'Seyalalar', en: 'Seyalalar', ta: 'செயலாளர்' },
-  { value: 'Thunai Seyalalar', en: 'Thunai Seyalalar', ta: 'துணைச் செயலாளர்' },
+  { value: 'Thalaivar', en: 'President', ta: 'தலைவர்' },
+  { value: 'Thunai Thalaivar', en: 'Vice President', ta: 'துணைத் தலைவர்' },
+  { value: 'Seyalalar', en: 'Secretary', ta: 'செயலாளர்' },
+  { value: 'Thunai Seyalalar', en: 'Joint Secretary', ta: 'துணைச் செயலாளர்' },
   { value: 'Member', en: 'Member', ta: 'உறுப்பினர்' }
 ];
 
 const MAVATTA_PORUPPU_OPTIONS = [
-  { value: 'மாவட்டத் தலைவர்', en: 'Mavatta Thalaivar (மாவட்டத் தலைவர்)', ta: 'மாவட்டத் தலைவர்' },
-  { value: 'மாவட்டச் செயலாளர்', en: 'Mavatta Seyalalar (மாவட்டச் செயலாளர்)', ta: 'மாவட்டச் செயலாளர்' },
-  { value: 'மாவட்ட பொருளாளர்', en: 'Mavatta Porulalar (மாவட்ட பொருளாளர்)', ta: 'மாவட்ட பொருளாளர்' },
-  { value: 'மாவட்டத் துணைத் தலைவர்', en: 'Mavatta Thunai Thalaivar (மாவட்டத் துணைத் தலைவர்)', ta: 'மாவட்டத் துணைத் தலைவர்' },
-  { value: 'மாவட்டத் துணைச் செயலாளர்', en: 'Mavatta Thunai Seyalalar (மாவட்டத் துணைச் செயலாளர்)', ta: 'மாவட்டத் துணைச் செயலாளர்' },
-  { value: 'மாவட்ட இணைச்செயலாளர்', en: 'Mavatta Inaiseyalalar (மாவட்ட இணைச்செயலாளர்)', ta: 'மாவட்ட இணைச்செயலாளர்' },
-  { value: 'மாவட்ட கௌரவ தலைவர்', en: 'Mavatta Gaurava Thalaivar (மாவட்ட கௌரவ தலைவர்)', ta: 'மாவட்ட கௌரவ தலைவர்' },
-  { value: 'மாவட்ட சட்ட ஆலோசகர்', en: 'Mavatta Satta Alosagar (மாவட்ட சட்ட ஆலோசகர்)', ta: 'மாவட்ட சட்ட ஆலோசகர்' },
-  { value: 'மாவட்ட ஒருங்கிணைப்பாளர்', en: 'Mavatta Orunginaippalar (மாவட்ட ஒருங்கிணைப்பாளர்)', ta: 'மாவட்ட ஒருங்கிணைப்பாளர்' },
-  { value: 'மாவட்ட அமைப்பாளர்', en: 'Mavatta Amaippalar (மாவட்ட அமைப்பாளர்)', ta: 'மாவட்ட அமைப்பாளர்' },
-  { value: 'மாவட்ட ஆலோசகர்', en: 'Mavatta Alosagar (மாவட்ட ஆலோசகர்)', ta: 'மாவட்ட ஆலோசகர்' },
-  { value: 'மாவட்ட காப்பாளர்', en: 'Mavatta Kappalar (மாவட்ட காப்பாளர்)', ta: 'மாவட்ட காப்பாளர்' }
+  { value: 'மாவட்டத் தலைவர்', en: 'District President', ta: 'மாவட்டத் தலைவர்' },
+  { value: 'மாவட்டச் செயலாளர்', en: 'District Secretary', ta: 'மாவட்டச் செயலாளர்' },
+  { value: 'மாவட்ட பொருளாளர்', en: 'District Treasurer', ta: 'மாவட்ட பொருளாளர்' },
+  { value: 'மாவட்டத் துணைத் தலைவர்', en: 'District Vice President', ta: 'மாவட்டத் துணைத் தலைவர்' },
+  { value: 'மாவட்டத் துணைச் செயலாளர்', en: 'District Deputy Secretary', ta: 'மாவட்டத் துணைச் செயலாளர்' },
+  { value: 'மாவட்ட இணைச்செயலாளர்', en: 'District Joint Secretary', ta: 'மாவட்ட இணைச்செயலாளர்' },
+  { value: 'மாவட்ட கௌரவ தலைவர்', en: 'District Honorary President', ta: 'மாவட்ட கௌரவ தலைவர்' },
+  { value: 'மாவட்ட சட்ட ஆலோசகர்', en: 'District Legal Advisor', ta: 'மாவட்ட சட்ட ஆலோசகர்' },
+  { value: 'மாவட்ட ஒருங்கிணைப்பாளர்', en: 'District Coordinator', ta: 'மாவட்ட ஒருங்கிணைப்பாளர்' },
+  { value: 'மாவட்ட அமைப்பாளர்', en: 'District Organizer', ta: 'மாவட்ட அமைப்பாளர்' },
+  { value: 'மாவட்ட ஆலோசகர்', en: 'District Advisor', ta: 'மாவட்ட ஆலோசகர்' },
+  { value: 'மாவட்ட காப்பாளர்', en: 'District Patron', ta: 'மாவட்ட காப்பாளர்' }
 ];
 
 const COMMON_EXTRA_PORUPPU = [
-  { value: 'மாவட்ட செய்தி தொடர்பாளர்', en: 'Mavatta Seithi Thodarbalar (மாவட்ட செய்தி தொடர்பாளர்)', ta: 'மாவட்ட செய்தி தொடர்பாளர்' },
-  { value: 'மாவட்ட பிரதிநிதி', en: 'Mavatta Prathinidhi (மாவட்ட பிரதிநிதி)', ta: 'மாவட்ட பிரதிநிதி' },
-  { value: 'வர்த்தக அணி', en: 'Varthaga Ani (வர்த்தக அணி)', ta: 'வர்த்தக அணி' },
-  { value: 'சிறுபான்மையர் அணி', en: 'Sirupanmaiyar Ani (சிறுபான்மையர் அணி)', ta: 'சிறுபான்மையர் அணி' },
-  { value: 'சுற்றுசூழல் அணி', en: 'Sutrusoolal Ani (சுற்றுசூழல் அணி)', ta: 'சுற்றுசூழல் அணி' },
-  { value: 'விளையாட்டு மேம்பாட்டு அணி', en: 'Vilaiyattu Mempattu Ani (விளையாட்டு மேம்பாட்டு அணி)', ta: 'விளையாட்டு மேம்பாட்டு அணி' },
-  { value: 'தொண்டரணி', en: 'Thondarani (தொண்டரணி)', ta: 'தொண்டரணி' },
-  { value: 'மாணவர் அணி', en: 'Manavar Ani (மாணவர் அணி)', ta: 'மாணவர் அணி' }
+  { value: 'மாவட்ட செய்தி தொடர்பாளர்', en: 'District Spokesperson', ta: 'மாவட்ட செய்தி தொடர்பாளர்' },
+  { value: 'மாவட்ட பிரதிநிதி', en: 'District Representative', ta: 'மாவட்ட பிரதிநிதி' }
 ];
 
 const SIX_ROLE_PADHAVIS = new Set([
@@ -565,6 +559,9 @@ function validateStep(stepNum) {
     if (!/^\d{12}$/.test(aadhaar)) {
       markInvalid('aadhaar', ta ? 'சரியான 12 இலக்க ஆதார் எண்ணை உள்ளிடவும்.' : 'Enter a valid 12-digit Aadhaar number.');
     }
+    if (!uploadedPhotoDataUrl) {
+      markInvalid('photoInput', ta ? 'தயவுசெய்து பாஸ்போர்ட் அளவு புகைப்படத்தைப் பதிவேற்றவும்.' : 'Please upload a passport size photo.');
+    }
   } else if (stepNum === 3) {
     clearStepErrors(['mobile', 'email', 'wing', 'declaration']);
     const mobile = mobileInput.value.trim();
@@ -573,7 +570,7 @@ function validateStep(stepNum) {
     }
 
     const email = document.getElementById('email').value.trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       markInvalid('email', ta ? 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.' : 'Enter a valid email address.');
     }
 
@@ -1146,7 +1143,7 @@ function generateAiReply(rawText) {
     return {
       html: ta
         ? 'தனுஷ் நற்பணி இயக்கத்தில் உறுப்பினராக இணைய விண்ணப்பதாரருக்கு குறைந்தபட்சம் <strong>18 வயது</strong> பூர்த்தியாகியிருக்க வேண்டும்.'
-        : 'Applicants must be at least <strong>18 years old</strong> to enroll as a member in DHANUSH Narpani Iyakkam.'
+        : 'Applicants must be at least <strong>18 years old</strong> to enroll as a member in Dhanush Narpani Iyakkam.'
     };
   }
 
@@ -1288,7 +1285,7 @@ const I18N = {
     navJoin: 'Join as a Member',
     navGuide: 'Guidelines',
     heroPill: '<span class="dot"></span> 49 Districts • Unified Welfare Network',
-    heroTitle: 'Join as a <span class="text-red">Member</span> of Your District',
+    heroTitle: 'District Coordinators <span class="text-red">Enrollment Form</span>',
     heroDesc:
       'Fill out the official membership form below to enroll in <strong>Dhanush Narpani Iyakkam</strong>. Select your district from our 49-district network, complete the 3 simple steps, and submit your application. Your official Membership ID Card is managed by coordinators in the Admin Portal.',
     metricDist: 'Districts Covered',
@@ -1323,22 +1320,28 @@ const I18N = {
     lblAddress: 'Residential Address',
     phAddress: 'Door No., Street Name, Landmark',
     lblPincode: 'Pincode',
-    lblPadhavi: 'Padhavi',
-    optPadhavi: '-- Select Padhavi --',
-    padhavi1: 'Mavatta Nirvagi (மாவட்ட நிர்வாகி)',
-    padhavi2: 'Ilagnar Ani Nirvagi (இளைஞர் அணி நிர்வாகி)',
-    padhavi3: 'Paguthi Nirvagi (பகுதி நிர்வாகி)',
-    padhavi4: 'Nagara Nirvagi (நகர நிர்வாகி)',
-    padhavi5: 'Ondriya Nirvagi (ஒன்றிய நிர்வாகி)',
-    padhavi6: 'Kilai Nirvagi (கிளை நிர்வாகி)',
-    padhavi7: 'Thoguthi Nirvagi (தொகுதி நிர்வாகி)',
-    padhavi8: 'Manavarani Nirvagi (மாணவரணி நிர்வாகி)',
-    padhavi9: 'Magalir Ani Nirvagi (மகளிர் அணி நிர்வாகி)',
-    padhavi10: 'Inaiyathala Nirvagi (இணையதள நிர்வாகி)',
-    padhavi11: 'Ayalaga Ani (அயலக அணி)',
-    padhavi12: 'Vivasaya Ani (விவசாய அணி)',
-    padhavi13: 'Meenavar Ani (மீனவர் அணி)',
-    padhavi14: 'Maruthuva Ani (மருத்துவ அணி)',
+    lblPadhavi: 'Designation',
+    optPadhavi: '-- Select Designation --',
+    padhavi1: 'District Coordinator',
+    padhavi2: 'Youth Wing Coordinator',
+    padhavi3: 'Area / Zone Coordinator',
+    padhavi4: 'City / Town Coordinator',
+    padhavi5: 'Block / Union Coordinator',
+    padhavi6: 'Branch Coordinator',
+    padhavi7: 'Constituency Coordinator',
+    padhavi8: 'Student Wing Coordinator',
+    padhavi9: "Women's Wing Coordinator",
+    padhavi10: 'IT / Social Media Wing Coordinator',
+    padhavi11: 'NRI / Overseas Wing',
+    padhavi12: 'Farmers Wing',
+    padhavi13: 'Fishermen Wing',
+    padhavi14: 'Medical Wing',
+    padhavi15: 'Trade / Commerce Wing',
+    padhavi16: 'Minority Wing',
+    padhavi17: 'Environment Wing',
+    padhavi18: 'Sports Development Wing',
+    padhavi19: 'Volunteer Wing',
+    padhavi20: 'Student Wing',
     lblSelectUnit: 'Select Unit Type (Tick one)',
     unitMavattam: 'Mavattam (மாவட்டம்)',
     unitThoguthi: 'Thoguthi (தொகுதி)',
@@ -1363,7 +1366,7 @@ const I18N = {
     optBlood: '-- Select Blood Group --',
     lblAadhaar: 'Aadhaar Number',
     phAadhaar: 'Enter 12-digit Aadhaar number',
-    lblPhoto: 'Passport Photo (Optional — Stored for Admin ID Card)',
+    lblPhoto: 'Passport Size Photo *',
     photoUploadLabel: '<strong>Click to upload photo</strong> or drag &amp; drop (JPG, PNG up to 2MB)',
     btnPrev: '← Previous',
     btnNext3: 'Next: Contact &amp; Wing →',
@@ -1373,7 +1376,7 @@ const I18N = {
     lblWhatsapp: 'WhatsApp Number',
     phWhatsapp: 'Same or alternate',
     lblSameMobile: 'Same as mobile number',
-    lblEmail: 'Email Address (Optional)',
+    lblEmail: 'Email Address',
     lblWing: 'Preferred Wing / Role',
     phCustomWing: 'Type your Poruppu / Role',
     optRole: '-- Select Role --',
@@ -1384,7 +1387,7 @@ const I18N = {
     roleUrupinar: 'Member',
     lblBloodDonor: 'I am willing to be listed as a voluntary emergency blood donor in my district',
     lblDeclaration:
-      'I hereby declare that the information provided above is true and accurate. I agree to uphold the values and community service mission of <strong>DHANUSH Narpani Iyakkam</strong>. <span class="required">*</span>',
+      'I hereby declare that the information provided above is true and accurate. I agree to uphold the values and community service mission of <strong>Dhanush Narpani Iyakkam</strong>. <span class="required">*</span>',
     topStripLeft: 'Membership Portal • All 49 Districts',
     footerSub: 'Membership Portal • Serving all 49 districts.',
     footerRight: 'Membership Enrollment Portal • 2026',
@@ -1398,7 +1401,7 @@ const I18N = {
     btnConfirmPreview: 'Confirm &amp; Submit',
     successTitle: 'Application Successfully Submitted!',
     successSub:
-      'Thank you for joining <strong>DHANUSH Narpani Iyakkam</strong>. Your membership application has been received.',
+      'Thank you for joining <strong>Dhanush Narpani Iyakkam</strong>. Your membership application has been received.',
     successNote:
       'Your submitted details and Membership ID Card are managed by authorized coordinators in the Admin Portal.',
     btnDone: 'Done',
@@ -1417,11 +1420,11 @@ const I18N = {
   },
   ta: {
     brandTitle: 'தனுஷ் நற்பணி இயக்கம்',
-    brandSub: 'உறுப்பினர் சேர்க்கை தளம்',
+    brandSub: 'நிர்வாகிகள் சேர்க்கை தளம்',
     navJoin: 'உறுப்பினராக சேர',
     navGuide: 'வழிகாட்டுதல்கள்',
     heroPill: '<span class="dot"></span> 49 மாவட்டங்கள் • ஒருங்கிணைந்த நற்பணி வலையமைப்பு',
-    heroTitle: 'உங்கள் மாவட்டத்தின் <span class="text-red">உறுப்பினராக</span> இணையுங்கள்',
+    heroTitle: 'மாவட்ட நிர்வாகிகளின் <span class="text-red">சேர்க்கை படிவம்</span>',
     heroDesc:
       'தனுஷ் நற்பணி இயக்கத்தில் சேர கீழே உள்ள அதிகாரப்பூர்வ படிவத்தை நிரப்பவும். 49 மாவட்டப் பட்டியலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து, 3 எளிய படிகளை முடித்து விண்ணப்பத்தைச் சமர்ப்பிக்கவும். உங்கள் உறுப்பினர் அட்டை நிர்வாகத் தளத்தில் பராமரிக்கப்படும்.',
     metricDist: 'மாவட்டங்கள்',
@@ -1496,7 +1499,7 @@ const I18N = {
     optBlood: '-- இரத்த வகையைத் தேர்ந்தெடுக்கவும் --',
     lblAadhaar: 'ஆதார் எண்',
     phAadhaar: '12 இலக்க ஆதார் எண்ணை உள்ளிடவும்',
-    lblPhoto: 'பாஸ்போர்ட் புகைப்படம் (விருப்பம் — உறுப்பினர் அட்டைக்கு)',
+    lblPhoto: 'பாஸ்போர்ட் அளவு புகைப்படம் *',
     photoUploadLabel: '<strong>புகைப்படத்தைப் பதிவேற்ற அழுத்தவும்</strong> (JPG, PNG - 2MB வரை)',
     btnPrev: '← முந்தையது',
     btnNext3: 'அடுத்து: தொடர்பு &amp; பிரிவு →',
@@ -1506,7 +1509,7 @@ const I18N = {
     lblWhatsapp: 'வாட்ஸ்அப் எண்',
     phWhatsapp: 'அதே எண் அல்லது மாற்று எண்',
     lblSameMobile: 'கைபேசி எண்ணே வாட்ஸ்அப் எண்',
-    lblEmail: 'மின்னஞ்சல் முகவரி (விருப்பம்)',
+    lblEmail: 'மின்னஞ்சல் முகவரி',
     lblWing: 'விரும்பும் பொறுப்பு / பிரிவு',
     phCustomWing: 'உங்கள் பொறுப்பை தட்டச்சு செய்யவும்',
     optRole: '-- பொறுப்பைத் தேர்ந்தெடுக்கவும் --',
@@ -1520,7 +1523,7 @@ const I18N = {
       'மேலே வழங்கப்பட்ட தகவல்கள் அனைத்தும் உண்மையானவை மற்றும் சரியானவை என உறுதியளிக்கிறேன். <strong>தனுஷ் நற்பணி இயக்கத்தின்</strong> கொள்கைகள் மற்றும் சமூக சேவை நோக்கங்களைப் பின்பற்ற ஒப்புக்கொள்கிறேன். <span class="required">*</span>',
     topStripLeft: 'உறுப்பினர் தளம் • 49 மாவட்டங்கள்',
     footerSub: 'உறுப்பினர் தளம் • 49 மாவட்டங்களிலும் சேவை.',
-    footerRight: 'உறுப்பினர் சேர்க்கை தளம் • 2026',
+    footerRight: 'நிர்வாகிகள் சேர்க்கை தளம் • 2026',
     unlockHint:
       'முன்னோட்டம் &amp; சமர்ப்பிப்பைத் திறக்க மேலே உள்ள <strong>கைபேசி எண்</strong>, <strong>விரும்பும் பிரிவு</strong> மற்றும் <strong>உறுதிமொழியை</strong> நிரப்பவும்.',
     btnPreview: 'முழுப் படிவ முன்னோட்டம்',
@@ -1722,7 +1725,50 @@ function transliterateTanglishWord(word) {
   return out;
 }
 
+const PROPER_TAMIL_WORDS = {
+  street: 'தெரு',
+  road: 'சாலை',
+  lane: 'சந்து',
+  avenue: 'நிழற்சாலை',
+  cross: 'குறுக்கு',
+  main: 'முதன்மை',
+  east: 'கிழக்கு',
+  west: 'மேற்கு',
+  north: 'வடக்கு',
+  south: 'தெற்கு',
+  colony: 'காலனி',
+  nagar: 'நகர்',
+  temple: 'கோவில்',
+  near: 'அருகில்',
+  opposite: 'எதிரில்',
+  behind: 'பின்புறம்',
+  flat: 'அடுக்குமாடி',
+  apartment: 'குடியிருப்பு',
+  house: 'வீடு',
+  village: 'கிராமம்',
+  post: 'அஞ்சல்',
+  district: 'மாவட்டம்',
+  chennai: 'சென்னை'
+};
+
 async function fetchTamilWord(word) {
+  const lower = word.toLowerCase();
+  if (PROPER_TAMIL_WORDS[lower]) {
+    return PROPER_TAMIL_WORDS[lower];
+  }
+  try {
+    const trUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ta&dt=t&q=${encodeURIComponent(word)}`;
+    const trRes = await fetch(trUrl);
+    if (trRes.ok) {
+      const trData = await trRes.json();
+      const translated = trData?.[0]?.[0]?.[0];
+      if (translated && /[\u0B80-\u0BFF]/.test(translated)) {
+        return translated;
+      }
+    }
+  } catch {
+    // Fallback to Input Tools
+  }
   try {
     const url = `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=ta-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8`;
     const res = await fetch(url);

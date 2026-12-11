@@ -73,7 +73,7 @@ def row_to_member(row):
         "dob": row["dob"],
         "gender": row["gender"],
         "bloodGroup": row["blood_group"],
-        "aadhaar": row["aadhaar"] or "",
+        "aadhaar": (lambda v: f"XXXX-XXXX-{v[-4:]}" if len(v) >= 4 else "")("".join(c for c in str(row["aadhaar"] or "") if c.isdigit())),
         "mobile": row["mobile"],
         "whatsapp": row["whatsapp"] or row["mobile"],
         "email": row["email"] or "",
@@ -101,12 +101,24 @@ class PortalHandler(SimpleHTTPRequestHandler):
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token, Authorization")
         self.end_headers()
+
+    def _is_authorized(self):
+        expected = os.environ.get("ADMIN_API_TOKEN", "dni-admin-2026-secret")
+        token = (self.headers.get("X-Admin-Token") or "").strip()
+        if not token:
+            auth = (self.headers.get("Authorization") or "").strip()
+            if auth.lower().startswith("bearer "):
+                token = auth[7:].strip()
+        return bool(token) and token == expected
 
     def do_GET(self):
         path, table = get_table_for_path(self.path)
         if path == "/api/members":
+            if not self._is_authorized():
+                self.send_json(401, {"error": "Unauthorized: Admin token required"})
+                return
             with get_conn() as conn:
                 rows = conn.execute(
                     f"SELECT * FROM {table} ORDER BY created_at DESC"
@@ -182,6 +194,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
         prefix = "/api/members/"
         if not path.startswith(prefix):
             self.send_json(404, {"error": "Not found"})
+            return
+        if not self._is_authorized():
+            self.send_json(401, {"error": "Unauthorized: Admin token required"})
             return
 
         member_id = unquote(path[len(prefix):]).strip()

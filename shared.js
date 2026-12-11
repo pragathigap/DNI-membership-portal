@@ -790,7 +790,10 @@ window.DNI_PORTAL = (() => {
   async function fetchMembers() {
     try {
       const st = getCurrentPortalState();
-      const res = await fetch(`${API_BASE}/api/members?state=${encodeURIComponent(st)}`);
+      const token = sessionStorage.getItem('dni_admin_api_token') || '';
+      const res = await fetch(`${API_BASE}/api/members?state=${encodeURIComponent(st)}`, {
+        headers: token ? { 'X-Admin-Token': token } : {}
+      });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
@@ -830,8 +833,10 @@ window.DNI_PORTAL = (() => {
   async function deleteMember(id) {
     try {
       const st = getCurrentPortalState();
+      const token = sessionStorage.getItem('dni_admin_api_token') || '';
       const res = await fetch(`${API_BASE}/api/members/${encodeURIComponent(id)}?state=${encodeURIComponent(st)}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: token ? { 'X-Admin-Token': token } : {}
       });
       if (res.ok) return true;
     } catch {

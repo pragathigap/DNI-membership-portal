@@ -4,3 +4,5 @@ __pycache__/
 .env
 *.xlsx
 DNI_App_Store_and_Security_Guide.pdf
+node_modules/
+android/

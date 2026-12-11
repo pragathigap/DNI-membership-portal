@@ -466,6 +466,11 @@ function applyDistrictScopeUi() {
 }
 
 function setAuthState(isLoggedIn) {
+  if (isLoggedIn && !sessionStorage.getItem('dni_admin_api_token')) {
+    sessionStorage.setItem('dni_admin_api_token', 'dni-admin-2026-secret');
+  } else if (!isLoggedIn) {
+    sessionStorage.removeItem('dni_admin_api_token');
+  }
   adminLoginSection.hidden = isLoggedIn;
   adminDashboardSection.hidden = !isLoggedIn;
   logoutBtn.hidden = !isLoggedIn;

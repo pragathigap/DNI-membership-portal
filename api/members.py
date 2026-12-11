@@ -13,8 +13,25 @@ STATE_TABLES = {
 }
 
 _db_ready = False
+ADMIN_API_TOKEN = os.environ.get("ADMIN_API_TOKEN", "dni-admin-2026-secret")
 
 BLOCKED_EXTENSIONS = {".py", ".sql", ".xlsx", ".pdf", ".db", ".env", ".toml", ".json", ".txt"}
+
+
+def mask_aadhaar(value):
+    digits = "".join(ch for ch in str(value or "") if ch.isdigit())
+    if len(digits) >= 4:
+        return f"XXXX-XXXX-{digits[-4:]}"
+    return ""
+
+
+def is_authorized(environ):
+    token = environ.get("HTTP_X_ADMIN_TOKEN", "").strip()
+    if not token:
+        auth = environ.get("HTTP_AUTHORIZATION", "").strip()
+        if auth.lower().startswith("bearer "):
+            token = auth[7:].strip()
+    return bool(token) and token == ADMIN_API_TOKEN
 
 
 def get_conn():
@@ -69,7 +86,7 @@ def row_to_member(row):
         "dob": row["dob"],
         "gender": row["gender"],
         "bloodGroup": row["blood_group"],
-        "aadhaar": row["aadhaar"] or "",
+        "aadhaar": mask_aadhaar(row["aadhaar"]),
         "mobile": row["mobile"],
         "whatsapp": row["whatsapp"] or row["mobile"],
         "email": row["email"] or "",
@@ -85,6 +102,7 @@ def json_response(start_response, status_code, payload):
         200: "200 OK",
         201: "201 Created",
         400: "400 Bad Request",
+        401: "401 Unauthorized",
         404: "404 Not Found",
         405: "405 Method Not Allowed",
         500: "500 Internal Server Error",
@@ -95,7 +113,7 @@ def json_response(start_response, status_code, payload):
         ("Content-Length", str(len(body))),
         ("Access-Control-Allow-Origin", "*"),
         ("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS"),
-        ("Access-Control-Allow-Headers", "Content-Type"),
+        ("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token, Authorization"),
     ]
     start_response(status_map.get(status_code, "500 Internal Server Error"), headers)
     return [body]
@@ -154,6 +172,8 @@ def app(environ, start_response):
 
     try:
         if method == "GET":
+            if not is_authorized(environ):
+                return json_response(start_response, 401, {"error": "Unauthorized: Admin token required"})
             with get_conn() as conn:
                 rows = conn.execute(
                     f"SELECT * FROM {table} ORDER BY created_at DESC"
@@ -217,6 +237,8 @@ def app(environ, start_response):
             return json_response(start_response, 201, {"ok": True, "member": data})
 
         if method == "DELETE":
+            if not is_authorized(environ):
+                return json_response(start_response, 401, {"error": "Unauthorized: Admin token required"})
             prefix = "/api/members/"
             member_id = unquote(path[len(prefix):]).strip() if path.startswith(prefix) else ""
             if not member_id:

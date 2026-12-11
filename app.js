@@ -274,27 +274,27 @@ const DEFAULT_PORUPPU_OPTIONS = [
   { value: 'Thunai Thalaivar', en: 'Vice President', ta: 'துணைத் தலைவர்' },
   { value: 'Seyalalar', en: 'Secretary', ta: 'செயலாளர்' },
   { value: 'Thunai Seyalalar', en: 'Joint Secretary', ta: 'துணைச் செயலாளர்' },
-  { value: 'Member', en: 'Member', ta: 'உறுப்பினர்' }
+  { value: 'Member', en: 'Member', ta: 'நிர்வாகிகள்' }
 ];
 
 const MAVATTA_PORUPPU_OPTIONS = [
-  { value: 'மாவட்டத் தலைவர்', en: 'District President', ta: 'மாவட்டத் தலைவர்' },
-  { value: 'மாவட்டச் செயலாளர்', en: 'District Secretary', ta: 'மாவட்டச் செயலாளர்' },
-  { value: 'மாவட்ட பொருளாளர்', en: 'District Treasurer', ta: 'மாவட்ட பொருளாளர்' },
-  { value: 'மாவட்டத் துணைத் தலைவர்', en: 'District Vice President', ta: 'மாவட்டத் துணைத் தலைவர்' },
-  { value: 'மாவட்டத் துணைச் செயலாளர்', en: 'District Deputy Secretary', ta: 'மாவட்டத் துணைச் செயலாளர்' },
-  { value: 'மாவட்ட இணைச்செயலாளர்', en: 'District Joint Secretary', ta: 'மாவட்ட இணைச்செயலாளர்' },
-  { value: 'மாவட்ட கௌரவ தலைவர்', en: 'District Honorary President', ta: 'மாவட்ட கௌரவ தலைவர்' },
-  { value: 'மாவட்ட சட்ட ஆலோசகர்', en: 'District Legal Advisor', ta: 'மாவட்ட சட்ட ஆலோசகர்' },
-  { value: 'மாவட்ட ஒருங்கிணைப்பாளர்', en: 'District Coordinator', ta: 'மாவட்ட ஒருங்கிணைப்பாளர்' },
-  { value: 'மாவட்ட அமைப்பாளர்', en: 'District Organizer', ta: 'மாவட்ட அமைப்பாளர்' },
-  { value: 'மாவட்ட ஆலோசகர்', en: 'District Advisor', ta: 'மாவட்ட ஆலோசகர்' },
-  { value: 'மாவட்ட காப்பாளர்', en: 'District Patron', ta: 'மாவட்ட காப்பாளர்' }
+  { value: 'மாவட்டத் தலைவர்', en: 'President', ta: 'தலைவர்' },
+  { value: 'மாவட்டச் செயலாளர்', en: 'Secretary', ta: 'செயலாளர்' },
+  { value: 'மாவட்ட பொருளாளர்', en: 'Treasurer', ta: 'பொருளாளர்' },
+  { value: 'மாவட்டத் துணைத் தலைவர்', en: 'Vice President', ta: 'துணைத் தலைவர்' },
+  { value: 'மாவட்டத் துணைச் செயலாளர்', en: 'Deputy Secretary', ta: 'துணைச் செயலாளர்' },
+  { value: 'மாவட்ட இணைச்செயலாளர்', en: 'Joint Secretary', ta: 'இணைச்செயலாளர்' },
+  { value: 'மாவட்ட கௌரவ தலைவர்', en: 'Honorary President', ta: 'கௌரவ தலைவர்' },
+  { value: 'மாவட்ட சட்ட ஆலோசகர்', en: 'Legal Advisor', ta: 'சட்ட ஆலோசகர்' },
+  { value: 'மாவட்ட ஒருங்கிணைப்பாளர்', en: 'Coordinator', ta: 'ஒருங்கிணைப்பாளர்' },
+  { value: 'மாவட்ட அமைப்பாளர்', en: 'Organizer', ta: 'அமைப்பாளர்' },
+  { value: 'மாவட்ட ஆலோசகர்', en: 'Advisor', ta: 'ஆலோசகர்' },
+  { value: 'மாவட்ட காப்பாளர்', en: 'Patron', ta: 'காப்பாளர்' }
 ];
 
 const COMMON_EXTRA_PORUPPU = [
-  { value: 'மாவட்ட செய்தி தொடர்பாளர்', en: 'District Spokesperson', ta: 'மாவட்ட செய்தி தொடர்பாளர்' },
-  { value: 'மாவட்ட பிரதிநிதி', en: 'District Representative', ta: 'மாவட்ட பிரதிநிதி' }
+  { value: 'மாவட்ட செய்தி தொடர்பாளர்', en: 'Spokesperson', ta: 'செய்தி தொடர்பாளர்' },
+  { value: 'மாவட்ட பிரதிநிதி', en: 'Representative', ta: 'பிரதிநிதி' }
 ];
 
 const SIX_ROLE_PADHAVIS = new Set([
@@ -547,8 +547,8 @@ function validateStep(stepNum) {
       let age = today.getFullYear() - dobDate.getFullYear();
       const m = today.getMonth() - dobDate.getMonth();
       if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) age--;
-      if (age < 18) {
-        markInvalid('dob', ta ? 'விண்ணப்பதாரருக்கு குறைந்தபட்சம் 18 வயது இருக்க வேண்டும்.' : 'Applicant must be at least 18 years old.');
+      if (dobDate > today) {
+        markInvalid('dob', ta ? 'சரியான பிறந்த தேதியை உள்ளிடவும்.' : 'Enter a valid date of birth.');
       }
     }
 
@@ -1032,7 +1032,7 @@ function generateAiReply(rawText) {
     if (missing.length === 0) {
       return {
         html: ta
-          ? 'உங்கள் படிவம் <strong>100% முழுமையாக</strong> நிரப்பப்பட்டுள்ளது! உங்கள் உறுப்பினர் எண்ணைப் பெற கீழே உள்ள <strong>Submit &amp; Get Member ID</strong> பொத்தானை அழுத்தவும்.'
+          ? 'உங்கள் படிவம் <strong>100% முழுமையாக</strong> நிரப்பப்பட்டுள்ளது! உங்கள் நிர்வாகிகள் எண்ணைப் பெற கீழே உள்ள <strong>Submit &amp; Get Member ID</strong> பொத்தானை அழுத்தவும்.'
           : 'Your form looks <strong>100% complete</strong>! Click <strong>Submit &amp; Get Member ID</strong> in Section 3 to receive your Member ID.',
         action: {
           label: ta ? 'சமர்ப்பி பொத்தானுக்குச் செல்' : 'Scroll to Submit Button',
@@ -1071,7 +1071,7 @@ function generateAiReply(rawText) {
   if (matchedDist) {
     return {
       html: ta
-        ? `<strong>${matchedDist.name}</strong> எங்கள் 38 மாவட்டப் பட்டியலில் உள்ளது (குறியீடு: <strong>${matchedDist.code}</strong>). உங்கள் உறுப்பினர் எண் <code>DNI-${matchedDist.code}-2026-</code> எனத் தொடங்கும்.`
+        ? `<strong>${matchedDist.name}</strong> எங்கள் 38 மாவட்டப் பட்டியலில் உள்ளது (குறியீடு: <strong>${matchedDist.code}</strong>). உங்கள் நிர்வாகிகள் எண் <code>DNI-${matchedDist.code}-2026-</code> எனத் தொடங்கும்.`
         : `<strong>${matchedDist.name}</strong> is in our 38-district directory (Code: <strong>${matchedDist.code}</strong>). Your Member ID will start with <code>DNI-${matchedDist.code}-2026-</code>.`,
       action: {
         label: ta ? `படிவத்தில் ${matchedDist.name} தேர்ந்தெடு` : `Select ${matchedDist.name} in Form`,
@@ -1116,7 +1116,7 @@ function generateAiReply(rawText) {
   ) {
     return {
       html: ta
-        ? 'படிவத்தைச் சமர்ப்பித்த உடனே, உங்கள் <strong>உறுப்பினர் எண் (Member ID)</strong> பாப்-அப் திரையில் தோன்றும். அதை <strong>Copy Member ID</strong> மூலம் நகலெடுக்கலாம். உங்கள் அதிகாரப்பூர்வ உறுப்பினர் அட்டை நிர்வாகத் தளத்தில் (Admin Portal) பராமரிக்கப்படும்.'
+        ? 'படிவத்தைச் சமர்ப்பித்த உடனே, உங்கள் <strong>நிர்வாகிகள் எண் (Member ID)</strong> பாப்-அப் திரையில் தோன்றும். அதை <strong>Copy Member ID</strong> மூலம் நகலெடுக்கலாம். உங்கள் அதிகாரப்பூர்வ நிர்வாகிகள் அட்டை நிர்வாகத் தளத்தில் (Admin Portal) பராமரிக்கப்படும்.'
         : 'Right after submitting, a popup will show your unique <strong>Member ID</strong> with a one-click <strong>Copy Member ID</strong> button. Your official ID Card and full profile are managed by coordinators in the Admin Portal.'
     };
   }
@@ -1426,25 +1426,25 @@ const I18N = {
     heroPill: '<span class="dot"></span> 49 மாவட்டங்கள் • ஒருங்கிணைந்த நற்பணி வலையமைப்பு',
     heroTitle: 'மாவட்ட நிர்வாகிகளின் <span class="text-red">சேர்க்கை படிவம்</span>',
     heroDesc:
-      'தனுஷ் நற்பணி இயக்கத்தில் சேர கீழே உள்ள அதிகாரப்பூர்வ படிவத்தை நிரப்பவும். 49 மாவட்டப் பட்டியலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து, 3 எளிய படிகளை முடித்து விண்ணப்பத்தைச் சமர்ப்பிக்கவும். உங்கள் உறுப்பினர் அட்டை நிர்வாகத் தளத்தில் பராமரிக்கப்படும்.',
+      'தனுஷ் நற்பணி இயக்கத்தில் சேர கீழே உள்ள அதிகாரப்பூர்வ படிவத்தை நிரப்பவும். 49 மாவட்டப் பட்டியலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து, 3 எளிய படிகளை முடித்து விண்ணப்பத்தைச் சமர்ப்பிக்கவும். உங்கள் நிர்வாகிகள் அட்டை நிர்வாகத் தளத்தில் பராமரிக்கப்படும்.',
     metricDist: 'மாவட்டங்கள்',
     metricInstantVal: '3 படிகள்',
     metricInstant: 'எளிய விண்ணப்பம்',
     metricVerified: 'சரிபார்க்கப்பட்ட சேர்க்கை',
     enrollProcess: 'சேர்க்கை முறை',
-    urupinarPortalBadge: 'உறுப்பினர் தளம்',
+    urupinarPortalBadge: 'நிர்வாகிகள் தளம்',
     heroChecklist:
-      '<li>49 மாவட்டப் பட்டியலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</li><li>உங்கள் பதவி, தனிப்பட்ட &amp; ஆதார் விவரங்களை உள்ளிடவும்</li><li>முழுப் படிவ முன்னோட்டத்தில் சரிபார்த்து சமர்ப்பிக்கவும்</li><li>மாவட்ட ஒருங்கிணைப்பாளர்கள் உங்கள் உறுப்பினர் அட்டையை வழங்குவார்கள்</li>',
-    guideBadge: 'உறுப்பினர் வழிகாட்டி',
+      '<li>49 மாவட்டப் பட்டியலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</li><li>உங்கள் பதவி, தனிப்பட்ட &amp; ஆதார் விவரங்களை உள்ளிடவும்</li><li>முழுப் படிவ முன்னோட்டத்தில் சரிபார்த்து சமர்ப்பிக்கவும்</li><li>மாவட்ட ஒருங்கிணைப்பாளர்கள் உங்கள் நிர்வாகிகள் அட்டையை வழங்குவார்கள்</li>',
+    guideBadge: 'நிர்வாகிகள் வழிகாட்டி',
     guideHeading: 'சமர்ப்பித்த பிறகு &amp; விதிமுறைகள்',
     memberIdOnlyTitle: 'விண்ணப்ப உறுதிப்படுத்தல்',
     memberIdOnlyDesc:
       '3 பகுதிகளையும் நிரப்பிய பிறகு, <strong>முழுப் படிவ முன்னோட்டம்</strong> மூலம் விவரங்களைச் சரிபார்த்து சமர்ப்பிக்கவும். உங்கள் விண்ணப்பம் பாதுகாப்பாகப் பதிவு செய்யப்படும்.',
-    guidelinesTitle: 'உறுப்பினர் வழிகாட்டுதல்கள்',
+    guidelinesTitle: 'நிர்வாகிகள் வழிகாட்டுதல்கள்',
     guidelinesList:
-      '<li>49 மாவட்டங்களிலும் உள்ள 18 வயது நிரம்பியவர்கள் விண்ணப்பிக்கலாம்.</li><li>மாவட்ட ஒருங்கிணைப்பிற்கு ஒரு கைபேசி எண்ணிற்கு ஒரு உறுப்பினர் பதிவு பரிந்துரைக்கப்படுகிறது.</li><li>உங்கள் உறுப்பினர் அட்டை மற்றும் விவரங்கள் <strong>நிர்வாகத் தளத்தில் (Admin Portal)</strong> நிர்வகிக்கப்படும்.</li><li>மாவட்ட ஒருங்கிணைப்பாளர்கள் உங்கள் கைபேசி எண்ணில் தொடர்பு கொள்ளலாம்.</li>',
+      '<li>49 மாவட்டங்களிலும் உள்ள 18 வயது நிரம்பியவர்கள் விண்ணப்பிக்கலாம்.</li><li>மாவட்ட ஒருங்கிணைப்பிற்கு ஒரு கைபேசி எண்ணிற்கு ஒரு நிர்வாகிகள் பதிவு பரிந்துரைக்கப்படுகிறது.</li><li>உங்கள் நிர்வாகிகள் அட்டை மற்றும் விவரங்கள் <strong>நிர்வாகத் தளத்தில் (Admin Portal)</strong> நிர்வகிக்கப்படும்.</li><li>மாவட்ட ஒருங்கிணைப்பாளர்கள் உங்கள் கைபேசி எண்ணில் தொடர்பு கொள்ளலாம்.</li>',
     formEyebrow: 'அதிகாரப்பூர்வ சேர்க்கைப் படிவம்',
-    formTitle: 'உறுப்பினர் சேர்க்கை விண்ணப்பம்',
+    formTitle: 'நிர்வாகிகள் சேர்க்கை விண்ணப்பம்',
     clearForm: 'படிவத்தை அழி',
     progressLabel: 'விண்ணப்ப முன்னேற்றம்',
     pill1: '1. மாவட்டம் &amp; பகுதி',
@@ -1484,7 +1484,7 @@ const I18N = {
     unitOndriyam: 'ஒன்றியம்',
     btnNext2: 'அடுத்து: தனிப்பட்ட விவரம் →',
     s2Title: 'தனிப்பட்ட தகவல்கள்',
-    s2Sub: 'நிர்வாகத் தளத்தில் உங்கள் உறுப்பினர் அட்டை உருவாக்கப் பயன்படும்',
+    s2Sub: 'நிர்வாகத் தளத்தில் உங்கள் நிர்வாகிகள் அட்டை உருவாக்கப் பயன்படும்',
     lblFullName: 'முழுப் பெயர்',
     phFullName: 'உங்கள் முழுப் பெயரை உள்ளிடவும்',
     lblGuardian: 'தந்தை / துணைவர் பெயர்',
@@ -1517,12 +1517,12 @@ const I18N = {
     roleThunaiThalaivar: 'துணைத் தலைவர்',
     roleSeyalalar: 'செயலாளர்',
     roleThunaiSeyalalar: 'துணைச் செயலாளர்',
-    roleUrupinar: 'உறுப்பினர்',
+    roleUrupinar: 'நிர்வாகிகள்',
     lblBloodDonor: 'என் மாவட்டத்தில் அவசர இரத்த தானம் செய்பவராகப் பதிவு செய்ய விரும்புகிறேன்',
     lblDeclaration:
       'மேலே வழங்கப்பட்ட தகவல்கள் அனைத்தும் உண்மையானவை மற்றும் சரியானவை என உறுதியளிக்கிறேன். <strong>தனுஷ் நற்பணி இயக்கத்தின்</strong> கொள்கைகள் மற்றும் சமூக சேவை நோக்கங்களைப் பின்பற்ற ஒப்புக்கொள்கிறேன். <span class="required">*</span>',
-    topStripLeft: 'உறுப்பினர் தளம் • 49 மாவட்டங்கள்',
-    footerSub: 'உறுப்பினர் தளம் • 49 மாவட்டங்களிலும் சேவை.',
+    topStripLeft: 'நிர்வாகிகள் தளம் • 49 மாவட்டங்கள்',
+    footerSub: 'நிர்வாகிகள் தளம் • 49 மாவட்டங்களிலும் சேவை.',
     footerRight: 'நிர்வாகிகள் சேர்க்கை தளம் • 2026',
     unlockHint:
       'முன்னோட்டம் &amp; சமர்ப்பிப்பைத் திறக்க மேலே உள்ள <strong>கைபேசி எண்</strong>, <strong>விரும்பும் பிரிவு</strong> மற்றும் <strong>உறுதிமொழியை</strong> நிரப்பவும்.',
@@ -1536,11 +1536,11 @@ const I18N = {
     successSub:
       '<strong>தனுஷ் நற்பணி இயக்கத்தில்</strong> இணைந்ததற்கு நன்றி. உங்கள் விண்ணப்பம் பெறப்பட்டது.',
     successNote:
-      'உங்கள் விவரங்கள் மற்றும் உறுப்பினர் அட்டை நிர்வாகத் தளத்தில் (Admin Portal) பராமரிக்கப்படும்.',
+      'உங்கள் விவரங்கள் மற்றும் நிர்வாகிகள் அட்டை நிர்வாகத் தளத்தில் (Admin Portal) பராமரிக்கப்படும்.',
     btnDone: 'முடிந்தது',
     aiHeaderBtn: '✦ AI உதவியாளர்',
     aiTitle: 'DNI AI உதவியாளர்',
-    aiSubtitle: '<span class="online-dot"></span> உறுப்பினர் சேர்க்கை வழிகாட்டி',
+    aiSubtitle: '<span class="online-dot"></span> நிர்வாகிகள் சேர்க்கை வழிகாட்டி',
     chipHow: 'எப்படி சேருவது?',
     chipCheck: 'படிவத்தை சரிபார்',
     chipAfter: 'சமர்ப்பித்த பிறகு?',
@@ -2310,4 +2310,35 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
 
   const savedDistrict = sessionStorage.getItem(USER_DISTRICT_KEY) || '';
   applyTnLoginState(savedDistrict);
+})();
+
+// --- Screenshot & Screen-Capture Deterrent (all 4 state portals) ---
+(function initCaptureProtection() {
+  document.addEventListener('contextmenu', (e) => {
+    if (!e.target.closest('input, textarea, select')) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const key = (e.key || '').toLowerCase();
+    if (
+      e.key === 'PrintScreen' ||
+      ((e.ctrlKey || e.metaKey) && (key === 'p' || key === 's'))
+    ) {
+      e.preventDefault();
+      document.body.style.filter = 'blur(16px)';
+      setTimeout(() => {
+        document.body.style.filter = '';
+      }, 1500);
+    }
+  });
+
+  window.addEventListener('blur', () => {
+    document.body.style.filter = 'blur(12px)';
+  });
+
+  window.addEventListener('focus', () => {
+    document.body.style.filter = '';
+  });
 })();

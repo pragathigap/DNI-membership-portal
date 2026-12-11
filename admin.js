@@ -18,8 +18,12 @@ const _admState = _admPathInit.includes('admin-mumbai')
   ? 'andhra'
   : 'tamilnadu';
 const AUTH_KEY = `dni_admin_logged_in_${_admState}`;
-const DEMO_USER = 'admin';
-const DEMO_PASS = 'dni2026';
+const API_BASE_ADMIN =
+  window.location.port === '8080'
+    ? ''
+    : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:8080'
+    : '';
 
 // Views
 const adminLoginSection = document.getElementById('adminLoginSection');
@@ -466,9 +470,7 @@ function applyDistrictScopeUi() {
 }
 
 function setAuthState(isLoggedIn) {
-  if (isLoggedIn && !sessionStorage.getItem('dni_admin_api_token')) {
-    sessionStorage.setItem('dni_admin_api_token', 'dni-admin-2026-secret');
-  } else if (!isLoggedIn) {
+  if (!isLoggedIn) {
     sessionStorage.removeItem('dni_admin_api_token');
   }
   adminLoginSection.hidden = isLoggedIn;
@@ -480,27 +482,38 @@ function setAuthState(isLoggedIn) {
   }
 }
 
-adminLoginForm.addEventListener('submit', (e) => {
+adminLoginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   loginError.textContent = '';
   const user = adminUserInput.value.trim().toLowerCase();
   const pass = adminPassInput.value;
-
-  if (user === DEMO_USER && pass === DEMO_PASS) {
-    sessionStorage.setItem(AUTH_KEY, '1');
-    sessionStorage.removeItem(DISTRICT_AUTH_KEY);
-    setAuthState(true);
-    return;
-  }
 
   const distCred = _admState === 'tamilnadu' ? DISTRICT_LOGINS[user] : (OTHER_ADMIN_DISTRICT_LOGINS[_admState]?.[user] || null);
   if (distCred && pass === distCred.pass) {
     sessionStorage.setItem(AUTH_KEY, '1');
     sessionStorage.setItem(DISTRICT_AUTH_KEY, distCred.district);
     setAuthState(true);
-  } else {
-    loginError.textContent = 'Invalid username or password.';
+    return;
   }
+
+  try {
+    const res = await fetch(`${API_BASE_ADMIN}/api/members?action=login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: user, password: pass })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.token) {
+      sessionStorage.setItem('dni_admin_api_token', out.token);
+      sessionStorage.setItem(AUTH_KEY, '1');
+      sessionStorage.removeItem(DISTRICT_AUTH_KEY);
+      setAuthState(true);
+      return;
+    }
+  } catch {
+    // Server unreachable
+  }
+  loginError.textContent = 'Invalid username or password.';
 });
 
 logoutBtn.addEventListener('click', () => {

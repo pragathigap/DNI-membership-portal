@@ -780,12 +780,17 @@ window.DNI_PORTAL = (() => {
     localStorage.setItem(getStateStorageKey(), JSON.stringify(members));
   }
 
-  const API_BASE =
-    window.location.port === '8080'
-      ? ''
-      : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-      ? 'http://localhost:8080'
-      : '';
+  const isNativeApp = Boolean(
+    (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ||
+    window.location.protocol === 'capacitor:'
+  );
+  const API_BASE = isNativeApp
+    ? 'https://dni-membership-portal-sj5t.vercel.app'
+    : window.location.port === '8080'
+    ? ''
+    : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:8080'
+    : '';
 
   async function fetchMembers() {
     try {

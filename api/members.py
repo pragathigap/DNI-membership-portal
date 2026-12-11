@@ -1,3 +1,6 @@
+import base64
+import hashlib
+import hmac
 import json
 import mimetypes
 import os
@@ -14,12 +17,34 @@ STATE_TABLES = {
 
 _db_ready = False
 ADMIN_API_TOKEN = os.environ.get("ADMIN_API_TOKEN", "dni-admin-2026-secret")
+ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
+ADMIN_PASS = os.environ.get("ADMIN_PASS", "dni2026")
+AADHAAR_KEY = os.environ.get("AADHAAR_ENCRYPTION_KEY", "dni-aadhaar-key-2026-change-me").encode("utf-8")
 
 BLOCKED_EXTENSIONS = {".py", ".sql", ".xlsx", ".pdf", ".db", ".env", ".toml", ".json", ".txt"}
 
 
-def mask_aadhaar(value):
+def encrypt_aadhaar(value):
     digits = "".join(ch for ch in str(value or "") if ch.isdigit())
+    if not digits:
+        return ""
+    last4 = digits[-4:] if len(digits) >= 4 else digits
+    nonce = os.urandom(16)
+    keystream = hashlib.sha256(AADHAAR_KEY + nonce).digest()
+    raw = digits.encode("utf-8")
+    ct = bytes(b ^ keystream[i % len(keystream)] for i, b in enumerate(raw))
+    mac = hmac.new(AADHAAR_KEY, nonce + ct, hashlib.sha256).hexdigest()[:16]
+    return f"enc:v1:{last4}:{base64.urlsafe_b64encode(nonce).decode()}:{base64.urlsafe_b64encode(ct).decode()}:{mac}"
+
+
+def mask_aadhaar(value):
+    s = str(value or "")
+    if s.startswith("enc:v1:"):
+        parts = s.split(":")
+        if len(parts) >= 3 and len(parts[2]) >= 4:
+            return f"XXXX-XXXX-{parts[2][-4:]}"
+        return ""
+    digits = "".join(ch for ch in s if ch.isdigit())
     if len(digits) >= 4:
         return f"XXXX-XXXX-{digits[-4:]}"
     return ""
@@ -185,6 +210,14 @@ def app(environ, start_response):
             raw = environ["wsgi.input"].read(length).decode("utf-8") if length > 0 else "{}"
             data = json.loads(raw)
 
+            action = (qs.get("action", [""])[0] or "").lower()
+            if action == "login":
+                u = str(data.get("username") or "").strip().lower()
+                p = str(data.get("password") or "")
+                if u == ADMIN_USER.lower() and p == ADMIN_PASS:
+                    return json_response(start_response, 200, {"ok": True, "token": ADMIN_API_TOKEN})
+                return json_response(start_response, 401, {"error": "Invalid username or password."})
+
             district_code = (data.get("districtCode") or "XXX").upper()
             with get_conn() as conn:
                 count = conn.execute(f"SELECT COUNT(*) AS cnt FROM {table}").fetchone()["cnt"]
@@ -224,7 +257,7 @@ def app(environ, start_response):
                         data.get("dob", ""),
                         data.get("gender", ""),
                         data.get("bloodGroup", ""),
-                        data.get("aadhaar", ""),
+                        encrypt_aadhaar(data.get("aadhaar", "")),
                         data.get("mobile", ""),
                         data.get("whatsapp", ""),
                         data.get("email", ""),

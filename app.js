@@ -1,4 +1,4 @@
-// Urupinar Portal (Member Enrollment — Returns Member ID Only)
+// Membership Portal (Member Enrollment — Returns Member ID Only)
 const {
   TAMIL_NADU_DISTRICTS,
   getAreaLabel,
@@ -274,7 +274,7 @@ const DEFAULT_PORUPPU_OPTIONS = [
   { value: 'Thunai Thalaivar', en: 'Thunai Thalaivar', ta: 'துணைத் தலைவர்' },
   { value: 'Seyalalar', en: 'Seyalalar', ta: 'செயலாளர்' },
   { value: 'Thunai Seyalalar', en: 'Thunai Seyalalar', ta: 'துணைச் செயலாளர்' },
-  { value: 'Urupinar', en: 'Urupinar', ta: 'உறுப்பினர்' }
+  { value: 'Member', en: 'Member', ta: 'உறுப்பினர்' }
 ];
 
 const MAVATTA_PORUPPU_OPTIONS = [
@@ -1036,7 +1036,7 @@ function generateAiReply(rawText) {
       return {
         html: ta
           ? 'உங்கள் படிவம் <strong>100% முழுமையாக</strong> நிரப்பப்பட்டுள்ளது! உங்கள் உறுப்பினர் எண்ணைப் பெற கீழே உள்ள <strong>Submit &amp; Get Member ID</strong> பொத்தானை அழுத்தவும்.'
-          : 'Your form looks <strong>100% complete</strong>! Click <strong>Submit &amp; Get Member ID</strong> in Section 3 to receive your Urupinar Member ID.',
+          : 'Your form looks <strong>100% complete</strong>! Click <strong>Submit &amp; Get Member ID</strong> in Section 3 to receive your Member ID.',
         action: {
           label: ta ? 'சமர்ப்பி பொத்தானுக்குச் செல்' : 'Scroll to Submit Button',
           onClick: () => {
@@ -1120,7 +1120,7 @@ function generateAiReply(rawText) {
     return {
       html: ta
         ? 'படிவத்தைச் சமர்ப்பித்த உடனே, உங்கள் <strong>உறுப்பினர் எண் (Member ID)</strong> பாப்-அப் திரையில் தோன்றும். அதை <strong>Copy Member ID</strong> மூலம் நகலெடுக்கலாம். உங்கள் அதிகாரப்பூர்வ உறுப்பினர் அட்டை நிர்வாகத் தளத்தில் (Admin Portal) பராமரிக்கப்படும்.'
-        : 'Right after submitting, a popup will show your unique <strong>Urupinar Member ID</strong> with a one-click <strong>Copy Member ID</strong> button. Your official ID Card and full profile are managed by coordinators in the Admin Portal.'
+        : 'Right after submitting, a popup will show your unique <strong>Member ID</strong> with a one-click <strong>Copy Member ID</strong> button. Your official ID Card and full profile are managed by coordinators in the Admin Portal.'
     };
   }
 
@@ -1128,8 +1128,8 @@ function generateAiReply(rawText) {
   if (q.includes('பிரிவு') || q.includes('wing') || q.includes('role') || q.includes('choose')) {
     return {
       html: ta
-        ? 'உங்கள் ஆர்வத்திற்கு ஏற்ப பிரிவைத் தேர்வு செய்யலாம்:<br>• <strong>General Urupinar</strong> — மாவட்ட சமூக நலப் பணிகள்<br>• <strong>Youth / Women\'s Wing</strong> — இளைஞர் &amp; மகளிர் நலன்<br>• <strong>Blood Donation &amp; Medical</strong> — இரத்ததானம் &amp; மருத்துவ உதவி<br>• <strong>Education / Social Media</strong> — கல்வி உதவி &amp; விழிப்புணர்வு'
-        : 'You can pick any wing that matches your interest:<br>• <strong>General Urupinar</strong> — District community service<br>• <strong>Youth / Women\'s Wing</strong> — Local outreach &amp; empowerment<br>• <strong>Blood Donation &amp; Medical</strong> — Emergency relief<br>• <strong>Education / Social Media</strong> — Student support &amp; awareness'
+        ? 'உங்கள் ஆர்வத்திற்கு ஏற்ப பிரிவைத் தேர்வு செய்யலாம்:<br>• <strong>General Member</strong> — மாவட்ட சமூக நலப் பணிகள்<br>• <strong>Youth / Women\'s Wing</strong> — இளைஞர் &amp; மகளிர் நலன்<br>• <strong>Blood Donation &amp; Medical</strong> — இரத்ததானம் &amp; மருத்துவ உதவி<br>• <strong>Education / Social Media</strong> — கல்வி உதவி &amp; விழிப்புணர்வு'
+        : 'You can pick any wing that matches your interest:<br>• <strong>General Member</strong> — District community service<br>• <strong>Youth / Women\'s Wing</strong> — Local outreach &amp; empowerment<br>• <strong>Blood Donation &amp; Medical</strong> — Emergency relief<br>• <strong>Education / Social Media</strong> — Student support &amp; awareness'
     };
   }
 
@@ -1138,7 +1138,7 @@ function generateAiReply(rawText) {
     return {
       html: ta
         ? 'பாஸ்போர்ட் அளவு புகைப்படம் பதிவேற்றுவது <strong>விருப்பத்திற்குரியது</strong>. நிர்வாக அட்டையில் உங்கள் படம் இடம்பெற <strong>2MB-க்குக் குறைவான</strong> JPG, PNG அல்லது WebP படத்தைப் பதிவேற்றலாம்.'
-        : 'Uploading a passport photo is <strong>optional</strong>, but recommended so your Admin Urupinar Card has your picture. Supported formats: JPG, PNG, or WebP up to <strong>2MB</strong>.'
+        : 'Uploading a passport photo is <strong>optional</strong>, but recommended so your Membership Card has your picture. Supported formats: JPG, PNG, or WebP up to <strong>2MB</strong>.'
     };
   }
 
@@ -1146,7 +1146,7 @@ function generateAiReply(rawText) {
     return {
       html: ta
         ? 'தனுஷ் நற்பணி இயக்கத்தில் உறுப்பினராக இணைய விண்ணப்பதாரருக்கு குறைந்தபட்சம் <strong>18 வயது</strong> பூர்த்தியாகியிருக்க வேண்டும்.'
-        : 'Applicants must be at least <strong>18 years old</strong> to enroll as an Urupinar in DHANUSH Narpani Iyakkam.'
+        : 'Applicants must be at least <strong>18 years old</strong> to enroll as a member in DHANUSH Narpani Iyakkam.'
     };
   }
 
@@ -1162,7 +1162,7 @@ function generateAiReply(rawText) {
     return {
       html: ta
         ? 'நன்றி! உதவுவதில் மகிழ்ச்சி. படிவத்தைச் சமர்ப்பிப்பதற்கு முன் வேறு ஏதேனும் உதவி தேவைப்பட்டால் கேளுங்கள்.'
-        : 'Thank you! Glad to help. Let me know if you need any guidance before submitting your Urupinar application.'
+        : 'Thank you! Glad to help. Let me know if you need any guidance before submitting your membership application.'
     };
   }
 
@@ -1284,38 +1284,38 @@ const LANG_KEY = 'dni_portal_lang';
 const I18N = {
   en: {
     brandTitle: 'Dhanush Narpani Iyakkam',
-    brandSub: 'Urupinar Registration Portal',
-    navJoin: 'Join as Urupinar',
+    brandSub: 'Membership Registration Portal',
+    navJoin: 'Join as a Member',
     navGuide: 'Guidelines',
     heroPill: '<span class="dot"></span> 49 Districts • Unified Welfare Network',
-    heroTitle: 'Join as an <span class="text-red">Urupinar</span> of Your District',
+    heroTitle: 'Join as a <span class="text-red">Member</span> of Your District',
     heroDesc:
-      'Fill out the official membership form below to enroll in <strong>Dhanush Narpani Iyakkam</strong>. Select your district from our 49-district network, complete the 3 simple steps, and submit your application. Your official Urupinar ID Card is managed by coordinators in the Admin Portal.',
+      'Fill out the official membership form below to enroll in <strong>Dhanush Narpani Iyakkam</strong>. Select your district from our 49-district network, complete the 3 simple steps, and submit your application. Your official Membership ID Card is managed by coordinators in the Admin Portal.',
     metricDist: 'Districts Covered',
     metricInstantVal: '3 Steps',
     metricInstant: 'Quick Application',
     metricVerified: 'Verified Enrollment',
     enrollProcess: 'Enrollment Process',
-    urupinarPortalBadge: 'Urupinar Portal',
+    urupinarPortalBadge: 'Membership Portal',
     heroChecklist:
       '<li>Select your district from the 49-district directory</li><li>Choose your Padhavi and enter your personal &amp; Aadhaar details</li><li>Preview your full application and submit securely</li><li>District coordinators review &amp; issue your official ID Card</li>',
-    guideBadge: 'URUPINAR GUIDE',
+    guideBadge: 'MEMBERSHIP GUIDE',
     guideHeading: 'After Submission &amp; Guidelines',
     memberIdOnlyTitle: 'Application Confirmation',
     memberIdOnlyDesc:
       'After completing all 3 sections, use <strong>Preview Full Form</strong> to verify your details and submit. Your application is securely recorded for district verification.',
     guidelinesTitle: 'Membership Guidelines',
     guidelinesList:
-      '<li>Open to all residents aged 18+ across all 49 organizational districts.</li><li>One membership per mobile number is recommended for district coordination.</li><li>Your official Urupinar ID Card and full member record are managed in the <strong>Admin Portal</strong>.</li><li>District coordinators may reach out using your registered mobile number.</li>',
+      '<li>Open to all residents aged 18+ across all 49 organizational districts.</li><li>One membership per mobile number is recommended for district coordination.</li><li>Your official Membership ID Card and full member record are managed in the <strong>Admin Portal</strong>.</li><li>District coordinators may reach out using your registered mobile number.</li>',
     formEyebrow: 'Official Enrollment Form',
-    formTitle: 'Urupinar Membership Application',
+    formTitle: 'Membership Application',
     clearForm: 'Clear Form',
     progressLabel: 'Application Progress',
     pill1: '1. District &amp; Area',
     pill2: '2. Personal Info',
     pill3: '3. Contact &amp; Wing',
     s1Title: 'District &amp; Area Details',
-    s1Sub: 'Select the district you wish to represent as an Urupinar',
+    s1Sub: 'Select the district you wish to represent as a Member',
     lblDistrict: 'District (49 Districts)',
     optDistrict: '-- Select Your District (49 Districts) --',
     lblHouseNo: 'House No. / Door No.',
@@ -1348,7 +1348,7 @@ const I18N = {
     unitOndriyam: 'Ondriyam (ஒன்றியம்)',
     btnNext2: 'Next: Personal Info →',
     s2Title: 'Personal Information',
-    s2Sub: 'Used by the Admin Portal to generate your official Urupinar Card',
+    s2Sub: 'Used by the Admin Portal to generate your official Membership Card',
     lblFullName: 'Full Name',
     phFullName: 'Enter your full name',
     lblGuardian: "Father's / Spouse's Name",
@@ -1381,13 +1381,13 @@ const I18N = {
     roleThunaiThalaivar: 'Thunai Thalaivar',
     roleSeyalalar: 'Seyalalar',
     roleThunaiSeyalalar: 'Thunai Seyalalar',
-    roleUrupinar: 'Urupinar',
+    roleUrupinar: 'Member',
     lblBloodDonor: 'I am willing to be listed as a voluntary emergency blood donor in my district',
     lblDeclaration:
       'I hereby declare that the information provided above is true and accurate. I agree to uphold the values and community service mission of <strong>DHANUSH Narpani Iyakkam</strong>. <span class="required">*</span>',
-    topStripLeft: 'Urupinar Portal • All 49 Districts',
-    footerSub: 'Urupinar Portal • Serving all 49 districts.',
-    footerRight: 'Urupinar Enrollment Portal • 2026',
+    topStripLeft: 'Membership Portal • All 49 Districts',
+    footerSub: 'Membership Portal • Serving all 49 districts.',
+    footerRight: 'Membership Enrollment Portal • 2026',
     unlockHint:
       'Fill in your <strong>Mobile Number</strong>, <strong>Preferred Wing</strong>, and accept the <strong>Declaration</strong> above to unlock Preview &amp; Submit.',
     btnPreview: 'Preview Full Form',
@@ -1398,13 +1398,13 @@ const I18N = {
     btnConfirmPreview: 'Confirm &amp; Submit',
     successTitle: 'Application Successfully Submitted!',
     successSub:
-      'Thank you for joining <strong>DHANUSH Narpani Iyakkam</strong>. Your Urupinar application has been received.',
+      'Thank you for joining <strong>DHANUSH Narpani Iyakkam</strong>. Your membership application has been received.',
     successNote:
-      'Your submitted details and Urupinar ID Card are managed by authorized coordinators in the Admin Portal.',
+      'Your submitted details and Membership ID Card are managed by authorized coordinators in the Admin Portal.',
     btnDone: 'Done',
     aiHeaderBtn: '✦ AI Assistant',
     aiTitle: 'DNI AI Assistant',
-    aiSubtitle: '<span class="online-dot"></span> Urupinar Enrollment Guide',
+    aiSubtitle: '<span class="online-dot"></span> Membership Enrollment Guide',
     chipHow: 'How to join?',
     chipCheck: 'Check my form',
     chipAfter: 'After submit?',
@@ -1413,7 +1413,7 @@ const I18N = {
     aiFab: 'AI Guide',
     aiPlaceholder: 'Ask anything or type your district...',
     aiGreeting:
-      'Vanakkam! I am your <strong>DNI AI Assistant</strong>. I can guide you through joining as an Urupinar across all <strong>38 districts</strong>, help pick a wing, or check your form before you submit.'
+      'Vanakkam! I am your <strong>DNI AI Assistant</strong>. I can guide you through joining as a member across all <strong>38 districts</strong>, help pick a wing, or check your form before you submit.'
   },
   ta: {
     brandTitle: 'தனுஷ் நற்பணி இயக்கம்',

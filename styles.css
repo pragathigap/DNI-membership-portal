@@ -1139,7 +1139,7 @@ textarea.is-invalid {
   text-decoration: underline;
 }
 
-/* Helpers & Urupinar Guide Sidebar */
+/* Helpers & Membership Guide Sidebar */
 .full-btn {
   width: 100%;
 }
@@ -2188,7 +2188,7 @@ textarea.is-invalid {
   text-align: center;
 }
 
-/* Actual CR80 (85.6mm x 53.98mm) Urupinar Card in 3D View */
+/* Actual CR80 (85.6mm x 53.98mm) Membership Card in 3D View */
 .id-card-pair .id-card {
   position: relative;
   width: 340px;
@@ -2663,4 +2663,9 @@ body {
     align-items: flex-start;
     gap: 0.5rem;
   }
+}
+
+/* Remove floating 3D circle orbs so hero text is never obscured */
+.hero-3d-orbs {
+  display: none !important;
 }

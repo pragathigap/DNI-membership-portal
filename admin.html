@@ -17,7 +17,7 @@
   <!-- Top Utility Strip -->
   <div class="top-strip">
     <div class="container top-strip-inner">
-      <span>Admin Portal • Urupinar Cards &amp; Member Records (49 Districts)</span>
+      <span>Admin Portal • Membership Cards &amp; Member Records (49 Districts)</span>
       <span class="top-strip-tamil">தனுஷ் நற்பணி இயக்கம் — நிர்வாகத் தளம்</span>
     </div>
   </div>
@@ -42,7 +42,7 @@
             <option value="andhra">Andhra Pradesh</option>
           </select>
         </div>
-        <a href="index.html" class="btn btn-outline-red btn-sm">← Urupinar Portal</a>
+        <a href="index.html" class="btn btn-outline-red btn-sm">← Membership Portal</a>
         <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm" hidden>Sign Out</button>
       </nav>
     </div>
@@ -59,7 +59,7 @@
           </div>
           <h2>Admin Portal Sign In</h2>
           <p class="modal-subtitle">
-            Sign in to view all submitted Urupinar details, generate ID cards, and manage district records.
+            Sign in to view all submitted member details, generate ID cards, and manage district records.
           </p>
 
           <form id="adminLoginForm" novalidate>
@@ -88,7 +88,7 @@
         <div class="admin-head-row">
           <div>
             <span class="section-eyebrow">District Operations</span>
-            <h2>Urupinar Management Dashboard</h2>
+            <h2>Membership Management Dashboard</h2>
           </div>
           <div class="admin-head-actions">
             <button type="button" id="exportCsvBtn" class="btn btn-outline-red btn-sm">Export CSV</button>
@@ -98,7 +98,7 @@
         <!-- KPI Cards -->
         <div class="kpi-grid">
           <div class="kpi-card">
-            <span>Total Urupinars</span>
+            <span>Total Members</span>
             <strong id="kpiTotalMembers">0</strong>
           </div>
           <div class="kpi-card">
@@ -149,7 +149,7 @@
               <option value="Thunai Thalaivar">Thunai Thalaivar / துணைத் தலைவர்</option>
               <option value="Seyalalar">Seyalalar / செயலாளர்</option>
               <option value="Thunai Seyalalar">Thunai Seyalalar / துணைச் செயலாளர்</option>
-              <option value="Urupinar">Urupinar / உறுப்பினர்</option>
+              <option value="Member">Member / உறுப்பினர்</option>
             </select>
           </div>
 
@@ -170,7 +170,7 @@
               <tbody id="adminTableBody"></tbody>
             </table>
             <div class="empty-directory" id="adminEmptyState" hidden>
-              No Urupinar records match your filter. Members who submit the Urupinar Portal form will appear here.
+              No member records match your filter. Members who submit the Membership Portal form will appear here.
             </div>
           </div>
         </div>
@@ -185,7 +185,7 @@
       <div class="modal-header-row">
         <div>
           <span class="section-eyebrow" id="detailModalEyebrow">Official Member Record</span>
-          <h3 id="detailModalTitle">Urupinar SIR Form</h3>
+          <h3 id="detailModalTitle">Membership SIR Form</h3>
         </div>
         <button type="button" id="closeDetailModalBtn" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
       </div>
@@ -198,7 +198,7 @@
               <img src="dni-logo.jpg" alt="DNI Logo" class="id-logo-img" />
               <div>
                 <strong>DHANUSH NARPANI IYAKKAM</strong>
-                <span>URUPINAR SIR FORM (SUMMARY INFORMATION RECORD)</span>
+                <span>MEMBERSHIP SIR FORM (SUMMARY INFORMATION RECORD)</span>
               </div>
             </div>
             <div class="sir-meta-right">
@@ -255,7 +255,7 @@
                 <div class="id-details">
                   <div class="id-name" id="cardName">Member Name</div>
                   <div class="id-padhavi-front" id="cardFrontPadhavi"></div>
-                  <div class="id-role" id="cardWing">Urupinar</div>
+                  <div class="id-role" id="cardWing">Member</div>
 
                   <div class="id-meta-grid">
                     <div>
@@ -364,7 +364,7 @@
         <p>Admin Portal • District Member Records &amp; ID Card Issuance</p>
       </div>
       <div class="footer-right">
-        <a href="index.html" class="footer-link">Urupinar Portal</a>
+        <a href="index.html" class="footer-link">Membership Portal</a>
         <span>• 2026</span>
       </div>
     </div>

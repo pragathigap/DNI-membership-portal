@@ -525,7 +525,7 @@ const ROLE_ALIASES = {
   'Thunai Thalaivar': ['Thunai Thalaivar', 'துணைத் தலைவர்'],
   Seyalalar: ['Seyalalar', 'செயலாளர்'],
   'Thunai Seyalalar': ['Thunai Seyalalar', 'துணைச் செயலாளர்'],
-  Urupinar: ['Urupinar', 'உறுப்பினர்']
+  Member: ['Member', 'உறுப்பினர்']
 };
 
 function getFilteredMembers(membersList = cachedMembers) {
@@ -644,7 +644,7 @@ function switchModalView(view) {
   idCardView.hidden = !showCard;
   detailModalEyebrow.hidden = showCard;
   detailModalEyebrow.textContent = showCard ? '' : 'Official Member Record';
-  detailModalTitle.textContent = showCard ? 'MEMBERSHIP ID CARD' : 'Urupinar SIR Form';
+  detailModalTitle.textContent = showCard ? 'MEMBERSHIP ID CARD' : 'Membership SIR Form';
   detailModalTitle.classList.toggle('modal-title-highlight', showCard);
 }
 
@@ -838,7 +838,7 @@ adminTableBody.addEventListener('click', async (e) => {
   const delBtn = e.target.closest('.delete-btn');
   if (delBtn) {
     const id = delBtn.dataset.id;
-    if (confirm(`Delete Urupinar record ${id}?`)) {
+    if (confirm(`Delete member record ${id}?`)) {
       await deleteMember(id);
       renderDashboard();
     }
@@ -909,7 +909,7 @@ exportCsvBtn.addEventListener('click', () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'dni-urupinar-members.csv';
+  a.download = 'dni-members.csv';
   a.click();
   URL.revokeObjectURL(url);
 });

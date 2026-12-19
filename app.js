@@ -538,19 +538,30 @@ function validateStep(stepNum) {
  markInvalid('guardianName', ta ? 'தந்தை / துணைவர் பெயர் கட்டாயம்.' : "Father's or spouse's name is required.");
  }
 
- const dobVal = document.getElementById('dob').value;
- if (!dobVal) {
- markInvalid('dob', ta ? 'பிறந்த தேதி கட்டாயம்.' : 'Date of birth is required.');
- } else {
- const dobDate = new Date(dobVal);
- const today = new Date();
- let age = today.getFullYear() - dobDate.getFullYear();
- const m = today.getMonth() - dobDate.getMonth();
- if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) age--;
- if (dobDate > today) {
- markInvalid('dob', ta ? 'சரியான பிறந்த தேதியை உள்ளிடவும்.' : 'Enter a valid date of birth.');
- }
- }
+  const dobVal = document.getElementById('dob').value.trim();
+  if (!dobVal) {
+    markInvalid('dob', ta ? 'பிறந்த தேதி கட்டாயம்.' : 'Date of birth is required.');
+  } else {
+    const m = dobVal.match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})$/);
+    if (!m) {
+      markInvalid('dob', ta ? 'DD/MM/YYYY வடிவில் பிறந்த தேதியை உள்ளிடவும்.' : 'Enter date of birth as DD/MM/YYYY.');
+    } else {
+      const dd = parseInt(m[1], 10);
+      const mm = parseInt(m[2], 10);
+      const yyyy = parseInt(m[3], 10);
+      const dobDate = new Date(yyyy, mm - 1, dd);
+      const today = new Date();
+      if (
+        dobDate.getFullYear() !== yyyy ||
+        dobDate.getMonth() !== mm - 1 ||
+        dobDate.getDate() !== dd ||
+        yyyy < 1900 ||
+        dobDate > today
+      ) {
+        markInvalid('dob', ta ? 'சரியான பிறந்த தேதியை உள்ளிடவும்.' : 'Enter a valid date of birth.');
+      }
+    }
+  }
 
  if (!document.getElementById('gender').value) markInvalid('gender', ta ? 'பாலினத்தைத் தேர்ந்தெடுக்கவும்.' : 'Please select gender.');
  if (!bloodGroupSelect.value) markInvalid('bloodGroup', ta ? 'இரத்த வகையைத் தேர்ந்தெடுக்கவும்.' : 'Please select blood group.');
@@ -1952,319 +1963,12 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  };
 
  const OTHER_STATE_LOGINS = {
- "mumbai": {
- "dni_mh_01": {
- "pass": "Tu39RrQ45qc%",
- "district": "Ahmednagar (Ahilyanagar)"
- },
- "dni_mh_02": {
- "pass": "P#j$2Nk5eDFh",
- "district": "Akola"
- },
- "dni_mh_03": {
- "pass": "BV9&7XoQ6ob$",
- "district": "Amravati"
- },
- "dni_mh_04": {
- "pass": "Cu42X%Mo#eTL",
- "district": "Aurangabad (Chhatrapati Sambhajinagar)"
- },
- "dni_mh_05": {
- "pass": "PMpBr%7Q%7WY",
- "district": "Beed"
- },
- "dni_mh_06": {
- "pass": "&P@o9z2roSHv",
- "district": "Bhandara"
- },
- "dni_mh_07": {
- "pass": "6e$Ao9$7gBu4",
- "district": "Buldhana"
- },
- "dni_mh_08": {
- "pass": "DJKv@f5M32Jd",
- "district": "Chandrapur"
- },
- "dni_mh_09": {
- "pass": "v%R9@ef%KQm6",
- "district": "Dhule"
- },
- "dni_mh_10": {
- "pass": "fzsLL9ff5UJ*",
- "district": "Gadchiroli"
- },
- "dni_mh_11": {
- "pass": "F56@waVKPk$g",
- "district": "Gondia"
- },
- "dni_mh_12": {
- "pass": "8kMv9aoN#5EF",
- "district": "Hingoli"
- },
- "dni_mh_13": {
- "pass": "3SFU5ea6#zxX",
- "district": "Jalgaon"
- },
- "dni_mh_14": {
- "pass": "o9kBEw9BssM$",
- "district": "Jalna"
- },
- "dni_mh_15": {
- "pass": "38u@ZsVYd7bU",
- "district": "Kolhapur"
- },
- "dni_mh_16": {
- "pass": "dU9BU9%gE@5#",
- "district": "Latur"
- },
- "dni_mh_17": {
- "pass": "FJ9Brw&RZ5Sa",
- "district": "Mumbai City"
- },
- "dni_mh_18": {
- "pass": "X5L@%G$Zq2Qh",
- "district": "Mumbai Suburban"
- },
- "dni_mh_19": {
- "pass": "Bw8G9C@82mrV",
- "district": "Nagpur"
- },
- "dni_mh_20": {
- "pass": "e6F8&Apu#J6N",
- "district": "Nanded"
- },
- "dni_mh_21": {
- "pass": "5V655pohdGT@",
- "district": "Nandurbar"
- },
- "dni_mh_22": {
- "pass": "6EAANan&zv49",
- "district": "Nashik"
- },
- "dni_mh_23": {
- "pass": "7L3KxT3$xDZW",
- "district": "Osmanabad (Dharashiv)"
- },
- "dni_mh_24": {
- "pass": "T7rmbbfpRY$9",
- "district": "Palghar"
- },
- "dni_mh_25": {
- "pass": "sxRf4*E2whMy",
- "district": "Parbhani"
- },
- "dni_mh_26": {
- "pass": "@ey4bJ9BVBce",
- "district": "Pune"
- },
- "dni_mh_27": {
- "pass": "XTwE*dwU7RV3",
- "district": "Raigad"
- },
- "dni_mh_28": {
- "pass": "xh4gGxCoa3#A",
- "district": "Ratnagiri"
- },
- "dni_mh_29": {
- "pass": "n65M&K2oGxH4",
- "district": "Sangli"
- },
- "dni_mh_30": {
- "pass": "7E*#6t4yfsQS",
- "district": "Satara"
- },
- "dni_mh_31": {
- "pass": "#pkRyT4HTw4c",
- "district": "Sindhudurg"
- },
- "dni_mh_32": {
- "pass": "t8jp&KR2mQCN",
- "district": "Solapur"
- },
- "dni_mh_33": {
- "pass": "gyrpK%9cMo5Q",
- "district": "Thane"
- },
- "dni_mh_34": {
- "pass": "v8aZC8fM%Dky",
- "district": "Wardha"
- },
- "dni_mh_35": {
- "pass": "3&ii3yG9g$yV",
- "district": "Washim"
- },
- "dni_mh_36": {
- "pass": "vZ45Rycwze&y",
- "district": "Yavatmal"
- }
- },
- "kerala": {
- "dni_kl_01": {
- "pass": "7jXTpE%w7M5e",
- "district": "Alappuzha"
- },
- "dni_kl_02": {
- "pass": "WZ9Swv2jkV#p",
- "district": "Ernakulam"
- },
- "dni_kl_03": {
- "pass": "V#dQn2zQ7aw9",
- "district": "Idukki"
- },
- "dni_kl_04": {
- "pass": "@L7g77EbVMjj",
- "district": "Kannur"
- },
- "dni_kl_05": {
- "pass": "fv6&Qu5@&Xi$",
- "district": "Kasaragod"
- },
- "dni_kl_06": {
- "pass": "jEHmZq@x%j77",
- "district": "Kollam"
- },
- "dni_kl_07": {
- "pass": "y$7%cqJPqD9&",
- "district": "Kottayam"
- },
- "dni_kl_08": {
- "pass": "ZU69aTbxq#HG",
- "district": "Kozhikode"
- },
- "dni_kl_09": {
- "pass": "9k2Bir44&wCn",
- "district": "Malappuram"
- },
- "dni_kl_10": {
- "pass": "X%2uHSvoZAp7",
- "district": "Palakkad"
- },
- "dni_kl_11": {
- "pass": "ux42Up7GF7*X",
- "district": "Pathanamthitta"
- },
- "dni_kl_12": {
- "pass": "@PNH36@5ewyy",
- "district": "Thiruvananthapuram"
- },
- "dni_kl_13": {
- "pass": "M$cE&5&Gd6$i",
- "district": "Thrissur"
- },
- "dni_kl_14": {
- "pass": "56rpaKnEEp%J",
- "district": "Wayanad"
- }
- },
- "andhra": {
- "dni_ap_01": {
- "pass": "*7BHWiSHmfq9",
- "district": "Alluri Sitharama Raju"
- },
- "dni_ap_02": {
- "pass": "A27%9rRrkL#p",
- "district": "Anakapalli"
- },
- "dni_ap_03": {
- "pass": "TFbD7&8o6gAj",
- "district": "Ananthapuramu"
- },
- "dni_ap_04": {
- "pass": "TjPP69v*ssH2",
- "district": "Annamayya"
- },
- "dni_ap_05": {
- "pass": "@*Q6BhoEkN4#",
- "district": "Bapatla"
- },
- "dni_ap_06": {
- "pass": "E*%oy323T8cg",
- "district": "Chittoor"
- },
- "dni_ap_07": {
- "pass": "&7L8Cx8SHpae",
- "district": "Dr. B.R. Ambedkar Konaseema"
- },
- "dni_ap_08": {
- "pass": "7*mKonm48zNA",
- "district": "East Godavari"
- },
- "dni_ap_09": {
- "pass": "Y7TQ3TCwrt@w",
- "district": "Eluru"
- },
- "dni_ap_10": {
- "pass": "Muka4en9rRC$",
- "district": "Guntur"
- },
- "dni_ap_11": {
- "pass": "m44G%doAHSuD",
- "district": "Kakinada"
- },
- "dni_ap_12": {
- "pass": "p9vc72vX$Q6S",
- "district": "Krishna"
- },
- "dni_ap_13": {
- "pass": "&q94kZ4Ujwg*",
- "district": "Kurnool"
- },
- "dni_ap_14": {
- "pass": "e7oHD*2KaEK5",
- "district": "Nandyal"
- },
- "dni_ap_15": {
- "pass": "9QhwHrTSTf%2",
- "district": "NTR"
- },
- "dni_ap_16": {
- "pass": "s5KH6Qyqu#X#",
- "district": "Palnadu"
- },
- "dni_ap_17": {
- "pass": "AhT6#Ek7f2JA",
- "district": "Parvathipuram Manyam"
- },
- "dni_ap_18": {
- "pass": "iGLmw9G8%V3o",
- "district": "Prakasam"
- },
- "dni_ap_19": {
- "pass": "Z%8nq9&W3&Lh",
- "district": "Sri Potti Sriramulu Nellore"
- },
- "dni_ap_20": {
- "pass": "9Gx&vo79@6Uz",
- "district": "Sri Sathya Sai"
- },
- "dni_ap_21": {
- "pass": "%Lonc7Qj%43Z",
- "district": "Srikakulam"
- },
- "dni_ap_22": {
- "pass": "iTAYGymcg9$5",
- "district": "Tirupati"
- },
- "dni_ap_23": {
- "pass": "dMbwK2WiaU#2",
- "district": "Visakhapatnam"
- },
- "dni_ap_24": {
- "pass": "o&5C%qAbK3@2",
- "district": "Vizianagaram"
- },
- "dni_ap_25": {
- "pass": "VhRJsm@&j23n",
- "district": "West Godavari"
- },
- "dni_ap_26": {
- "pass": "dYbP2uNM7F$b",
- "district": "YSR Kadapa"
- }
- }
-};
+    mumbai: { "dni_maharashtra": { pass: "DniMh#2026!State", district: "__STATE__" } },
+    kerala: { "dni_kerala": { pass: "DniKl#2026!State", district: "__STATE__" } },
+    andhra: { "dni_andhra": { pass: "DniAp#2026!State", district: "__STATE__" } }
+  };
 
- const ACTIVE_LOGINS = portalState === 'tamilnadu'
+  const ACTIVE_LOGINS = portalState === 'tamilnadu'
  ? TN_DISTRICT_LOGINS
  : (OTHER_STATE_LOGINS[portalState] || {});
 
@@ -2274,7 +1978,7 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  tnContent.hidden = !isLoggedIn;
  if (logoutBtn) logoutBtn.hidden = !isLoggedIn;
 
- if (isLoggedIn && districtSelect) {
+ if (isLoggedIn && districtSelect && districtName !== '__STATE__') {
  districtSelect.value = districtName;
  districtSelect.disabled = true;
  updateDistrictHint();
@@ -2341,4 +2045,22 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  window.addEventListener('focus', () => {
  document.body.style.filter = '';
  });
+})();
+
+// Auto-format manual Date of Birth input (DD/MM/YYYY)
+(function initManualDobFormat() {
+  const dobEl = document.getElementById('dob');
+  if (!dobEl) return;
+  dobEl.addEventListener('input', () => {
+    const digits = dobEl.value.replace(/\D/g, '').slice(0, 8);
+    let formatted = digits;
+    if (digits.length > 4) {
+      formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+    } else if (digits.length > 2) {
+      formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+    }
+    if (dobEl.value !== formatted) {
+      dobEl.value = formatted;
+    }
+  });
 })();

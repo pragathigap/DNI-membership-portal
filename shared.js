@@ -49,7 +49,8 @@ window.DNI_PORTAL = (() => {
     { name: 'Thiruvannamalai', taName: 'திருவண்ணாமலை', code: 'TVM' },
     { name: 'Thiruvarur', taName: 'திருவாரூர்', code: 'TVR' },
     { name: 'Kallakurichi', taName: 'கள்ளக்குறிச்சி', code: 'KLK' },
-    { name: 'Ariyalur', taName: 'அரியலூர்', code: 'ARY' }
+    { name: 'Ariyalur', taName: 'அரியலூர்', code: 'ARY' },
+    { name: 'Tenkasi', taName: 'தென்காசி', code: 'TNK' }
   ];
 
   const DISTRICT_TALUKS = {

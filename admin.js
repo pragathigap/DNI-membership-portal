@@ -450,7 +450,8 @@ const DISTRICT_LOGINS = {
     "dni_tvm": { pass: "PpTy5A*6V*3W", district: "Thiruvannamalai", code: "TVM" },
     "dni_tvr": { pass: "9C*@2fknoVRb", district: "Thiruvarur", code: "TVR" },
     "dni_klk": { pass: "DC2q4@qeAgND", district: "Kallakurichi", code: "KLK" },
-    "dni_ary": { pass: "#dKrf7Ru5kRF", district: "Ariyalur", code: "ARY" }
+    "dni_ary": { pass: "#dKrf7Ru5kRF", district: "Ariyalur", code: "ARY" },
+    "dni_tnk": { pass: "Tnk#2026!Dni50", district: "Tenkasi", code: "TNK" }
 };
 
 function getScopedDistrict() {
@@ -526,7 +527,7 @@ logoutBtn.addEventListener('click', () => {
 
 function updateKpis(members) {
   kpiTotalMembers.textContent = String(members.length);
-  const stateTotals = { tamilnadu: 49, mumbai: 36, kerala: 14, andhra: 26 };
+  const stateTotals = { tamilnadu: 50, mumbai: 36, kerala: 14, andhra: 26 };
   const totalDist = stateTotals[_admState] || 49;
   const uniqueDistricts =
     _admState === 'tamilnadu'

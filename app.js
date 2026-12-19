@@ -1295,7 +1295,7 @@ const I18N = {
  brandSub: 'Membership Portal',
  navJoin: 'Join as a Member',
  navGuide: 'Guidelines',
- heroPill: '<span class="dot"></span> 49 Districts • Unified Welfare Network',
+ heroPill: '<span class="dot"></span> 50 Districts • Unified Welfare Network',
  heroTitle: 'District Coordinators <span class="text-red">Form</span>',
  heroDesc:
  'Fill out the official membership form below to enroll in <strong>Dhanush Narpani Iyakkam</strong>. Select your district from our 49-district network, complete the 3 simple steps, and submit your application. Your official Membership ID Card is managed by coordinators in the Admin Portal.',
@@ -1324,8 +1324,8 @@ const I18N = {
  pill3: '3. Contact &amp; Wing',
  s1Title: 'District &amp; Area Details',
  s1Sub: 'Select the district you wish to represent as a Member',
- lblDistrict: 'District (49 Districts)',
- optDistrict: '-- Select Your District (49 Districts) --',
+ lblDistrict: 'District (50 Districts)',
+ optDistrict: '-- Select Your District (50 Districts) --',
  lblHouseNo: 'House No. / Door No.',
  phHouseNo: 'e.g., No. 44/86',
  lblAddress: 'Residential Address',
@@ -1399,8 +1399,8 @@ const I18N = {
  lblBloodDonor: 'I am willing to be listed as a voluntary emergency blood donor in my district',
  lblDeclaration:
  'I hereby declare that the information provided above is true and accurate. I agree to uphold the values and community service mission of <strong>Dhanush Narpani Iyakkam</strong>. <span class="required">*</span>',
- topStripLeft: 'Membership Portal • All 49 Districts',
- footerSub: 'Membership Portal • Serving all 49 districts.',
+ topStripLeft: 'Membership Portal • All 50 Districts',
+ footerSub: 'Membership Portal • Serving all 50 districts.',
  footerRight: 'Membership Portal • 2026',
  unlockHint:
  'Fill in your <strong>Mobile Number</strong>, <strong>Preferred Wing</strong>, and accept the <strong>Declaration</strong> above to unlock Preview &amp; Submit.',
@@ -1434,7 +1434,7 @@ const I18N = {
  brandSub: 'நிர்வாகிகள் தளம்',
  navJoin: 'உறுப்பினராக சேர',
  navGuide: 'வழிகாட்டுதல்கள்',
- heroPill: '<span class="dot"></span> 49 மாவட்டங்கள் • ஒருங்கிணைந்த நற்பணி வலையமைப்பு',
+ heroPill: '<span class="dot"></span> 50 மாவட்டங்கள் • ஒருங்கிணைந்த நற்பணி வலையமைப்பு',
  heroTitle: 'மாவட்ட நிர்வாகிகளின் <span class="text-red">படிவம்</span>',
  heroDesc:
  'தனுஷ் நற்பணி இயக்கத்தில் சேர கீழே உள்ள அதிகாரப்பூர்வ படிவத்தை நிரப்பவும். 49 மாவட்டப் பட்டியலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து, 3 எளிய படிகளை முடித்து விண்ணப்பத்தைச் சமர்ப்பிக்கவும். உங்கள் நிர்வாகிகள் அட்டை நிர்வாகத் தளத்தில் பராமரிக்கப்படும்.',
@@ -1463,8 +1463,8 @@ const I18N = {
  pill3: '3. தொடர்பு &amp; பிரிவு',
  s1Title: 'மாவட்டம் &amp; பகுதி விவரங்கள்',
  s1Sub: 'நீங்கள் உறுப்பினராக சேர விரும்பும் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்',
- lblDistrict: 'மாவட்டம் (49 மாவட்டங்கள்)',
- optDistrict: '-- உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும் (49 மாவட்டங்கள்) --',
+ lblDistrict: 'மாவட்டம் (50 மாவட்டங்கள்)',
+ optDistrict: '-- உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும் (50 மாவட்டங்கள்) --',
  lblHouseNo: 'வீட்டு எண்',
  phHouseNo: 'எ.கா., எண் 44/86',
  lblAddress: 'வீட்டு முகவரி',
@@ -1532,7 +1532,7 @@ const I18N = {
  lblBloodDonor: 'என் மாவட்டத்தில் அவசர இரத்த தானம் செய்பவராகப் பதிவு செய்ய விரும்புகிறேன்',
  lblDeclaration:
  'மேலே வழங்கப்பட்ட தகவல்கள் அனைத்தும் உண்மையானவை மற்றும் சரியானவை என உறுதியளிக்கிறேன். <strong>தனுஷ் நற்பணி இயக்கத்தின்</strong> கொள்கைகள் மற்றும் சமூக சேவை நோக்கங்களைப் பின்பற்ற ஒப்புக்கொள்கிறேன். <span class="required">*</span>',
- topStripLeft: 'நிர்வாகிகள் தளம் • 49 மாவட்டங்கள்',
+ topStripLeft: 'நிர்வாகிகள் தளம் • 50 மாவட்டங்கள்',
  footerSub: 'நிர்வாகிகள் தளம் • 49 மாவட்டங்களிலும் சேவை.',
  footerRight: 'நிர்வாகிகள் தளம் • 2026',
  unlockHint:
@@ -1959,7 +1959,8 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  "dni_tvm": { pass: "PpTy5A*6V*3W", district: "Thiruvannamalai" },
  "dni_tvr": { pass: "9C*@2fknoVRb", district: "Thiruvarur" },
  "dni_klk": { pass: "DC2q4@qeAgND", district: "Kallakurichi" },
- "dni_ary": { pass: "#dKrf7Ru5kRF", district: "Ariyalur" }
+ "dni_ary": { pass: "#dKrf7Ru5kRF", district: "Ariyalur" },
+    "dni_tnk": { pass: "Tnk#2026!Dni50", district: "Tenkasi" }
  };
 
  const OTHER_STATE_LOGINS = {

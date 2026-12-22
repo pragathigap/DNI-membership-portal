@@ -151,6 +151,8 @@ def json_response(start_response, status_code, payload):
 
 def serve_static(start_response, path):
     rel = path.lstrip("/") or "index.html"
+    if rel == "favicon.ico":
+        rel = "dni-logo.jpg"
     if ".." in rel or rel.startswith(".") or rel.startswith("api/"):
         return json_response(start_response, 404, {"error": "Not found"})
 
@@ -171,13 +173,14 @@ def serve_static(start_response, path):
     with open(full_path, "rb") as f:
         data = f.read()
 
-    start_response(
-        "200 OK",
-        [
-            ("Content-Type", ctype),
-            ("Content-Length", str(len(data))),
-        ],
-    )
+    headers = [
+        ("Content-Type", ctype),
+        ("Content-Length", str(len(data))),
+    ]
+    if ext in (".html", ".js", ".css"):
+        headers.append(("Cache-Control", "no-cache, must-revalidate"))
+
+    start_response("200 OK", headers)
     return [data]
 
 

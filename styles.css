@@ -2935,8 +2935,14 @@ label:has(> #declaration) span,
 }
 
 /* Clickable KPI Cards & Popup Breakdown Modal */
+#kpiDetailModal {
+  z-index: 1000;
+}
+
 .kpi-card.kpi-clickable {
   cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: rgba(220, 38, 38, 0.12);
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 

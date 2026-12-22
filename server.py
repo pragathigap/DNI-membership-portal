@@ -301,7 +301,37 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         member_id = unquote(path[len(prefix):]).strip()
         with get_conn() as conn:
-            conn.execute(f"DELETE FROM {table} WHERE id = %s", (member_id,))
+            deleted_row = conn.execute(
+                f"DELETE FROM {table} WHERE id = %s RETURNING district_code",
+                (member_id,),
+            ).fetchone()
+            if deleted_row and deleted_row.get("district_code"):
+                dist_code = str(deleted_row["district_code"]).upper()
+                conn.execute(
+                    f"""
+                    WITH ranked AS (
+                        SELECT
+                            id,
+                            'TMP-' || UPPER(district_code) || '-2026-' ||
+                            LPAD(ROW_NUMBER() OVER (ORDER BY created_at ASC, id ASC)::text, 4, '0') AS tmp_id
+                        FROM {table}
+                        WHERE UPPER(district_code) = %s
+                    )
+                    UPDATE {table} m
+                    SET id = r.tmp_id
+                    FROM ranked r
+                    WHERE m.id = r.id
+                    """,
+                    (dist_code,),
+                )
+                conn.execute(
+                    f"""
+                    UPDATE {table}
+                    SET id = REPLACE(id, 'TMP-', 'DNI-')
+                    WHERE UPPER(district_code) = %s AND id LIKE 'TMP-%%'
+                    """,
+                    (dist_code,),
+                )
             conn.commit()
         self.send_json(200, {"ok": True, "deleted": member_id})
 

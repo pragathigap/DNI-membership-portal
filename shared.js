@@ -878,7 +878,18 @@ window.DNI_PORTAL = (() => {
     } catch {
       // Fallback to localStorage
     }
-    const updated = getMembers().filter((m) => m.id !== id);
+    const current = getMembers();
+    const target = current.find((m) => m.id === id);
+    const updated = current.filter((m) => m.id !== id);
+    if (target) {
+      const code = (target.districtCode || getDistrictCode(target.district) || 'XXX').toUpperCase();
+      const sameDist = updated
+        .filter((m) => (m.districtCode || getDistrictCode(m.district) || 'XXX').toUpperCase() === code)
+        .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')) || String(a.id).localeCompare(String(b.id)));
+      sameDist.forEach((m, idx) => {
+        m.id = `DNI-${code}-2026-${String(idx + 1).padStart(4, '0')}`;
+      });
+    }
     saveMembers(updated);
     return true;
   }

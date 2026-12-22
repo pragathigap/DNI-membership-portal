@@ -1,6 +1,7 @@
 // Admin Portal — View Member ID Cards & All Submitted Data
 const {
   fetchMembers,
+  fetchMemberById,
   updateMember,
   deleteMember,
   getDistrictCode,
@@ -9,6 +10,7 @@ const {
 } = window.DNI_PORTAL;
 
 let cachedMembers = [];
+const memberPhotoCache = new Map();
 let currentDetailMemberId = null;
 let editPendingPhoto = undefined;
 
@@ -585,8 +587,7 @@ function getFilteredMembers(membersList = cachedMembers) {
   });
 }
 
-async function renderDashboard() {
-  cachedMembers = await fetchMembers();
+function renderTableAndKpis() {
   const scoped = getScopedDistrict();
   let scopedMembers = cachedMembers;
   if (scoped) {
@@ -645,6 +646,37 @@ async function renderDashboard() {
     `;
     adminTableBody.appendChild(tr);
   });
+}
+
+async function renderDashboard() {
+  cachedMembers = await fetchMembers();
+  cachedMembers.forEach((m) => {
+    if (m.photo) {
+      memberPhotoCache.set(m.id, m.photo);
+    } else if (memberPhotoCache.has(m.id)) {
+      m.photo = memberPhotoCache.get(m.id);
+    }
+  });
+  renderTableAndKpis();
+}
+
+async function ensureMemberPhoto(member) {
+  if (!member) return '';
+  if (member.photo) {
+    memberPhotoCache.set(member.id, member.photo);
+    return member.photo;
+  }
+  if (memberPhotoCache.has(member.id)) {
+    member.photo = memberPhotoCache.get(member.id);
+    return member.photo;
+  }
+  if (member.hasPhoto === false) return '';
+  const full = await fetchMemberById(member.id);
+  const photo = (full && full.photo) ? full.photo : '';
+  member.photo = photo;
+  member.hasPhoto = Boolean(photo);
+  memberPhotoCache.set(member.id, photo);
+  return photo;
 }
 
 function formatFrontTitle(member) {
@@ -838,7 +870,7 @@ function ensureAdminEditUi() {
     reader.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const maxDim = 420;
+        const maxDim = 600;
         let w = img.width;
         let h = img.height;
         if (w > maxDim || h > maxDim) {
@@ -849,8 +881,13 @@ function ensureAdminEditUi() {
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        editPendingPhoto = canvas.toDataURL('image/jpeg', 0.82);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, w, h);
+        editPendingPhoto = canvas.toDataURL('image/jpeg', 0.88);
         editPhotoPreview.src = editPendingPhoto;
         editPhotoPreview.hidden = false;
         editPhotoPlaceholder.hidden = true;
@@ -951,9 +988,27 @@ function openEditForm(memberId) {
     editPhotoPreview.src = member.photo;
     editPhotoPreview.hidden = false;
     editPhotoPlaceholder.hidden = true;
+  } else if (member.hasPhoto !== false) {
+    editPhotoPreview.hidden = true;
+    editPhotoPreview.removeAttribute('src');
+    editPhotoPlaceholder.textContent = 'LOADING...';
+    editPhotoPlaceholder.hidden = false;
+    const requestedId = member.id;
+    ensureMemberPhoto(member).then((photo) => {
+      if (currentDetailMemberId !== requestedId || editPendingPhoto !== undefined) return;
+      if (photo) {
+        editPhotoPreview.src = photo;
+        editPhotoPreview.hidden = false;
+        editPhotoPlaceholder.hidden = true;
+      } else {
+        editPhotoPlaceholder.textContent = 'NO PHOTO';
+        editPhotoPlaceholder.hidden = false;
+      }
+    });
   } else {
     editPhotoPreview.hidden = true;
     editPhotoPreview.removeAttribute('src');
+    editPhotoPlaceholder.textContent = 'NO PHOTO';
     editPhotoPlaceholder.hidden = false;
   }
 
@@ -1040,8 +1095,13 @@ async function handleEditMemberSubmit(e) {
   const idx = cachedMembers.findIndex((m) => m.id === currentDetailMemberId);
   if (idx !== -1 && res.member) {
     cachedMembers[idx] = res.member;
+    if (res.member.photo) {
+      memberPhotoCache.set(res.member.id, res.member.photo);
+    } else if (editPendingPhoto === '') {
+      memberPhotoCache.delete(res.member.id);
+    }
   }
-  await renderDashboard();
+  renderTableAndKpis();
   openMemberDetail(currentDetailMemberId, 'sir');
 }
 
@@ -1166,12 +1226,40 @@ function openMemberDetail(memberId, initialView = 'sir') {
     sirPhotoImg.src = member.photo;
     sirPhotoImg.hidden = false;
     sirPhotoPlaceholder.hidden = true;
-  } else {
+  } else if (member.hasPhoto !== false) {
     cardPhotoImg.hidden = true;
     cardPhotoImg.removeAttribute('src');
+    cardPhotoPlaceholder.textContent = 'LOADING...';
     cardPhotoPlaceholder.hidden = false;
     sirPhotoImg.hidden = true;
     sirPhotoImg.removeAttribute('src');
+    sirPhotoPlaceholder.textContent = 'LOADING...';
+    sirPhotoPlaceholder.hidden = false;
+    const requestedId = member.id;
+    ensureMemberPhoto(member).then((photo) => {
+      if (currentDetailMemberId !== requestedId) return;
+      if (photo) {
+        cardPhotoImg.src = photo;
+        cardPhotoImg.hidden = false;
+        cardPhotoPlaceholder.hidden = true;
+        sirPhotoImg.src = photo;
+        sirPhotoImg.hidden = false;
+        sirPhotoPlaceholder.hidden = true;
+      } else {
+        cardPhotoPlaceholder.textContent = 'PHOTO';
+        cardPhotoPlaceholder.hidden = false;
+        sirPhotoPlaceholder.textContent = 'NO PHOTO';
+        sirPhotoPlaceholder.hidden = false;
+      }
+    });
+  } else {
+    cardPhotoImg.hidden = true;
+    cardPhotoImg.removeAttribute('src');
+    cardPhotoPlaceholder.textContent = 'PHOTO';
+    cardPhotoPlaceholder.hidden = false;
+    sirPhotoImg.hidden = true;
+    sirPhotoImg.removeAttribute('src');
+    sirPhotoPlaceholder.textContent = 'NO PHOTO';
     sirPhotoPlaceholder.hidden = false;
   }
 
@@ -1340,8 +1428,8 @@ exportCsvBtn.addEventListener('click', () => {
 });
 
 [adminSearch, adminDistrictFilter, adminWingFilter].forEach((el) => {
-  el.addEventListener('input', renderDashboard);
-  el.addEventListener('change', renderDashboard);
+  el.addEventListener('input', renderTableAndKpis);
+  el.addEventListener('change', renderTableAndKpis);
 });
 
 closeDetailModalBtn.addEventListener('click', () => {

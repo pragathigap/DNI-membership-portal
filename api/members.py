@@ -98,9 +98,11 @@ def ensure_db():
         _db_ready = True
 
 
-def row_to_member(row):
+def row_to_member(row, include_photo=True):
     created_at = row["created_at"]
     created_str = created_at.isoformat() if hasattr(created_at, "isoformat") else str(created_at or "")
+    photo_val = (row.get("photo") or "") if include_photo else ""
+    has_photo = bool(row.get("has_photo")) if "has_photo" in row else bool(row.get("photo"))
     return {
         "id": row["id"],
         "language": row.get("language") or "ta",
@@ -122,7 +124,8 @@ def row_to_member(row):
         "email": row["email"] or "",
         "wing": row["wing"],
         "bloodDonor": bool(row["blood_donor"]),
-        "photo": row["photo"] or "",
+        "photo": photo_val,
+        "hasPhoto": has_photo,
         "createdAt": created_str,
     }
 
@@ -222,11 +225,31 @@ def app(environ, start_response):
         if method == "GET":
             if not is_authorized(environ):
                 return json_response(start_response, 401, {"error": "Unauthorized: Admin token required"})
+            prefix = "/api/members/"
+            if path.startswith(prefix) and path[len(prefix):].strip():
+                member_id = unquote(path[len(prefix):]).strip()
+                with get_conn() as conn:
+                    row = conn.execute(
+                        f"SELECT * FROM {table} WHERE id = %s",
+                        (member_id,),
+                    ).fetchone()
+                if not row:
+                    return json_response(start_response, 404, {"error": "Member not found"})
+                return json_response(start_response, 200, row_to_member(row, include_photo=True))
+
             with get_conn() as conn:
                 rows = conn.execute(
-                    f"SELECT * FROM {table} ORDER BY created_at DESC"
+                    f"""
+                    SELECT
+                        id, language, district, district_code, house_no, address, pincode,
+                        padhavi, padhavi_area, full_name, guardian_name, dob, gender, blood_group,
+                        aadhaar, mobile, whatsapp, email, wing, blood_donor, created_at,
+                        (photo IS NOT NULL AND photo <> '') AS has_photo
+                    FROM {table}
+                    ORDER BY created_at DESC
+                    """
                 ).fetchall()
-            return json_response(start_response, 200, [row_to_member(r) for r in rows])
+            return json_response(start_response, 200, [row_to_member(r, include_photo=False) for r in rows])
 
         if method == "POST":
             length = int(environ.get("CONTENT_LENGTH") or "0")

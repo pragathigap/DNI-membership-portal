@@ -651,8 +651,33 @@ photoInput.addEventListener('change', (e) => {
 
  const reader = new FileReader();
  reader.onload = () => {
- uploadedPhotoDataUrl = reader.result;
- photoUploadLabel.innerHTML = `<strong>Selected:</strong> ${file.name}`;
+  const img = new Image();
+  img.onload = () => {
+   const maxDim = 600;
+   let w = img.width;
+   let h = img.height;
+   if (w > maxDim || h > maxDim) {
+    const ratio = Math.min(maxDim / w, maxDim / h);
+    w = Math.round(w * ratio);
+    h = Math.round(h * ratio);
+   }
+   const canvas = document.createElement('canvas');
+   canvas.width = w;
+   canvas.height = h;
+   const ctx = canvas.getContext('2d');
+   ctx.fillStyle = '#ffffff';
+   ctx.fillRect(0, 0, w, h);
+   ctx.imageSmoothingEnabled = true;
+   ctx.imageSmoothingQuality = 'high';
+   ctx.drawImage(img, 0, 0, w, h);
+   uploadedPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+   photoUploadLabel.innerHTML = `<strong>Selected:</strong> ${file.name}`;
+  };
+  img.onerror = () => {
+   uploadedPhotoDataUrl = reader.result;
+   photoUploadLabel.innerHTML = `<strong>Selected:</strong> ${file.name}`;
+  };
+  img.src = reader.result;
  };
  reader.readAsDataURL(file);
 });

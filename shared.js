@@ -810,6 +810,23 @@ window.DNI_PORTAL = (() => {
     return getMembers();
   }
 
+  async function fetchMemberById(id) {
+    try {
+      const st = getCurrentPortalState();
+      const token = sessionStorage.getItem('dni_admin_api_token') || '';
+      const res = await fetch(`${API_BASE}/api/members/${encodeURIComponent(id)}?state=${encodeURIComponent(st)}`, {
+        headers: token ? { 'X-Admin-Token': token } : {}
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.id) return data;
+      }
+    } catch {
+      // Fallback to localStorage if server is unreachable
+    }
+    return getMembers().find((m) => m.id === id) || null;
+  }
+
   async function createMember(member) {
     try {
       const st = getCurrentPortalState();
@@ -942,6 +959,7 @@ window.DNI_PORTAL = (() => {
     getMembers,
     saveMembers,
     fetchMembers,
+    fetchMemberById,
     createMember,
     updateMember,
     deleteMember,

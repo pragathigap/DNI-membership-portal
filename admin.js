@@ -1400,6 +1400,387 @@ if (!_admPath.includes('admin-mumbai') && !_admPath.includes('admin-kerala') && 
 setAuthState(sessionStorage.getItem(AUTH_KEY) === '1');
 initCard3DTilt();
 
+// --- Interactive KPI Popups (Total Members, Districts Represented, Emergency Blood Donors) ---
+(function initKpiPopups() {
+  let kpiModal = null;
+
+  function getScopedMembersList() {
+    const scoped = getScopedDistrict();
+    if (!scoped) return cachedMembers;
+    const scopedCode = getDistrictCode(scoped);
+    return cachedMembers.filter(
+      (m) => m.district === scoped || (scopedCode !== 'XXX' && m.districtCode === scopedCode)
+    );
+  }
+
+  function getAllStateDistrictOptions() {
+    const opts = adminDistrictFilter ? Array.from(adminDistrictFilter.options) : [];
+    const seen = new Set();
+    const list = [];
+    opts.forEach((o) => {
+      if (!o.value || seen.has(o.value)) return;
+      seen.add(o.value);
+      list.push({ value: o.value, label: o.textContent.trim() });
+    });
+    return list;
+  }
+
+  function matchesMemberDistrict(member, distValue) {
+    if (!distValue) return true;
+    const distCode = getDistrictCode(distValue);
+    return (
+      member.district === distValue ||
+      (_admState === 'tamilnadu' && distCode !== 'XXX' && member.districtCode === distCode)
+    );
+  }
+
+  function ensureKpiModal() {
+    if (kpiModal) return kpiModal;
+    kpiModal = document.createElement('div');
+    kpiModal.id = 'kpiDetailModal';
+    kpiModal.className = 'modal-backdrop';
+    kpiModal.hidden = true;
+    kpiModal.setAttribute('role', 'dialog');
+    kpiModal.setAttribute('aria-modal', 'true');
+    kpiModal.innerHTML = `
+      <div class="modal-card modal-wide kpi-modal-card">
+        <div class="modal-header-row">
+          <div>
+            <span class="section-eyebrow" id="kpiModalEyebrow">Dashboard Breakdown</span>
+            <h3 id="kpiModalTitle">Details</h3>
+          </div>
+          <button type="button" id="closeKpiModalBtn" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+        </div>
+        <div id="kpiModalControls" class="kpi-modal-controls"></div>
+        <div id="kpiModalSummary" class="kpi-modal-summary"></div>
+        <div id="kpiModalBody" class="kpi-modal-body"></div>
+      </div>
+    `;
+    document.body.appendChild(kpiModal);
+
+    kpiModal.querySelector('#closeKpiModalBtn').addEventListener('click', () => {
+      kpiModal.hidden = true;
+    });
+    kpiModal.addEventListener('click', (e) => {
+      if (e.target === kpiModal) kpiModal.hidden = true;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && kpiModal && !kpiModal.hidden) {
+        kpiModal.hidden = true;
+      }
+    });
+    return kpiModal;
+  }
+
+  function openTotalMembersPopup(initialDistrict = '') {
+    const modal = ensureKpiModal();
+    const members = getScopedMembersList();
+    const scoped = getScopedDistrict();
+    const distOptions = getAllStateDistrictOptions();
+
+    modal.querySelector('#kpiModalEyebrow').textContent = 'Total Members';
+    modal.querySelector('#kpiModalTitle').textContent = 'Members by District';
+
+    const controls = modal.querySelector('#kpiModalControls');
+    controls.innerHTML = `
+      <label class="kpi-filter-label" for="kpiTotalDistSelect">Select District:</label>
+      <select id="kpiTotalDistSelect" class="kpi-modal-select">
+        <option value="">All Districts (${members.length})</option>
+        ${distOptions
+          .map((d) => {
+            const cnt = members.filter((m) => matchesMemberDistrict(m, d.value)).length;
+            return `<option value="${escapeHtml(d.value)}">${escapeHtml(d.label)} (${cnt})</option>`;
+          })
+          .join('')}
+      </select>
+    `;
+
+    const distSelect = controls.querySelector('#kpiTotalDistSelect');
+    if (scoped) {
+      distSelect.value = scoped;
+      distSelect.disabled = true;
+    } else if (initialDistrict) {
+      distSelect.value = initialDistrict;
+    }
+
+    const renderList = () => {
+      const selected = distSelect.value;
+      const filtered = members.filter((m) => matchesMemberDistrict(m, selected));
+      const summary = modal.querySelector('#kpiModalSummary');
+      summary.innerHTML = `
+        <div class="kpi-summary-pill">
+          <span>${selected ? escapeHtml(selected) : 'All Districts'}</span>
+          <strong>${filtered.length} Member${filtered.length === 1 ? '' : 's'}</strong>
+        </div>
+      `;
+
+      const body = modal.querySelector('#kpiModalBody');
+      if (!filtered.length) {
+        body.innerHTML = `<div class="kpi-empty">No members found for ${selected ? escapeHtml(selected) : 'this selection'}.</div>`;
+        return;
+      }
+
+      body.innerHTML = `
+        <table class="kpi-popup-table">
+          <thead>
+            <tr>
+              <th>Member ID</th>
+              <th>Full Name</th>
+              <th>District</th>
+              <th>Role / Wing</th>
+              <th>Mobile</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered
+              .map(
+                (m) => `
+              <tr class="kpi-member-row" data-id="${escapeHtml(m.id)}" title="Click to view SIR Form">
+                <td><strong>${escapeHtml(m.id)}</strong></td>
+                <td>${escapeHtml(m.fullName)}</td>
+                <td>${escapeHtml(m.district)}</td>
+                <td>${escapeHtml(m.wing || '—')}</td>
+                <td>+91 ${escapeHtml(m.mobile)}</td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+
+      body.querySelectorAll('.kpi-member-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          modal.hidden = true;
+          openMemberDetail(row.dataset.id, 'sir');
+        });
+      });
+    };
+
+    distSelect.addEventListener('change', renderList);
+    renderList();
+    modal.hidden = false;
+  }
+
+  function openDistrictsRepresentedPopup() {
+    const modal = ensureKpiModal();
+    const members = getScopedMembersList();
+    const distOptions = getAllStateDistrictOptions();
+
+    modal.querySelector('#kpiModalEyebrow').textContent = 'District Coverage';
+    modal.querySelector('#kpiModalTitle').textContent = 'Districts Represented';
+
+    // Count members per district
+    const countsByKey = new Map();
+    const labelByKey = new Map();
+
+    distOptions.forEach((d) => {
+      const key = _admState === 'tamilnadu' ? getDistrictCode(d.value) || d.value : d.value;
+      if (!labelByKey.has(key)) labelByKey.set(key, d.value);
+    });
+
+    members.forEach((m) => {
+      const key =
+        _admState === 'tamilnadu'
+          ? (m.districtCode || getDistrictCode(m.district) || m.district || '').trim()
+          : (m.district || '').trim();
+      if (!key || key === 'XXX') return;
+      countsByKey.set(key, (countsByKey.get(key) || 0) + 1);
+      if (!labelByKey.has(key)) labelByKey.set(key, m.district || key);
+    });
+
+    const represented = Array.from(countsByKey.entries())
+      .map(([key, count]) => ({
+        key,
+        name: labelByKey.get(key) || key,
+        count
+      }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+    const notRepresented = distOptions
+      .filter((d) => {
+        const key = _admState === 'tamilnadu' ? getDistrictCode(d.value) || d.value : d.value;
+        return !countsByKey.has(key);
+      })
+      .map((d) => d.value);
+
+    const controls = modal.querySelector('#kpiModalControls');
+    controls.innerHTML = '';
+
+    const summary = modal.querySelector('#kpiModalSummary');
+    summary.innerHTML = `
+      <div class="kpi-summary-pill">
+        <span>Represented</span>
+        <strong>${represented.length} District${represented.length === 1 ? '' : 's'}</strong>
+      </div>
+      <div class="kpi-summary-pill muted">
+        <span>Not Yet Represented</span>
+        <strong>${notRepresented.length}</strong>
+      </div>
+    `;
+
+    const body = modal.querySelector('#kpiModalBody');
+    if (!represented.length) {
+      body.innerHTML = '<div class="kpi-empty">No districts represented yet.</div>';
+    } else {
+      body.innerHTML = `
+        <table class="kpi-popup-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>District</th>
+              <th>Members</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${represented
+              .map(
+                (d, idx) => `
+              <tr class="kpi-district-row" data-district="${escapeHtml(d.name)}" title="Click to view members in ${escapeHtml(d.name)}">
+                <td>${idx + 1}</td>
+                <td><strong>${escapeHtml(d.name)}</strong>${_admState === 'tamilnadu' ? ` <span class="kpi-code-muted">(${escapeHtml(d.key)})</span>` : ''}</td>
+                <td><span class="kpi-count-badge">${d.count}</span></td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+
+      body.querySelectorAll('.kpi-district-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          openTotalMembersPopup(row.dataset.district);
+        });
+      });
+    }
+
+    modal.hidden = false;
+  }
+
+  function openBloodDonorsPopup() {
+    const modal = ensureKpiModal();
+    const donors = getScopedMembersList().filter((m) => m.bloodDonor);
+    const scoped = getScopedDistrict();
+    const distOptions = getAllStateDistrictOptions();
+
+    modal.querySelector('#kpiModalEyebrow').textContent = 'Emergency Blood Donors';
+    modal.querySelector('#kpiModalTitle').textContent = 'Registered Blood Donors';
+
+    const bloodGroups = Array.from(new Set(donors.map((d) => (d.bloodGroup || '').trim()).filter(Boolean))).sort();
+
+    const controls = modal.querySelector('#kpiModalControls');
+    controls.innerHTML = `
+      <select id="kpiDonorBgSelect" class="kpi-modal-select">
+        <option value="">All Blood Groups (${donors.length})</option>
+        ${bloodGroups
+          .map((bg) => {
+            const cnt = donors.filter((d) => (d.bloodGroup || '').trim() === bg).length;
+            return `<option value="${escapeHtml(bg)}">${escapeHtml(bg)} (${cnt})</option>`;
+          })
+          .join('')}
+      </select>
+      <select id="kpiDonorDistSelect" class="kpi-modal-select">
+        <option value="">All Districts</option>
+        ${distOptions
+          .map((d) => `<option value="${escapeHtml(d.value)}">${escapeHtml(d.label)}</option>`)
+          .join('')}
+      </select>
+    `;
+
+    const bgSelect = controls.querySelector('#kpiDonorBgSelect');
+    const distSelect = controls.querySelector('#kpiDonorDistSelect');
+    if (scoped) {
+      distSelect.value = scoped;
+      distSelect.disabled = true;
+    }
+
+    const renderDonors = () => {
+      const bg = bgSelect.value;
+      const dist = distSelect.value;
+      const filtered = donors.filter(
+        (d) => (!bg || (d.bloodGroup || '').trim() === bg) && matchesMemberDistrict(d, dist)
+      );
+
+      const summary = modal.querySelector('#kpiModalSummary');
+      summary.innerHTML = `
+        <div class="kpi-summary-pill">
+          <span>Matching Blood Donors</span>
+          <strong>${filtered.length}</strong>
+        </div>
+      `;
+
+      const body = modal.querySelector('#kpiModalBody');
+      if (!filtered.length) {
+        body.innerHTML = '<div class="kpi-empty">No emergency blood donors match this filter.</div>';
+        return;
+      }
+
+      body.innerHTML = `
+        <table class="kpi-popup-table">
+          <thead>
+            <tr>
+              <th>Member ID</th>
+              <th>Full Name</th>
+              <th>Blood</th>
+              <th>District</th>
+              <th>Mobile</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered
+              .map(
+                (m) => `
+              <tr class="kpi-member-row" data-id="${escapeHtml(m.id)}" title="Click to view SIR Form">
+                <td><strong>${escapeHtml(m.id)}</strong></td>
+                <td>${escapeHtml(m.fullName)}</td>
+                <td><span class="blood-tag">${escapeHtml(m.bloodGroup || '—')}</span></td>
+                <td>${escapeHtml(m.district)}</td>
+                <td><a href="tel:+91${escapeHtml(m.mobile)}" class="kpi-tel-link" onclick="event.stopPropagation()">+91 ${escapeHtml(m.mobile)}</a></td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+
+      body.querySelectorAll('.kpi-member-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          modal.hidden = true;
+          openMemberDetail(row.dataset.id, 'sir');
+        });
+      });
+    };
+
+    bgSelect.addEventListener('change', renderDonors);
+    distSelect.addEventListener('change', renderDonors);
+    renderDonors();
+    modal.hidden = false;
+  }
+
+  function wireKpiCard(el, label, handler) {
+    const card = el ? el.closest('.kpi-card') : null;
+    if (!card) return;
+    card.classList.add('kpi-clickable');
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `View ${label}`);
+    card.setAttribute('title', `Click to view ${label}`);
+    card.addEventListener('click', handler);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handler();
+      }
+    });
+  }
+
+  wireKpiCard(kpiTotalMembers, 'Total Members by District', () => openTotalMembersPopup());
+  wireKpiCard(kpiDistrictsCount, 'Districts Represented', () => openDistrictsRepresentedPopup());
+  wireKpiCard(kpiBloodDonors, 'Emergency Blood Donors', () => openBloodDonorsPopup());
+})();
+
 // --- State Selector (Tamil Nadu / Mumbai / Kerala) ---
 (function initAdminStateSelector() {
   const stateSelector = document.getElementById("stateSelector");

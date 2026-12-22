@@ -1602,27 +1602,46 @@ initCard3DTilt();
         const key = _admState === 'tamilnadu' ? getDistrictCode(d.value) || d.value : d.value;
         return !countsByKey.has(key);
       })
-      .map((d) => d.value);
+      .map((d) => ({
+        key: _admState === 'tamilnadu' ? getDistrictCode(d.value) || '' : '',
+        name: d.value,
+        count: 0
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
 
     const controls = modal.querySelector('#kpiModalControls');
     controls.innerHTML = '';
 
     const summary = modal.querySelector('#kpiModalSummary');
     summary.innerHTML = `
-      <div class="kpi-summary-pill">
+      <button type="button" class="kpi-summary-pill kpi-tab-pill is-active" data-tab="represented">
         <span>Represented</span>
         <strong>${represented.length} District${represented.length === 1 ? '' : 's'}</strong>
-      </div>
-      <div class="kpi-summary-pill muted">
+      </button>
+      <button type="button" class="kpi-summary-pill kpi-tab-pill muted" data-tab="unrepresented">
         <span>Not Yet Represented</span>
         <strong>${notRepresented.length}</strong>
-      </div>
+      </button>
     `;
 
     const body = modal.querySelector('#kpiModalBody');
-    if (!represented.length) {
-      body.innerHTML = '<div class="kpi-empty">No districts represented yet.</div>';
-    } else {
+
+    const renderDistrictTab = (tab) => {
+      summary.querySelectorAll('.kpi-tab-pill').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('is-active', active);
+        btn.classList.toggle('muted', !active);
+      });
+
+      const list = tab === 'unrepresented' ? notRepresented : represented;
+      if (!list.length) {
+        body.innerHTML =
+          tab === 'unrepresented'
+            ? '<div class="kpi-empty">All districts are represented!</div>'
+            : '<div class="kpi-empty">No districts represented yet.</div>';
+        return;
+      }
+
       body.innerHTML = `
         <table class="kpi-popup-table">
           <thead>
@@ -1633,13 +1652,19 @@ initCard3DTilt();
             </tr>
           </thead>
           <tbody>
-            ${represented
+            ${list
               .map(
                 (d, idx) => `
-              <tr class="kpi-district-row" data-district="${escapeHtml(d.name)}" title="Click to view members in ${escapeHtml(d.name)}">
+              <tr class="${tab === 'represented' ? 'kpi-district-row' : ''}" data-district="${escapeHtml(d.name)}"${
+                  tab === 'represented' ? ` title="Click to view members in ${escapeHtml(d.name)}"` : ''
+                }>
                 <td>${idx + 1}</td>
-                <td><strong>${escapeHtml(d.name)}</strong>${_admState === 'tamilnadu' ? ` <span class="kpi-code-muted">(${escapeHtml(d.key)})</span>` : ''}</td>
-                <td><span class="kpi-count-badge">${d.count}</span></td>
+                <td><strong>${escapeHtml(d.name)}</strong>${
+                  _admState === 'tamilnadu' && d.key
+                    ? ` <span class="kpi-code-muted">(${escapeHtml(d.key)})</span>`
+                    : ''
+                }</td>
+                <td><span class="kpi-count-badge${d.count === 0 ? ' is-zero' : ''}">${d.count}</span></td>
               </tr>
             `
               )
@@ -1648,13 +1673,20 @@ initCard3DTilt();
         </table>
       `;
 
-      body.querySelectorAll('.kpi-district-row').forEach((row) => {
-        row.addEventListener('click', () => {
-          openTotalMembersPopup(row.dataset.district);
+      if (tab === 'represented') {
+        body.querySelectorAll('.kpi-district-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            openTotalMembersPopup(row.dataset.district);
+          });
         });
-      });
-    }
+      }
+    };
 
+    summary.querySelectorAll('.kpi-tab-pill').forEach((btn) => {
+      btn.addEventListener('click', () => renderDistrictTab(btn.dataset.tab));
+    });
+
+    renderDistrictTab('represented');
     modal.hidden = false;
   }
 

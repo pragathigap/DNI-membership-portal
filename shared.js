@@ -836,6 +836,36 @@ window.DNI_PORTAL = (() => {
     return member;
   }
 
+  async function updateMember(id, updates) {
+    const st = getCurrentPortalState();
+    const token = sessionStorage.getItem('dni_admin_api_token') || '';
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['X-Admin-Token'] = token;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/members/${encodeURIComponent(id)}?state=${encodeURIComponent(st)}`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(updates)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data && data.member) {
+        return { ok: true, member: data.member };
+      }
+      return { ok: false, error: data.error || `Update failed (HTTP ${res.status})` };
+    } catch {
+      // Fallback to localStorage only when server is unreachable
+      const members = getMembers();
+      const idx = members.findIndex((m) => m.id === id);
+      if (idx !== -1) {
+        members[idx] = { ...members[idx], ...updates };
+        saveMembers(members);
+        return { ok: true, member: members[idx], offline: true };
+      }
+      return { ok: false, error: 'Cannot reach server to save changes.' };
+    }
+  }
+
   async function deleteMember(id) {
     try {
       const st = getCurrentPortalState();
@@ -902,6 +932,7 @@ window.DNI_PORTAL = (() => {
     saveMembers,
     fetchMembers,
     createMember,
+    updateMember,
     deleteMember,
     getDistrictCode,
     populateDistrictSelect,

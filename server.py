@@ -103,7 +103,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token, Authorization")
         self.end_headers()
 
@@ -201,6 +201,90 @@ class PortalHandler(SimpleHTTPRequestHandler):
             conn.commit()
 
         self.send_json(201, {"ok": True, "member": data})
+
+    def do_PUT(self):
+        path, table = get_table_for_path(self.path)
+        prefix = "/api/members/"
+        if not path.startswith(prefix):
+            self.send_json(404, {"error": "Not found"})
+            return
+        if not self._is_authorized():
+            self.send_json(401, {"error": "Unauthorized: Admin token required"})
+            return
+
+        member_id = unquote(path[len(prefix):]).strip()
+        if not member_id:
+            self.send_json(400, {"error": "Missing member ID"})
+            return
+
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+        data = json.loads(raw)
+
+        new_aadhaar = str(data.get("aadhaar") or "").strip()
+        update_aadhaar = bool(new_aadhaar) and not new_aadhaar.upper().startswith("XXXX")
+
+        set_clauses = [
+            "language = %s",
+            "district = %s",
+            "district_code = %s",
+            "house_no = %s",
+            "address = %s",
+            "pincode = %s",
+            "padhavi = %s",
+            "padhavi_area = %s",
+            "full_name = %s",
+            "guardian_name = %s",
+            "dob = %s",
+            "gender = %s",
+            "blood_group = %s",
+            "mobile = %s",
+            "whatsapp = %s",
+            "email = %s",
+            "wing = %s",
+            "blood_donor = %s",
+        ]
+        params = [
+            data.get("language", "ta"),
+            data.get("district", ""),
+            (data.get("districtCode") or "XXX").upper(),
+            data.get("houseNo", ""),
+            data.get("address", ""),
+            data.get("pincode", ""),
+            data.get("padhavi", ""),
+            data.get("padhaviArea", ""),
+            data.get("fullName", ""),
+            data.get("guardianName", ""),
+            data.get("dob", ""),
+            data.get("gender", ""),
+            data.get("bloodGroup", ""),
+            data.get("mobile", ""),
+            data.get("whatsapp", ""),
+            data.get("email", ""),
+            data.get("wing", ""),
+            bool(data.get("bloodDonor", False)),
+        ]
+
+        if update_aadhaar:
+            set_clauses.append("aadhaar = %s")
+            params.append(new_aadhaar)
+
+        if "photo" in data and data["photo"] is not None:
+            set_clauses.append("photo = %s")
+            params.append(data["photo"])
+
+        params.append(member_id)
+        with get_conn() as conn:
+            row = conn.execute(
+                f"UPDATE {table} SET {', '.join(set_clauses)} WHERE id = %s RETURNING *",
+                tuple(params),
+            ).fetchone()
+            conn.commit()
+
+        if not row:
+            self.send_json(404, {"error": "Member not found"})
+            return
+        self.send_json(200, {"ok": True, "member": row_to_member(row)})
 
     def do_DELETE(self):
         path, table = get_table_for_path(self.path)

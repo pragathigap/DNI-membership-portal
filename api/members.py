@@ -142,7 +142,7 @@ def json_response(start_response, status_code, payload):
         ("Content-Type", "application/json; charset=utf-8"),
         ("Content-Length", str(len(body))),
         ("Access-Control-Allow-Origin", "*"),
-        ("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS"),
+        ("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS"),
         ("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token, Authorization"),
     ]
     start_response(status_map.get(status_code, "500 Internal Server Error"), headers)
@@ -280,6 +280,82 @@ def app(environ, start_response):
                 )
                 conn.commit()
             return json_response(start_response, 201, {"ok": True, "member": data})
+
+        if method == "PUT":
+            if not is_authorized(environ):
+                return json_response(start_response, 401, {"error": "Unauthorized: Admin token required"})
+            prefix = "/api/members/"
+            member_id = unquote(path[len(prefix):]).strip() if path.startswith(prefix) else ""
+            if not member_id:
+                return json_response(start_response, 400, {"error": "Missing member ID"})
+
+            length = int(environ.get("CONTENT_LENGTH") or "0")
+            raw = environ["wsgi.input"].read(length).decode("utf-8") if length > 0 else "{}"
+            data = json.loads(raw)
+
+            new_aadhaar = str(data.get("aadhaar") or "").strip()
+            update_aadhaar = bool(new_aadhaar) and not new_aadhaar.upper().startswith("XXXX")
+
+            set_clauses = [
+                "language = %s",
+                "district = %s",
+                "district_code = %s",
+                "house_no = %s",
+                "address = %s",
+                "pincode = %s",
+                "padhavi = %s",
+                "padhavi_area = %s",
+                "full_name = %s",
+                "guardian_name = %s",
+                "dob = %s",
+                "gender = %s",
+                "blood_group = %s",
+                "mobile = %s",
+                "whatsapp = %s",
+                "email = %s",
+                "wing = %s",
+                "blood_donor = %s",
+            ]
+            params = [
+                data.get("language", "ta"),
+                data.get("district", ""),
+                (data.get("districtCode") or "XXX").upper(),
+                data.get("houseNo", ""),
+                data.get("address", ""),
+                data.get("pincode", ""),
+                data.get("padhavi", ""),
+                data.get("padhaviArea", ""),
+                data.get("fullName", ""),
+                data.get("guardianName", ""),
+                data.get("dob", ""),
+                data.get("gender", ""),
+                data.get("bloodGroup", ""),
+                data.get("mobile", ""),
+                data.get("whatsapp", ""),
+                data.get("email", ""),
+                data.get("wing", ""),
+                bool(data.get("bloodDonor", False)),
+            ]
+
+            if update_aadhaar:
+                set_clauses.append("aadhaar = %s")
+                params.append(encrypt_aadhaar(new_aadhaar))
+
+            if "photo" in data and data["photo"] is not None:
+                set_clauses.append("photo = %s")
+                params.append(data["photo"])
+
+            params.append(member_id)
+            with get_conn() as conn:
+                row = conn.execute(
+                    f"UPDATE {table} SET {', '.join(set_clauses)} WHERE id = %s RETURNING *",
+                    tuple(params),
+                ).fetchone()
+                conn.commit()
+
+            if not row:
+                return json_response(start_response, 404, {"error": "Member not found"})
+            return json_response(start_response, 200, {"ok": True, "member": row_to_member(row)})
 
         if method == "DELETE":
             if not is_authorized(environ):

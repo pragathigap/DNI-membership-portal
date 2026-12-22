@@ -1,6 +1,7 @@
 // Admin Portal — View Member ID Cards & All Submitted Data
 const {
   fetchMembers,
+  updateMember,
   deleteMember,
   getDistrictCode,
   populateDistrictSelect,
@@ -8,6 +9,8 @@ const {
 } = window.DNI_PORTAL;
 
 let cachedMembers = [];
+let currentDetailMemberId = null;
+let editPendingPhoto = undefined;
 
 const _admPathInit = window.location.pathname.toLowerCase();
 const _admState = _admPathInit.includes('admin-mumbai')
@@ -621,6 +624,9 @@ async function renderDashboard() {
         <button type="button" class="btn btn-outline-red btn-xs view-sir-btn" data-id="${escapeHtml(m.id)}">
           View SIR Form
         </button>
+        <button type="button" class="btn btn-outline-red btn-xs edit-member-btn" data-id="${escapeHtml(m.id)}">
+          Edit
+        </button>
         <button type="button" class="btn btn-ghost btn-xs delete-btn" data-id="${escapeHtml(m.id)}">
           Delete
         </button>
@@ -663,13 +669,389 @@ function formatFrontTitle(member) {
   return [formattedArea, padhaviBase, shortWing].filter(Boolean).join(' ');
 }
 
+let editMemberView = null;
+let editSirFormBtn = null;
+
+function ensureAdminEditUi() {
+  if (editMemberView) return;
+
+  // Add "Edit" button inside SIR Form modal actions (Admin Portal only)
+  const sirActions = sirFormView ? sirFormView.querySelector('.modal-actions') : null;
+  if (sirActions && !document.getElementById('editSirFormBtn')) {
+    editSirFormBtn = document.createElement('button');
+    editSirFormBtn.type = 'button';
+    editSirFormBtn.id = 'editSirFormBtn';
+    editSirFormBtn.className = 'btn btn-outline-red';
+    editSirFormBtn.textContent = 'Edit';
+    editSirFormBtn.addEventListener('click', () => {
+      if (currentDetailMemberId) openEditForm(currentDetailMemberId);
+    });
+    sirActions.insertBefore(editSirFormBtn, switchToCardBtn || null);
+  }
+
+  // Build Edit Member View inside the modal
+  const modalCard = memberDetailModal ? memberDetailModal.querySelector('.modal-card') : null;
+  if (!modalCard) return;
+
+  editMemberView = document.createElement('div');
+  editMemberView.id = 'editMemberView';
+  editMemberView.hidden = true;
+  editMemberView.innerHTML = `
+    <form id="adminEditMemberForm" class="admin-edit-form" novalidate>
+      <div class="admin-edit-photo-row">
+        <div class="sir-photo-box admin-edit-photo-preview">
+          <img id="editPhotoPreview" alt="Member Photo" hidden />
+          <span id="editPhotoPlaceholder">NO PHOTO</span>
+        </div>
+        <div class="admin-edit-photo-controls">
+          <label for="editPhotoInput" class="admin-edit-label">Member Photo</label>
+          <input type="file" id="editPhotoInput" accept="image/*" />
+          <button type="button" id="editRemovePhotoBtn" class="btn btn-ghost btn-xs">Remove Photo</button>
+        </div>
+        <div class="admin-edit-id-tag">
+          <span>Member ID</span>
+          <strong id="editMemberIdDisplay">—</strong>
+        </div>
+      </div>
+
+      <div class="admin-edit-grid">
+        <div class="admin-edit-field">
+          <label for="editFullName">Full Name *</label>
+          <input type="text" id="editFullName" required />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editGuardianName">Father's / Spouse's Name *</label>
+          <input type="text" id="editGuardianName" required />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editDistrict">District *</label>
+          <select id="editDistrict" required></select>
+        </div>
+        <div class="admin-edit-field">
+          <label for="editLanguage">Card / Form Language</label>
+          <select id="editLanguage">
+            <option value="ta">Tamil (தமிழ்)</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="admin-edit-field">
+          <label for="editPadhavi">Padhavi</label>
+          <input type="text" id="editPadhavi" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editPadhaviArea">Area / Unit Name</label>
+          <input type="text" id="editPadhaviArea" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editWing">Role / Wing *</label>
+          <input type="text" id="editWing" required />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editDob">Date of Birth</label>
+          <input type="text" id="editDob" placeholder="DD/MM/YYYY or YYYY-MM-DD" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editGender">Gender</label>
+          <input type="text" id="editGender" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editBloodGroup">Blood Group</label>
+          <select id="editBloodGroup">
+            <option value="">Select</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="admin-edit-field">
+          <label for="editMobile">Mobile Number *</label>
+          <input type="tel" id="editMobile" required />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editWhatsapp">WhatsApp Number</label>
+          <input type="tel" id="editWhatsapp" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editEmail">Email Address</label>
+          <input type="email" id="editEmail" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editAadhaar">Aadhaar Number (optional)</label>
+          <input type="text" id="editAadhaar" placeholder="Leave blank to keep existing" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editHouseNo">House No. / Door No.</label>
+          <input type="text" id="editHouseNo" />
+        </div>
+        <div class="admin-edit-field">
+          <label for="editPincode">Pincode</label>
+          <input type="text" id="editPincode" />
+        </div>
+        <div class="admin-edit-field full">
+          <label for="editAddress">Residential Address *</label>
+          <textarea id="editAddress" rows="2" required></textarea>
+        </div>
+        <div class="admin-edit-field full admin-edit-checkbox-row">
+          <label class="admin-edit-checkbox">
+            <input type="checkbox" id="editBloodDonor" />
+            <span>Emergency Blood Donor</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="editFormStatus" class="admin-edit-status" hidden></div>
+
+      <div class="modal-actions mt-sm">
+        <button type="button" id="cancelEditMemberBtn" class="btn btn-outline-red">Cancel</button>
+        <button type="submit" id="saveEditMemberBtn" class="btn btn-red">Save Changes</button>
+      </div>
+    </form>
+  `;
+  modalCard.appendChild(editMemberView);
+
+  // Wire photo input with lightweight canvas compression
+  const editPhotoInput = document.getElementById('editPhotoInput');
+  const editPhotoPreview = document.getElementById('editPhotoPreview');
+  const editPhotoPlaceholder = document.getElementById('editPhotoPlaceholder');
+  const editRemovePhotoBtn = document.getElementById('editRemovePhotoBtn');
+
+  editPhotoInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 420;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        editPendingPhoto = canvas.toDataURL('image/jpeg', 0.82);
+        editPhotoPreview.src = editPendingPhoto;
+        editPhotoPreview.hidden = false;
+        editPhotoPlaceholder.hidden = true;
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editRemovePhotoBtn.addEventListener('click', () => {
+    editPendingPhoto = '';
+    editPhotoInput.value = '';
+    editPhotoPreview.hidden = true;
+    editPhotoPreview.removeAttribute('src');
+    editPhotoPlaceholder.hidden = false;
+  });
+
+  document.getElementById('cancelEditMemberBtn').addEventListener('click', () => {
+    if (currentDetailMemberId) {
+      openMemberDetail(currentDetailMemberId, 'sir');
+    } else {
+      memberDetailModal.hidden = true;
+    }
+  });
+
+  document.getElementById('adminEditMemberForm').addEventListener('submit', handleEditMemberSubmit);
+}
+
+function populateEditDistrictSelect(currentDistrict) {
+  const sel = document.getElementById('editDistrict');
+  if (!sel) return;
+  sel.innerHTML = '';
+  const sourceOpts = adminDistrictFilter ? Array.from(adminDistrictFilter.options) : [];
+  const seen = new Set();
+  sourceOpts.forEach((o) => {
+    if (!o.value || seen.has(o.value)) return;
+    seen.add(o.value);
+    const opt = document.createElement('option');
+    opt.value = o.value;
+    opt.textContent = o.textContent;
+    sel.appendChild(opt);
+  });
+  if (currentDistrict && !seen.has(currentDistrict)) {
+    const opt = document.createElement('option');
+    opt.value = currentDistrict;
+    opt.textContent = currentDistrict;
+    sel.appendChild(opt);
+  }
+  sel.value = currentDistrict || '';
+  sel.disabled = Boolean(getScopedDistrict());
+}
+
+function openEditForm(memberId) {
+  ensureAdminEditUi();
+  const member = cachedMembers.find((m) => m.id === memberId);
+  if (!member) return;
+
+  currentDetailMemberId = member.id;
+  editPendingPhoto = undefined;
+
+  document.getElementById('editMemberIdDisplay').textContent = member.id;
+  document.getElementById('editFullName').value = member.fullName || '';
+  document.getElementById('editGuardianName').value = member.guardianName || '';
+  populateEditDistrictSelect(member.district || '');
+  document.getElementById('editLanguage').value = member.language === 'en' ? 'en' : 'ta';
+  document.getElementById('editPadhavi').value = member.padhavi || '';
+  document.getElementById('editPadhaviArea').value = (member.padhaviArea || '').replace(/\s*மண்டலம்/g, '').trim();
+  document.getElementById('editWing').value = member.wing || '';
+  document.getElementById('editDob').value = member.dob || '';
+  document.getElementById('editGender').value = member.gender || '';
+
+  const bgSel = document.getElementById('editBloodGroup');
+  if (member.bloodGroup && !Array.from(bgSel.options).some((o) => o.value === member.bloodGroup)) {
+    const opt = document.createElement('option');
+    opt.value = member.bloodGroup;
+    opt.textContent = member.bloodGroup;
+    bgSel.appendChild(opt);
+  }
+  bgSel.value = member.bloodGroup || '';
+
+  document.getElementById('editMobile').value = member.mobile || '';
+  document.getElementById('editWhatsapp').value = member.whatsapp || member.mobile || '';
+  document.getElementById('editEmail').value = member.email || '';
+  const aadhaarInput = document.getElementById('editAadhaar');
+  aadhaarInput.value = '';
+  aadhaarInput.placeholder = member.aadhaar ? `Leave blank to keep ${member.aadhaar}` : 'Leave blank to keep existing';
+
+  document.getElementById('editHouseNo').value = member.houseNo || '';
+  document.getElementById('editPincode').value = member.pincode || '';
+  document.getElementById('editAddress').value = member.address || '';
+  document.getElementById('editBloodDonor').checked = Boolean(member.bloodDonor);
+
+  const editPhotoInput = document.getElementById('editPhotoInput');
+  const editPhotoPreview = document.getElementById('editPhotoPreview');
+  const editPhotoPlaceholder = document.getElementById('editPhotoPlaceholder');
+  editPhotoInput.value = '';
+  if (member.photo) {
+    editPhotoPreview.src = member.photo;
+    editPhotoPreview.hidden = false;
+    editPhotoPlaceholder.hidden = true;
+  } else {
+    editPhotoPreview.hidden = true;
+    editPhotoPreview.removeAttribute('src');
+    editPhotoPlaceholder.hidden = false;
+  }
+
+  const statusEl = document.getElementById('editFormStatus');
+  statusEl.hidden = true;
+  statusEl.textContent = '';
+  statusEl.className = 'admin-edit-status';
+
+  switchModalView('edit');
+  memberDetailModal.hidden = false;
+}
+
+async function handleEditMemberSubmit(e) {
+  e.preventDefault();
+  if (!currentDetailMemberId) return;
+
+  const statusEl = document.getElementById('editFormStatus');
+  const saveBtn = document.getElementById('saveEditMemberBtn');
+
+  const fullName = document.getElementById('editFullName').value.trim();
+  const guardianName = document.getElementById('editGuardianName').value.trim();
+  const district = document.getElementById('editDistrict').value.trim();
+  const wing = document.getElementById('editWing').value.trim();
+  const mobile = document.getElementById('editMobile').value.trim();
+  const address = document.getElementById('editAddress').value.trim();
+
+  if (!fullName || !district || !mobile || !address) {
+    statusEl.textContent = 'Please fill in Full Name, District, Mobile Number, and Address.';
+    statusEl.className = 'admin-edit-status is-error';
+    statusEl.hidden = false;
+    return;
+  }
+
+  const existing = cachedMembers.find((m) => m.id === currentDetailMemberId);
+  const districtCode = getDistrictCode(district) !== 'XXX'
+    ? getDistrictCode(district)
+    : (existing?.districtCode || 'XXX');
+
+  const payload = {
+    language: document.getElementById('editLanguage').value || 'ta',
+    district,
+    districtCode,
+    houseNo: document.getElementById('editHouseNo').value.trim(),
+    address,
+    pincode: document.getElementById('editPincode').value.trim(),
+    padhavi: document.getElementById('editPadhavi').value.trim(),
+    padhaviArea: document.getElementById('editPadhaviArea').value.trim(),
+    fullName,
+    guardianName,
+    dob: document.getElementById('editDob').value.trim(),
+    gender: document.getElementById('editGender').value.trim(),
+    bloodGroup: document.getElementById('editBloodGroup').value.trim(),
+    mobile,
+    whatsapp: document.getElementById('editWhatsapp').value.trim() || mobile,
+    email: document.getElementById('editEmail').value.trim(),
+    wing,
+    bloodDonor: document.getElementById('editBloodDonor').checked
+  };
+
+  const newAadhaar = document.getElementById('editAadhaar').value.trim();
+  if (newAadhaar) {
+    payload.aadhaar = newAadhaar;
+  }
+  if (editPendingPhoto !== undefined) {
+    payload.photo = editPendingPhoto;
+  }
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Saving...';
+  statusEl.hidden = true;
+
+  const res = await updateMember(currentDetailMemberId, payload);
+
+  saveBtn.disabled = false;
+  saveBtn.textContent = 'Save Changes';
+
+  if (!res.ok) {
+    statusEl.textContent = res.error || 'Failed to save changes.';
+    statusEl.className = 'admin-edit-status is-error';
+    statusEl.hidden = false;
+    return;
+  }
+
+  const idx = cachedMembers.findIndex((m) => m.id === currentDetailMemberId);
+  if (idx !== -1 && res.member) {
+    cachedMembers[idx] = res.member;
+  }
+  await renderDashboard();
+  openMemberDetail(currentDetailMemberId, 'sir');
+}
+
 function switchModalView(view) {
+  ensureAdminEditUi();
   const showCard = view === 'card';
-  sirFormView.hidden = showCard;
+  const showEdit = view === 'edit';
+  sirFormView.hidden = showCard || showEdit;
   idCardView.hidden = !showCard;
+  if (editMemberView) editMemberView.hidden = !showEdit;
   detailModalEyebrow.hidden = showCard;
-  detailModalEyebrow.textContent = showCard ? '' : 'Official Member Record';
-  detailModalTitle.textContent = showCard ? 'MEMBERSHIP ID CARD' : 'Membership SIR Form';
+  detailModalEyebrow.textContent = showEdit
+    ? 'Admin Edit Mode'
+    : showCard
+    ? ''
+    : 'Official Member Record';
+  detailModalTitle.textContent = showEdit
+    ? 'Edit Member Record'
+    : showCard
+    ? 'MEMBERSHIP ID CARD'
+    : 'Membership SIR Form';
   detailModalTitle.classList.toggle('modal-title-highlight', showCard);
 }
 
@@ -695,6 +1077,7 @@ function buildSirPart(title, fields) {
 function openMemberDetail(memberId, initialView = 'sir') {
   const member = cachedMembers.find((m) => m.id === memberId);
   if (!member) return;
+  currentDetailMemberId = member.id;
 
   const code = member.districtCode || getDistrictCode(member.district);
   const submittedDate = member.createdAt
@@ -851,6 +1234,12 @@ adminTableBody.addEventListener('click', async (e) => {
   const sirBtn = e.target.closest('.view-sir-btn');
   if (sirBtn) {
     openMemberDetail(sirBtn.dataset.id, 'sir');
+    return;
+  }
+
+  const editBtn = e.target.closest('.edit-member-btn');
+  if (editBtn) {
+    openEditForm(editBtn.dataset.id);
     return;
   }
 

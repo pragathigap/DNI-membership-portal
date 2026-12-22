@@ -152,7 +152,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
         district_code = (data.get("districtCode") or "XXX").upper()
         with get_conn() as conn:
-            count = conn.execute(f"SELECT COUNT(*) AS cnt FROM {table}").fetchone()["cnt"]
+            count = conn.execute(
+                f"SELECT COUNT(*) AS cnt FROM {table} WHERE district_code = %s",
+                (district_code,),
+            ).fetchone()["cnt"]
             seq = count + 1
             member_id = f"DNI-{district_code}-2026-{seq:04d}"
             while conn.execute(

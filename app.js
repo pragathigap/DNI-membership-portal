@@ -401,8 +401,16 @@ let uploadedPhotoDataUrl = '';
 function generateMemberId(districtName) {
  const code = getDistrictCode(districtName);
  const existing = getMembers();
- const nextSeq = String(existing.length + 1).padStart(4, '0');
- return `DNI-${code}-2026-${nextSeq}`;
+ const distCount = existing.filter(
+  (m) => (m.districtCode || getDistrictCode(m.district)) === code
+ ).length;
+ let seq = distCount + 1;
+ let candidate = `DNI-${code}-2026-${String(seq).padStart(4, '0')}`;
+ while (existing.some((m) => m.id === candidate)) {
+  seq += 1;
+  candidate = `DNI-${code}-2026-${String(seq).padStart(4, '0')}`;
+ }
+ return candidate;
 }
 
 function updateDistrictHint() {

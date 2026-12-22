@@ -16,9 +16,9 @@ STATE_TABLES = {
 }
 
 _db_ready = False
-ADMIN_API_TOKEN = os.environ.get("ADMIN_API_TOKEN", "dni-admin-2026-secret")
-ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
-ADMIN_PASS = os.environ.get("ADMIN_PASS", "dni2026")
+ADMIN_API_TOKEN = os.environ.get("ADMIN_API_TOKEN", "dni-admin-2026-secret").strip()
+ADMIN_USER = os.environ.get("ADMIN_USER", "admin").strip()
+ADMIN_PASS = os.environ.get("ADMIN_PASS", "dni2026").strip()
 AADHAAR_KEY = os.environ.get("AADHAAR_ENCRYPTION_KEY", "dni-aadhaar-key-2026-change-me").encode("utf-8")
 
 BLOCKED_EXTENSIONS = {".py", ".sql", ".xlsx", ".pdf", ".db", ".env", ".toml", ".json", ".txt"}
@@ -63,7 +63,12 @@ def get_conn():
     import psycopg
     from psycopg.rows import dict_row
 
-    database_url = os.environ.get("DATABASE_URL")
+    database_url = (
+        os.environ.get("DATABASE_URL")
+        or os.environ.get("POSTGRES_URL")
+        or os.environ.get("POSTGRES_URL_NON_POOLING")
+        or ""
+    ).strip()
     if database_url:
         return psycopg.connect(database_url, row_factory=dict_row)
 
@@ -190,6 +195,21 @@ def app(environ, start_response):
     state = (qs.get("state", ["tamilnadu"])[0] or "tamilnadu").lower()
     table = STATE_TABLES.get(state, "members")
 
+    # Handle admin login before DB init so a DB config issue never masquerades as bad credentials
+    action = (qs.get("action", [""])[0] or "").lower()
+    if method == "POST" and action == "login":
+        try:
+            length = int(environ.get("CONTENT_LENGTH") or "0")
+            raw = environ["wsgi.input"].read(length).decode("utf-8") if length > 0 else "{}"
+            data = json.loads(raw)
+        except Exception:
+            return json_response(start_response, 400, {"error": "Invalid JSON body."})
+        u = str(data.get("username") or "").strip().lower()
+        p = str(data.get("password") or "").strip()
+        if u == ADMIN_USER.lower() and p == ADMIN_PASS:
+            return json_response(start_response, 200, {"ok": True, "token": ADMIN_API_TOKEN})
+        return json_response(start_response, 401, {"error": "Invalid username or password."})
+
     try:
         ensure_db()
     except Exception as exc:
@@ -209,14 +229,6 @@ def app(environ, start_response):
             length = int(environ.get("CONTENT_LENGTH") or "0")
             raw = environ["wsgi.input"].read(length).decode("utf-8") if length > 0 else "{}"
             data = json.loads(raw)
-
-            action = (qs.get("action", [""])[0] or "").lower()
-            if action == "login":
-                u = str(data.get("username") or "").strip().lower()
-                p = str(data.get("password") or "")
-                if u == ADMIN_USER.lower() and p == ADMIN_PASS:
-                    return json_response(start_response, 200, {"ok": True, "token": ADMIN_API_TOKEN})
-                return json_response(start_response, 401, {"error": "Invalid username or password."})
 
             district_code = (data.get("districtCode") or "XXX").upper()
             with get_conn() as conn:

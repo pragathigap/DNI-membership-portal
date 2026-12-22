@@ -22,6 +22,9 @@ from psycopg.rows import dict_row
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get("PORT", "8080"))
+ADMIN_API_TOKEN = os.environ.get("ADMIN_API_TOKEN", "dni-admin-2026-secret")
+ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
+ADMIN_PASS = os.environ.get("ADMIN_PASS", "dni2026")
 
 
 def get_conn():
@@ -105,13 +108,12 @@ class PortalHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def _is_authorized(self):
-        expected = os.environ.get("ADMIN_API_TOKEN", "dni-admin-2026-secret")
         token = (self.headers.get("X-Admin-Token") or "").strip()
         if not token:
             auth = (self.headers.get("Authorization") or "").strip()
             if auth.lower().startswith("bearer "):
                 token = auth[7:].strip()
-        return bool(token) and token == expected
+        return bool(token) and token == ADMIN_API_TOKEN
 
     def do_GET(self):
         path, table = get_table_for_path(self.path)
@@ -134,8 +136,19 @@ class PortalHandler(SimpleHTTPRequestHandler):
             return
 
         length = int(self.headers.get("Content-Length", "0"))
-        raw = self.rfile.read(length).decode("utf-8")
+        raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
         data = json.loads(raw)
+
+        qs = parse_qs(urlparse(self.path).query)
+        action = (qs.get("action", [""])[0] or "").lower()
+        if action == "login":
+            u = str(data.get("username") or "").strip().lower()
+            p = str(data.get("password") or "")
+            if u == ADMIN_USER.lower() and p == ADMIN_PASS:
+                self.send_json(200, {"ok": True, "token": ADMIN_API_TOKEN})
+            else:
+                self.send_json(401, {"error": "Invalid username or password."})
+            return
 
         district_code = (data.get("districtCode") or "XXX").upper()
         with get_conn() as conn:

@@ -511,10 +511,16 @@ adminLoginForm.addEventListener('submit', async (e) => {
       setAuthState(true);
       return;
     }
+    if (res.status === 401) {
+      loginError.textContent = out.error || 'Invalid username or password.';
+      return;
+    }
+    loginError.textContent = out.error || `Login server error (HTTP ${res.status}).`;
+    return;
   } catch {
-    // Server unreachable
+    loginError.textContent = 'Cannot reach login server. Please try again.';
+    return;
   }
-  loginError.textContent = 'Invalid username or password.';
 });
 
 logoutBtn.addEventListener('click', () => {

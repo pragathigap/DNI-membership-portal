@@ -2031,7 +2031,8 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  const cred = ACTIVE_LOGINS[u];
 
  if (cred && pass === cred.pass) {
- sessionStorage.setItem(USER_DISTRICT_KEY, cred.district);
+ try { localStorage.setItem(USER_DISTRICT_KEY, cred.district); } catch {}
+ try { sessionStorage.setItem(USER_DISTRICT_KEY, cred.district); } catch {}
  applyTnLoginState(cred.district);
  } else if (loginError) {
  loginError.textContent = 'Invalid district username or password.';
@@ -2040,13 +2041,20 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
 
  if (logoutBtn) {
  logoutBtn.addEventListener('click', () => {
- sessionStorage.removeItem(USER_DISTRICT_KEY);
+ try { localStorage.removeItem(USER_DISTRICT_KEY); } catch {}
+ try { sessionStorage.removeItem(USER_DISTRICT_KEY); } catch {}
  loginForm.reset();
  applyTnLoginState('');
  });
  }
 
- const savedDistrict = sessionStorage.getItem(USER_DISTRICT_KEY) || '';
+ let savedDistrict = '';
+ try {
+ savedDistrict = localStorage.getItem(USER_DISTRICT_KEY) || sessionStorage.getItem(USER_DISTRICT_KEY) || '';
+ if (savedDistrict) localStorage.setItem(USER_DISTRICT_KEY, savedDistrict);
+ } catch {
+ savedDistrict = sessionStorage.getItem(USER_DISTRICT_KEY) || '';
+ }
  applyTnLoginState(savedDistrict);
 })();
 

@@ -2495,7 +2495,7 @@ textarea.is-invalid {
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .form-group input,
@@ -3129,4 +3129,18 @@ label:has(> #declaration) span,
 .admin-table-wrap,
 .admin-table-wrap .directory-table {
   width: 100%;
+}
+
+/* Keep header fixed while scrolling after user is logged in (all state portals) */
+body.is-logged-in {
+  padding-top: var(--fixed-header-h, 76px);
+}
+
+body.is-logged-in .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 80;
 }

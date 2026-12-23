@@ -475,6 +475,17 @@ function applyDistrictScopeUi() {
   }
 }
 
+function syncAdminFixedHeaderHeight() {
+  const hdr = document.querySelector('.site-header');
+  if (hdr) {
+    document.documentElement.style.setProperty('--fixed-header-h', `${hdr.offsetHeight}px`);
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (document.body.classList.contains('is-logged-in')) syncAdminFixedHeaderHeight();
+});
+
 function setAuthState(isLoggedIn) {
   if (!isLoggedIn) {
     sessionStorage.removeItem('dni_admin_api_token');
@@ -482,7 +493,9 @@ function setAuthState(isLoggedIn) {
   adminLoginSection.hidden = isLoggedIn;
   adminDashboardSection.hidden = !isLoggedIn;
   logoutBtn.hidden = !isLoggedIn;
+  document.body.classList.toggle('is-logged-in', isLoggedIn);
   if (isLoggedIn) {
+    requestAnimationFrame(syncAdminFixedHeaderHeight);
     applyDistrictScopeUi();
     renderDashboard();
   }

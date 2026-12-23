@@ -2006,11 +2006,22 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  ? TN_DISTRICT_LOGINS
  : (OTHER_STATE_LOGINS[portalState] || {});
 
+ function syncFixedHeaderHeight() {
+ const hdr = document.querySelector('.site-header');
+ if (hdr) {
+ document.documentElement.style.setProperty('--fixed-header-h', `${hdr.offsetHeight}px`);
+ }
+ }
+
  function applyTnLoginState(districtName) {
  const isLoggedIn = Boolean(districtName);
  loginSection.hidden = isLoggedIn;
  tnContent.hidden = !isLoggedIn;
  if (logoutBtn) logoutBtn.hidden = !isLoggedIn;
+ document.body.classList.toggle('is-logged-in', isLoggedIn);
+ if (isLoggedIn) {
+ requestAnimationFrame(syncFixedHeaderHeight);
+ }
 
  if (isLoggedIn && districtSelect && districtName !== '__STATE__') {
  districtSelect.value = districtName;
@@ -2022,6 +2033,10 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  districtSelect.disabled = false;
  }
  }
+
+ window.addEventListener('resize', () => {
+ if (document.body.classList.contains('is-logged-in')) syncFixedHeaderHeight();
+ });
 
  loginForm.addEventListener('submit', (e) => {
  e.preventDefault();

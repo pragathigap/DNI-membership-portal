@@ -1944,57 +1944,62 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  : `dni_${portalState}_user_district`;
 
  const TN_DISTRICT_LOGINS = {
- "dni_sch": { pass: "5VPyu$iQjX8N", district: "South Chennai" },
- "dni_sce": { pass: "w8@rGFxL3TdA", district: "South Chennai East" },
- "dni_cch": { pass: "mbQ63f$J6zni", district: "Central Chennai" },
- "dni_vch": { pass: "8o7hVhRmYJ4$", district: "Vadachennai" },
- "dni_vcw": { pass: "@x23Y3gpqxKb", district: "Vadachennai west" },
- "dni_tls": { pass: "q6aEykDE*8aD", district: "Thiruvallur South" },
- "dni_tlw": { pass: "y@gQ3K6QsBY*", district: "Thiruvallur West" },
- "dni_cgl": { pass: "5gW6q*yDpZHS", district: "Chengalpat" },
- "dni_cpn": { pass: "Kn99aH$E78Mu", district: "Chennai Puranagar" },
- "dni_kpm": { pass: "Xb8@B9nBLY&3", district: "Kanjipuram" },
- "dni_cud": { pass: "@NswttkJ8299", district: "Cuddalore" },
- "dni_cbe": { pass: "o*JT27yscSVP", district: "Coimbatore" },
- "dni_cbs": { pass: "Vx*n9DH8aBGk", district: "Coimbatore South" },
- "dni_vlr": { pass: "VLw*@s3D6AvV", district: "Vellore" },
- "dni_tpt": { pass: "U*38Reqc8bAi", district: "Tirupaththur" },
- "dni_rpt": { pass: "w28&6j3tVL6@", district: "Ranipettai" },
- "dni_thn": { pass: "T$MNxbn*5h9r", district: "Theni" },
- "dni_vpm": { pass: "4fMJyZf8%XNB", district: "Viluppuram" },
- "dni_pdy": { pass: "UK25%jyGCyw5", district: "Pudhucherry" },
- "dni_pbl": { pass: "a6a2N%@dM#L3", district: "Perambalur" },
- "dni_try": { pass: "g26$B3Ws7bGi", district: "Trichy" },
- "dni_tnj": { pass: "7n*F2G#@iSxa", district: "Thanjavur" },
- "dni_krr": { pass: "%75KEkhC@zB8", district: "Karur" },
- "dni_nme": { pass: "by5d@Viq2i4W", district: "Namakkal east" },
- "dni_nmw": { pass: "wL74JeURv3&9", district: "Namakkal west/kumarapalayam" },
- "dni_dmp": { pass: "FxQj7iT6pf*R", district: "Dharmapuri" },
- "dni_kri": { pass: "r9hhMv2x#5H%", district: "Krishnagiri" },
- "dni_hsr": { pass: "iy7HEvz9r8&Y", district: "Hosur" },
- "dni_sle": { pass: "Nw4&4rFdU6m$", district: "Salem East" },
- "dni_slw": { pass: "P&K73iRqTMvg", district: "Salem West" },
- "dni_erd": { pass: "a*dQ4Sa6&4ny", district: "Erode" },
- "dni_dgl": { pass: "sk6hG7cYF4&#", district: "Dindigul" },
- "dni_mdu": { pass: "Evxyu7eY8f4&", district: "Madurai" },
- "dni_kkm": { pass: "6g643Hwk#H4R", district: "Kanyakumari/Nagarkovil" },
- "dni_ngp": { pass: "ZF*9Hw4Fdi3%", district: "Nagapatinam" },
- "dni_myd": { pass: "*4MDK5riuAp5", district: "Mayiladudurai" },
- "dni_pdk": { pass: "iSV@63fJTwa8", district: "Pudhukottai" },
- "dni_vns": { pass: "nDT*27No4ug5", district: "Viruthunagar South/Sivakasi" },
- "dni_vnn": { pass: "P8@NXmwok646", district: "Viruthunagar North" },
- "dni_svg": { pass: "n#N534jCwysv", district: "Sivagangai/Karaikudi" },
- "dni_tvl": { pass: "*99Qt&JFGfLv", district: "Thirunalveli" },
- "dni_ttk": { pass: "47hB8eTqjUU*", district: "Thoothukudi" },
- "dni_rmd": { pass: "V$TMM4xNf&n2", district: "Ramanadhapuram" },
- "dni_tpr": { pass: "f59TNsiU%3qJ", district: "Thiruppur" },
- "dni_tps": { pass: "FAo%AEiog54c", district: "Thiruppur South" },
- "dni_tvm": { pass: "PpTy5A*6V*3W", district: "Thiruvannamalai" },
- "dni_tvr": { pass: "9C*@2fknoVRb", district: "Thiruvarur" },
- "dni_klk": { pass: "DC2q4@qeAgND", district: "Kallakurichi" },
- "dni_ary": { pass: "#dKrf7Ru5kRF", district: "Ariyalur" },
-    "dni_tnk": { pass: "Tnk#2026!Dni50", district: "Tenkasi" }
+ "dni_sch": { pass: "5VPyu$iQjX8N", district: "South Chennai", wm: "WM-4107" },
+ "dni_sce": { pass: "w8@rGFxL3TdA", district: "South Chennai East", wm: "WM-8324" },
+ "dni_cch": { pass: "mbQ63f$J6zni", district: "Central Chennai", wm: "WM-2951" },
+ "dni_vch": { pass: "8o7hVhRmYJ4$", district: "Vadachennai", wm: "WM-6418" },
+ "dni_vcw": { pass: "@x23Y3gpqxKb", district: "Vadachennai west", wm: "WM-5073" },
+ "dni_tls": { pass: "q6aEykDE*8aD", district: "Thiruvallur South", wm: "WM-7829" },
+ "dni_tlw": { pass: "y@gQ3K6QsBY*", district: "Thiruvallur West", wm: "WM-3642" },
+ "dni_cgl": { pass: "5gW6q*yDpZHS", district: "Chengalpat", wm: "WM-9156" },
+ "dni_cpn": { pass: "Kn99aH$E78Mu", district: "Chennai Puranagar", wm: "WM-1483" },
+ "dni_kpm": { pass: "Xb8@B9nBLY&3", district: "Kanjipuram", wm: "WM-6290" },
+ "dni_cud": { pass: "@NswttkJ8299", district: "Cuddalore", wm: "WM-4735" },
+ "dni_cbe": { pass: "o*JT27yscSVP", district: "Coimbatore", wm: "WM-8519" },
+ "dni_cbs": { pass: "Vx*n9DH8aBGk", district: "Coimbatore South", wm: "WM-2364" },
+ "dni_vlr": { pass: "VLw*@s3D6AvV", district: "Vellore", wm: "WM-7048" },
+ "dni_tpt": { pass: "U*38Reqc8bAi", district: "Tirupaththur", wm: "WM-3912" },
+ "dni_rpt": { pass: "w28&6j3tVL6@", district: "Ranipettai", wm: "WM-5687" },
+ "dni_thn": { pass: "T$MNxbn*5h9r", district: "Theni", wm: "WM-9421" },
+ "dni_vpm": { pass: "4fMJyZf8%XNB", district: "Viluppuram", wm: "WM-1875" },
+ "dni_pdy": { pass: "UK25%jyGCyw5", district: "Pudhucherry", wm: "WM-6139" },
+ "dni_pbl": { pass: "a6a2N%@dM#L3", district: "Perambalur", wm: "WM-4502" },
+ "dni_try": { pass: "g26$B3Ws7bGi", district: "Trichy", wm: "WM-8096" },
+ "dni_tnj": { pass: "7n*F2G#@iSxa", district: "Thanjavur", wm: "WM-2743" },
+ "dni_krr": { pass: "%75KEkhC@zB8", district: "Karur", wm: "WM-7315" },
+ "dni_nme": { pass: "by5d@Viq2i4W", district: "Namakkal east", wm: "WM-3189" },
+ "dni_nmw": { pass: "wL74JeURv3&9", district: "Namakkal west/kumarapalayam", wm: "WM-5924" },
+ "dni_dmp": { pass: "FxQj7iT6pf*R", district: "Dharmapuri", wm: "WM-9670" },
+ "dni_kri": { pass: "r9hhMv2x#5H%", district: "Krishnagiri", wm: "WM-1258" },
+ "dni_hsr": { pass: "iy7HEvz9r8&Y", district: "Hosur", wm: "WM-6841" },
+ "dni_sle": { pass: "Nw4&4rFdU6m$", district: "Salem East", wm: "WM-4396" },
+ "dni_slw": { pass: "P&K73iRqTMvg", district: "Salem West", wm: "WM-8762" },
+ "dni_erd": { pass: "a*dQ4Sa6&4ny", district: "Erode", wm: "WM-2109" },
+ "dni_dgl": { pass: "sk6hG7cYF4&#", district: "Dindigul", wm: "WM-7584" },
+ "dni_mdu": { pass: "Evxyu7eY8f4&", district: "Madurai", wm: "WM-3427" },
+ "dni_kkm": { pass: "6g643Hwk#H4R", district: "Kanyakumari/Nagarkovil", wm: "WM-5163" },
+ "dni_ngp": { pass: "ZF*9Hw4Fdi3%", district: "Nagapatinam", wm: "WM-9835" },
+ "dni_myd": { pass: "*4MDK5riuAp5", district: "Mayiladudurai", wm: "WM-1692" },
+ "dni_pdk": { pass: "iSV@63fJTwa8", district: "Pudhukottai", wm: "WM-6057" },
+ "dni_vns": { pass: "nDT*27No4ug5", district: "Viruthunagar South/Sivakasi", wm: "WM-4918" },
+ "dni_vnn": { pass: "P8@NXmwok646", district: "Viruthunagar North", wm: "WM-8240" },
+ "dni_svg": { pass: "n#N534jCwysv", district: "Sivagangai/Karaikudi", wm: "WM-2576" },
+ "dni_tvl": { pass: "*99Qt&JFGfLv", district: "Thirunalveli", wm: "WM-7931" },
+ "dni_ttk": { pass: "47hB8eTqjUU*", district: "Thoothukudi", wm: "WM-3085" },
+ "dni_rmd": { pass: "V$TMM4xNf&n2", district: "Ramanadhapuram", wm: "WM-5419" },
+ "dni_tpr": { pass: "f59TNsiU%3qJ", district: "Thiruppur", wm: "WM-9064" },
+ "dni_tps": { pass: "FAo%AEiog54c", district: "Thiruppur South", wm: "WM-1937" },
+ "dni_tvm": { pass: "PpTy5A*6V*3W", district: "Thiruvannamalai", wm: "WM-6723" },
+ "dni_tvr": { pass: "9C*@2fknoVRb", district: "Thiruvarur", wm: "WM-4058" },
+ "dni_klk": { pass: "DC2q4@qeAgND", district: "Kallakurichi", wm: "WM-8614" },
+ "dni_ary": { pass: "#dKrf7Ru5kRF", district: "Ariyalur", wm: "WM-2893" },
+ "dni_tnk": { pass: "Tnk#2026!Dni50", district: "Tenkasi", wm: "WM-7460" }
  };
+
+ const TN_DISTRICT_WATERMARK_BY_NAME = Object.values(TN_DISTRICT_LOGINS).reduce((acc, item) => {
+ acc[item.district] = item.wm;
+ return acc;
+ }, {});
 
  const OTHER_STATE_LOGINS = {
     mumbai: { "dni_maharashtra": { pass: "DniMh#2026!State", district: "__STATE__" } },
@@ -2013,11 +2018,38 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  }
  }
 
+ function updateHeaderWatermark(districtName) {
+ if (portalState !== 'tamilnadu') return;
+ const headerInner = document.querySelector('.site-header .header-inner');
+ if (!headerInner) return;
+
+ let wmEl = document.getElementById('tnHeaderWatermark');
+ const wmCode = districtName ? (TN_DISTRICT_WATERMARK_BY_NAME[districtName] || '') : '';
+
+ if (!wmCode) {
+ if (wmEl) wmEl.hidden = true;
+ return;
+ }
+
+ if (!wmEl) {
+ wmEl = document.createElement('span');
+ wmEl.id = 'tnHeaderWatermark';
+ wmEl.className = 'header-watermark';
+ wmEl.setAttribute('aria-hidden', 'true');
+ const nav = headerInner.querySelector('.header-nav');
+ headerInner.insertBefore(wmEl, nav || null);
+ }
+
+ wmEl.textContent = wmCode;
+ wmEl.hidden = false;
+ }
+
  function applyTnLoginState(districtName) {
  const isLoggedIn = Boolean(districtName);
  loginSection.hidden = isLoggedIn;
  tnContent.hidden = !isLoggedIn;
  if (logoutBtn) logoutBtn.hidden = !isLoggedIn;
+ updateHeaderWatermark(isLoggedIn ? districtName : '');
  document.body.classList.toggle('is-logged-in', isLoggedIn);
  if (isLoggedIn) {
  requestAnimationFrame(syncFixedHeaderHeight);

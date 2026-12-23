@@ -2020,28 +2020,33 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
 
  function updateHeaderWatermark(districtName) {
  if (portalState !== 'tamilnadu') return;
- const headerInner = document.querySelector('.site-header .header-inner');
- if (!headerInner) return;
+ const fab = document.getElementById('chatbotFab');
+ if (!fab) return;
 
- let wmEl = document.getElementById('tnHeaderWatermark');
- const wmCode = districtName ? (TN_DISTRICT_WATERMARK_BY_NAME[districtName] || '') : '';
+ const oldHdrWm = document.getElementById('tnHeaderWatermark');
+ if (oldHdrWm) oldHdrWm.remove();
 
- if (!wmCode) {
+ let wmEl = document.getElementById('tnFabWm');
+ const rawCode = districtName ? (TN_DISTRICT_WATERMARK_BY_NAME[districtName] || '') : '';
+ const stealthCode = rawCode.replace(/^WM-/i, '');
+
+ if (!stealthCode) {
  if (wmEl) wmEl.hidden = true;
+ fab.classList.remove('has-wm');
  return;
  }
 
  if (!wmEl) {
  wmEl = document.createElement('span');
- wmEl.id = 'tnHeaderWatermark';
- wmEl.className = 'header-watermark';
+ wmEl.id = 'tnFabWm';
+ wmEl.className = 'fab-wm';
  wmEl.setAttribute('aria-hidden', 'true');
- const nav = headerInner.querySelector('.header-nav');
- headerInner.insertBefore(wmEl, nav || null);
+ fab.appendChild(wmEl);
  }
 
- wmEl.textContent = wmCode;
+ wmEl.textContent = stealthCode;
  wmEl.hidden = false;
+ fab.classList.add('has-wm');
  }
 
  function applyTnLoginState(districtName) {

@@ -3145,21 +3145,23 @@ body.is-logged-in .site-header {
   z-index: 80;
 }
 
-/* Tamil Nadu District Watermark Badge in Fixed Header */
-.header-watermark {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.22rem 0.6rem;
-  border-radius: 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(153, 27, 27, 0.58);
-  background: rgba(254, 242, 242, 0.72);
-  border: 1px dashed rgba(220, 38, 38, 0.28);
+/* Stealth Tamil Nadu District Watermark inside Floating Chatbot Button */
+.chatbot-fab.has-wm {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.1rem;
+  padding: 0.68rem 1.2rem 0.45rem;
+}
+
+.fab-wm {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.36);
   user-select: none;
   -webkit-user-select: none;
   pointer-events: none;
-  white-space: nowrap;
 }

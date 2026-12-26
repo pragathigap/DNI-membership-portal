@@ -3165,3 +3165,51 @@ body.is-logged-in .site-header {
   -webkit-user-select: none;
   pointer-events: none;
 }
+
+/* Saving Overlay Popup while Submitting Form */
+.saving-modal-backdrop {
+  z-index: 1200;
+}
+
+.saving-modal-card {
+  max-width: 390px;
+  width: 92%;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.saving-modal-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #111827;
+}
+
+.saving-modal-card .modal-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.saving-spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #fee2e2;
+  border-top-color: #dc2626;
+  border-radius: 50%;
+  animation: dniSpin 0.8s linear infinite;
+}
+
+@keyframes dniSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

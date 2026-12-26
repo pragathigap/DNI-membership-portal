@@ -1273,10 +1273,63 @@ chatbotQuickChips.addEventListener('click', (e) => {
 
 resetFormBtn.addEventListener('click', resetAll);
 
+let isSubmittingMember = false;
+
+function showSavingPopup(show) {
+ let overlay = document.getElementById('savingOverlayModal');
+ if (!overlay && show) {
+ overlay = document.createElement('div');
+ overlay.id = 'savingOverlayModal';
+ overlay.className = 'modal-backdrop saving-modal-backdrop';
+ overlay.setAttribute('role', 'alertdialog');
+ overlay.setAttribute('aria-modal', 'true');
+ overlay.innerHTML = `
+  <div class="modal-card saving-modal-card">
+   <div class="saving-spinner" aria-hidden="true"></div>
+   <h3 id="savingModalTitle">Please wait, saving...</h3>
+   <p id="savingModalSub" class="modal-subtitle">Please wait while your details are being saved. Do not close or press submit again.</p>
+  </div>
+ `;
+ document.body.appendChild(overlay);
+ }
+ if (!overlay) return;
+ if (show) {
+ const isTa = currentLang === 'ta';
+ const tEl = overlay.querySelector('#savingModalTitle');
+ const sEl = overlay.querySelector('#savingModalSub');
+ if (tEl) {
+ tEl.textContent = isTa ? 'தயவுசெய்து காத்திருக்கவும்...' : 'Please wait, saving...';
+ }
+ if (sEl) {
+ sEl.textContent = isTa
+ ? 'உங்கள் விவரங்கள் சேமிக்கப்படுகின்றன. தயவுசெய்து காத்திருக்கவும் — மீண்டும் சமர்ப்பிக்க வேண்டாம்.'
+ : 'Your details are being saved. Please wait and do not click submit again.';
+ }
+ overlay.hidden = false;
+ } else {
+ overlay.hidden = true;
+ }
+}
+
 form.addEventListener('submit', async (e) => {
  e.preventDefault();
+ if (isSubmittingMember) return;
  if (!validateForm()) return;
 
+ const submitBtn = form.querySelector('button[type="submit"]');
+ isSubmittingMember = true;
+ if (submitBtn) {
+ submitBtn.disabled = true;
+ submitBtn.style.pointerEvents = 'none';
+ submitBtn.setAttribute('aria-busy', 'true');
+ }
+ if (confirmSubmitFromPreviewBtn) {
+ confirmSubmitFromPreviewBtn.disabled = true;
+ confirmSubmitFromPreviewBtn.style.pointerEvents = 'none';
+ }
+ showSavingPopup(true);
+
+ try {
  const selectedDistrictText = districtSelect.options?.[districtSelect.selectedIndex]?.textContent || districtSelect.value;
  const cleanDistrictName = selectedDistrictText.replace(/^\d+\.\s*/, '').trim();
  const selectedGenderText = document.getElementById('gender').options[document.getElementById('gender').selectedIndex]?.textContent || document.getElementById('gender').value;
@@ -1313,8 +1366,22 @@ form.addEventListener('submit', async (e) => {
  };
 
  await createMember(newMember);
+ showSavingPopup(false);
  successModal.hidden = false;
  resetAll();
+ } finally {
+ showSavingPopup(false);
+ isSubmittingMember = false;
+ if (submitBtn) {
+ submitBtn.disabled = false;
+ submitBtn.style.pointerEvents = '';
+ submitBtn.removeAttribute('aria-busy');
+ }
+ if (confirmSubmitFromPreviewBtn) {
+ confirmSubmitFromPreviewBtn.disabled = false;
+ confirmSubmitFromPreviewBtn.style.pointerEvents = '';
+ }
+ }
 });
 
 closeSuccessBtn.addEventListener('click', () => {

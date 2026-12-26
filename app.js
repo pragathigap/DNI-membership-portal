@@ -1369,6 +1369,9 @@ form.addEventListener('submit', async (e) => {
  showSavingPopup(false);
  successModal.hidden = false;
  resetAll();
+ } catch (err) {
+ showSavingPopup(false);
+ alert(err && err.message ? err.message : 'Failed to save your form to the database. Please try again.');
  } finally {
  showSavingPopup(false);
  isSubmittingMember = false;

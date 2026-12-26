@@ -50,7 +50,8 @@ window.DNI_PORTAL = (() => {
     { name: 'Thiruvarur', taName: 'திருவாரூர்', code: 'TVR' },
     { name: 'Kallakurichi', taName: 'கள்ளக்குறிச்சி', code: 'KLK' },
     { name: 'Ariyalur', taName: 'அரியலூர்', code: 'ARY' },
-    { name: 'Tenkasi', taName: 'தென்காசி', code: 'TNK' }
+    { name: 'Tenkasi', taName: 'தென்காசி', code: 'TNK' },
+    { name: 'Madurai West', taName: 'மதுரை மேற்கு', code: 'MDW' }
   ];
 
   const DISTRICT_TALUKS = {
@@ -723,7 +724,8 @@ window.DNI_PORTAL = (() => {
     Thiruppur: 'Tiruppur',
     'Thiruppur South': 'Tiruppur',
     Thiruvannamalai: 'Tiruvannamalai',
-    Thiruvarur: 'Tiruvarur'
+    Thiruvarur: 'Tiruvarur',
+    'Madurai West': 'Madurai'
   };
 
   function getPadhaviAreaOptions(districtName, padhavi) {

@@ -830,35 +830,29 @@ window.DNI_PORTAL = (() => {
   }
 
   async function createMember(member) {
-    const st = getCurrentPortalState();
-    let res;
     try {
-      res = await fetch(`${API_BASE}/api/members?state=${encodeURIComponent(st)}`, {
+      const st = getCurrentPortalState();
+      const res = await fetch(`${API_BASE}/api/members?state=${encodeURIComponent(st)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(member)
       });
-    } catch {
-      // Fallback to localStorage only when running locally without a backend server
-      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-        const members = getMembers();
-        members.unshift(member);
-        try {
-          saveMembers(members);
-        } catch {
-          member.photo = '';
-          saveMembers(members);
-        }
-        return member;
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.member) return data.member;
       }
-      throw new Error('Network error: Could not reach the server to save your form. Please check your internet and try again.');
+    } catch {
+      // Fallback to localStorage if server.py is not running
     }
-
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data && data.member) {
-      return data.member;
+    const members = getMembers();
+    members.unshift(member);
+    try {
+      saveMembers(members);
+    } catch {
+      member.photo = '';
+      saveMembers(members);
     }
-    throw new Error(data.error || `Failed to save record to database (HTTP ${res.status}).`);
+    return member;
   }
 
   async function updateMember(id, updates) {

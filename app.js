@@ -731,8 +731,40 @@ if (padhaviSelect) {
  });
 }
 
+function getLockedTnDistrict() {
+ const p = window.location.pathname.toLowerCase();
+ if (p.includes('mumbai.html') || p.includes('kerala.html') || p.includes('andhra.html')) return '';
+ let d = '';
+ try {
+ d = localStorage.getItem('dni_tn_user_district') || sessionStorage.getItem('dni_tn_user_district') || '';
+ } catch {
+ d = sessionStorage.getItem('dni_tn_user_district') || '';
+ }
+ return d && d !== '__STATE__' ? d : '';
+}
+
+function enforceLockedTnDistrict() {
+ const locked = getLockedTnDistrict();
+ if (!locked || !districtSelect || districtSelect.tagName !== 'SELECT') return;
+ const match = window.DNI_PORTAL.TAMIL_NADU_DISTRICTS.find(
+ (d) => d.name === locked || d.taName === locked
+ );
+ const label = match ? (currentLang === 'ta' ? match.taName : match.name) : locked;
+ const code = match ? match.code : getDistrictCode(locked);
+ districtSelect.innerHTML = '';
+ const opt = document.createElement('option');
+ opt.value = match ? match.name : locked;
+ opt.dataset.code = code;
+ opt.textContent = label;
+ opt.selected = true;
+ districtSelect.appendChild(opt);
+ districtSelect.value = opt.value;
+ districtSelect.disabled = true;
+}
+
 function resetAll() {
  form.reset();
+ enforceLockedTnDistrict();
  clearAllErrors();
  whatsappInput.readOnly = false;
  uploadedPhotoDataUrl = '';
@@ -1625,6 +1657,7 @@ function applyLanguage(lang) {
  const _isTn = !_p.includes('mumbai.html') && !_p.includes('kerala.html') && !_p.includes('andhra.html');
  if (_isTn && districtSelect && districtSelect.tagName === 'SELECT') {
  populateDistrictSelect(districtSelect, true, currentLang);
+ enforceLockedTnDistrict();
  }
  updatePadhaviAreaField(true);
  updatePoruppuOptions(true);
@@ -2061,12 +2094,15 @@ applyLanguage(localStorage.getItem(LANG_KEY) || 'ta');
  }
 
  if (isLoggedIn && districtSelect && districtName !== '__STATE__') {
- districtSelect.value = districtName;
- districtSelect.disabled = true;
+ enforceLockedTnDistrict();
  updateDistrictHint();
+ if (typeof updatePadhaviAreaField === 'function') updatePadhaviAreaField(false);
  if (typeof updateAreaOptions === 'function') updateAreaOptions(true);
  if (typeof updateFormProgress === 'function') updateFormProgress();
  } else if (districtSelect) {
+ if (portalState === 'tamilnadu' && districtSelect.tagName === 'SELECT') {
+ populateDistrictSelect(districtSelect, true, currentLang);
+ }
  districtSelect.disabled = false;
  }
  }

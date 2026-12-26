@@ -3213,3 +3213,22 @@ button[type="submit"]:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Joined Date & Time cell in Admin Portal tables */
+.joined-dt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.joined-dt span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.joined-dt small {
+  font-size: 0.74rem;
+  color: #6b7280;
+}

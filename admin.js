@@ -601,6 +601,25 @@ function getFilteredMembers(membersList = cachedMembers) {
   });
 }
 
+function formatJoinedDateTime(isoStr) {
+  if (!isoStr) return '—';
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return escapeHtml(isoStr);
+  const datePart = d.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata'
+  });
+  const timePart = d.toLocaleTimeString('en-IN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: 'Asia/Kolkata'
+  });
+  return `<div class="joined-dt"><span>${escapeHtml(datePart)}</span><small>${escapeHtml(timePart)}</small></div>`;
+}
+
 function renderTableAndKpis() {
   const scoped = getScopedDistrict();
   let scopedMembers = cachedMembers;
@@ -635,6 +654,7 @@ function renderTableAndKpis() {
       <td>${escapeHtml(m.wing)}</td>
       <td><span class="blood-tag">${escapeHtml(m.bloodGroup)}</span></td>
       <td>+91 ${escapeHtml(m.mobile)}</td>
+      <td>${formatJoinedDateTime(m.createdAt)}</td>
       <td class="table-actions">
         <button type="button" class="action-icon-btn action-view view-sir-btn" data-id="${escapeHtml(m.id)}" title="View SIR Form" aria-label="View SIR Form">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
